@@ -10,8 +10,8 @@ source to the first change on the display.
 
 1. **Flash.** Point the FPV camera at a light that goes hard on and off about once a second. **Flasher** turns a second
    phone or tablet into one, best in *Color*; on a PC, open [flasher.html](../flasher.html) in a browser. Each light and dark phase has to last longer than the latency.
-2. **Record.** Fix the phone in place, with the source and the goggle screen side by side at the same height. Tap the
-   picture to focus and meter. Press *Record*, or a volume key, for ten flashes or more. Recording stops after 30 s.
+2. **Record.** Fix the phone in place, with the source and the goggle screen side by side at the same height.
+   *Meter* sets focus, shutter and ISO for the orange frame; after that, change them by hand as needed. Press *Record*, or a volume key, for ten flashes or more. Recording stops after 30 s.
 3. **Measure.** Drag the blue box onto the source and the orange box onto the display, then *Measure*.
 4. **Check.** Tap a flash to step through it frame by frame. Move a marker or leave a flash out where needed.
    *Replay* plays the flash in slow motion.

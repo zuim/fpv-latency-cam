@@ -7,6 +7,7 @@ import kotlin.math.min
 data class Region(val left: Double, val top: Double, val right: Double, val bottom: Double) {
     val width get() = right - left
     val height get() = bottom - top
+    val centerX get() = (left + right) / 2
     val centerY get() = (top + bottom) / 2
 
     fun contains(x: Double, y: Double) = x in left..right && y in top..bottom

@@ -249,11 +249,11 @@ class CameraEngine(private val context: Context, private val view: SurfaceView, 
         submitSoon()
     }
 
-    /** Meters and focuses on a point of the preview (0..1) and holds both. */
-    fun meterAt(x: Float, y: Float) = handler.post {
+    /** Meters and focuses on a point of the preview (0..1) and holds both; with [focusOnly], a manual exposure stays as it is. */
+    fun meterAt(x: Float, y: Float, focusOnly: Boolean = false) = handler.post {
         if (!ready || recorder?.recording == true) return@post
         regions = info?.let { region(it, x, y) }
-        meter(generation, probe = false)
+        meter(generation, probe = false, focusOnly)
     }
 
     fun startRecording(file: File) = handler.post {
@@ -530,10 +530,11 @@ class CameraEngine(private val context: Context, private val view: SurfaceView, 
     // --- Metering and the manual exposure test
 
     /** Lets automatic exposure and focus settle, then holds both, by hand where the camera obeys. */
-    private fun meter(gen: Int, probe: Boolean) {
+    private fun meter(gen: Int, probe: Boolean, focusOnly: Boolean = false) {
         val before = controls
         ready = false
-        status("Metering…")
+        val kept = if (focusOnly && before.manual) before.exposureNs to before.iso else null
+        status(if (focusOnly) "Focusing…" else "Metering…")
         controls = before.copy(manual = false, aeLock = false, focus = if (before.focus == Focus.MANUAL) Focus.MANUAL else Focus.AUTO)
         submit()
         val lockFocus = before.focus != Focus.MANUAL && mode!!.key !in noFocusLock
@@ -551,6 +552,7 @@ class CameraEngine(private val context: Context, private val view: SurfaceView, 
                 val l = limits!!
                 val target = if (ns != null && iso != null) longestShutter(ns, iso, l.exposures, l.isos) else null
                 when {
+                    kept != null -> settle(kept)
                     target == null -> settle(null)
                     !probe -> settle(target.takeIf { support != ManualSupport.IGNORED && support != null })
                     else -> probe(gen, target)

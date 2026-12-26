@@ -1,7 +1,6 @@
 package org.fpvlatency.cam
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Context
@@ -18,7 +17,6 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.view.Gravity
 import android.view.KeyEvent
-import android.view.MotionEvent
 import android.view.SurfaceHolder
 import android.view.SurfaceView
 import android.view.View
@@ -39,6 +37,7 @@ import org.fpvlatency.cam.camera.Live
 import org.fpvlatency.cam.camera.Recipe
 import org.fpvlatency.cam.ui.FILL
 import org.fpvlatency.cam.ui.Fonts
+import org.fpvlatency.cam.ui.Framing
 import org.fpvlatency.cam.ui.HudView
 import org.fpvlatency.cam.ui.Ink
 import org.fpvlatency.cam.ui.ShutterView
@@ -70,6 +69,7 @@ class CameraActivity : Activity(), CameraEngine.Listener, SurfaceHolder.Callback
     private lateinit var surface: SurfaceView
     private lateinit var modeButton: TextView
     private lateinit var supportButton: TextView
+    private lateinit var meterButton: TextView
     private lateinit var readout: TextView
     private lateinit var hint: TextView
     private lateinit var status: TextView
@@ -327,7 +327,7 @@ class CameraActivity : Activity(), CameraEngine.Listener, SurfaceHolder.Callback
         record.recording(recording)
         record.alpha = if (ready) 1f else 0.4f
         hud.recording = recording
-        for (b in listOf(modeButton, supportButton, slider, auto)) b.isEnabled = !recording && (ready || b === modeButton)
+        for (b in listOf(modeButton, supportButton, meterButton, slider, auto)) b.isEnabled = !recording && (ready || b === modeButton)
         val (text, color) = when {
             !ready -> "" to Ink.MUTED
             !controls.manual -> "Auto, locked" to Ink.WARNING
@@ -337,6 +337,7 @@ class CameraActivity : Activity(), CameraEngine.Listener, SurfaceHolder.Callback
         supportButton.text = text
         supportButton.setTextColor(color)
         supportButton.visibility = if (ready) View.VISIBLE else View.INVISIBLE
+        meterButton.visibility = supportButton.visibility
 
         val shown = Knob.entries.filter {
             when (it) {
@@ -346,7 +347,7 @@ class CameraActivity : Activity(), CameraEngine.Listener, SurfaceHolder.Callback
                 Knob.ZOOM -> l != null && l.zoom.endInclusive > 1
             }
         }
-        if (knob !in shown) knob = shown.firstOrNull() ?: Knob.SHUTTER
+        if (ready && knob !in shown) knob = shown.firstOrNull() ?: Knob.SHUTTER
         for (i in 0 until knobs.childCount) (knobs.getChildAt(i) as TextView).let {
             val k = Knob.entries[i]
             it.visibility = if (ready && k in shown) View.VISIBLE else View.GONE
@@ -416,9 +417,9 @@ class CameraActivity : Activity(), CameraEngine.Listener, SurfaceHolder.Callback
             !controls.manual && support == ManualSupport.IGNORED ->
                 "The camera ignores manual shutter and ISO in this mode, which Android allows in high-speed recording. " +
                     "Exposure is metered and then locked instead. The lock is what the measurement needs; set the level with Brightness, " +
-                    "or tap the picture to meter there." +
+                    "or press Meter to meter the orange frame again." +
                     (better?.let { "\n\nFor a manual shutter, pick ${it.title}." } ?: "")
-            !controls.manual -> "Exposure is metered and then locked. Tap the picture to meter again."
+            !controls.manual -> "Exposure is metered and then locked. Press Meter to meter the orange frame again."
             support == ManualSupport.CONFIRMED ->
                 "The camera was asked for two shutter speeds, and both its report and the picture followed. " +
                     "The longest shutter is the best start: a short one can miss a flash between two frames."
@@ -447,18 +448,17 @@ class CameraActivity : Activity(), CameraEngine.Listener, SurfaceHolder.Callback
 
     // --- Views
 
-    @SuppressLint("ClickableViewAccessibility")
+    /** Meters and focuses where the display belongs: that is the picture that has to be readable. */
+    private fun meter(focusOnly: Boolean) {
+        if (limits == null || recordingSince != 0L) return
+        limits = null
+        engine.meterAt(Framing.DISPLAY.centerX.toFloat(), Framing.DISPLAY.centerY.toFloat(), focusOnly)
+        render()
+    }
+
     private fun build() {
         surface = SurfaceView(this)
-        surface.contentDescription = "Camera preview. Tap to focus and meter."
-        surface.setOnTouchListener { v, e ->
-            if (e.action == MotionEvent.ACTION_UP && limits != null && recordingSince == 0L) {
-                limits = null
-                render()
-                engine.meterAt(e.x / v.width, e.y / v.height)
-            }
-            true
-        }
+        surface.contentDescription = "Camera preview"
         status = label(size = 20f, face = Fonts.race).padded(18, 12).apply { background = card(0xE0151922.toInt()); visibility = View.GONE }
         value = label("", 20f, face = Fonts.race).apply { minWidth = dp(92); gravity = Gravity.CENTER }
         slider = SeekBar(this).apply {
@@ -474,11 +474,9 @@ class CameraActivity : Activity(), CameraEngine.Listener, SurfaceHolder.Callback
             })
         }
         auto = button("Autofocus", compact = true) {
-            limits = null
             controls = controls.copy(focus = Focus.LOCKED)
             engine.set(controls)
-            engine.meterAt(0.5f, 0.5f)
-            render()
+            meter(focusOnly = true)
         }
         knobs = row(*Knob.entries.map { k -> button(k.label, compact = true) { knob = k; render() } }.toTypedArray())
         val bottom = column(knobs.sized(WRAP, WRAP), row(value, slider.sized(0, WRAP, 1f), auto), gap = 4).padded(12, 8).apply {
@@ -505,10 +503,11 @@ class CameraActivity : Activity(), CameraEngine.Listener, SurfaceHolder.Callback
 
         modeButton = button("", compact = true) { if (modes.isNotEmpty()) pickMode() }
         supportButton = button("", compact = true) { explainSupport() }
+        meterButton = button("Meter", compact = true) { meter(focusOnly = false) }
         hint = label(FRAMING, 14f, Ink.MUTED)
         record = ShutterView(this, Clip.MAX_SECONDS).apply { setOnClickListener { toggleRecording() } }
         val side = column(
-            modeButton.sized(FILL, WRAP), supportButton.sized(FILL, WRAP),
+            modeButton.sized(FILL, WRAP), supportButton.sized(FILL, WRAP), meterButton.sized(FILL, WRAP),
             hint.sized(FILL, 0, 1f), record.sized(FILL, dp(96)), gap = 8,
         ).padded(12, 12)
         show(LinearLayout(this).apply {
@@ -519,6 +518,6 @@ class CameraActivity : Activity(), CameraEngine.Listener, SurfaceHolder.Callback
     }
 
     private companion object {
-        const val FRAMING = "Fix the phone in place. Put source and display into their frames, at the same height. Tap to focus and meter."
+        const val FRAMING = "Put source and display into their frames, at the same height. Then press Meter."
     }
 }

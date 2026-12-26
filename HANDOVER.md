@@ -1,6 +1,6 @@
 # Handover: FPV Latency Cam
 
-State of 26 December 2026, version 0.5.2 (versionCode 7). Written so that someone can go on without the earlier
+State of 26 December 2026, version 0.5.3 (versionCode 8). Written so that someone can go on without the earlier
 conversation. `README.md` explains the app to its users; this file is about the work.
 
 ## The task, in the user's words
