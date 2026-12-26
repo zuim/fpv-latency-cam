@@ -15,6 +15,8 @@ import kotlin.math.min
 class RollingBar(
     val hz: Double, private val duty: Double, private val color: Boolean, private val wide: Boolean = true,
     private val seed: Long = 1, private val noise: Double = 2.0, private val fps: Double = 240.0,
+    /** Shortest and longest time between flips, in seconds. */
+    private val phases: ClosedFloatingPointRange<Double> = 0.45..0.57,
 ) {
     val frames = (fps * 12.5).toInt()
     class Truth(val rising: Boolean, val source: Int, val display: IntRange)
@@ -30,7 +32,7 @@ class RollingBar(
         var t = 0.5
         while (t < frames / fps - 0.6) {
             flips += t
-            t += 0.45 + r.nextDouble() * 0.12
+            t += phases.start + r.nextDouble() * (phases.endInclusive - phases.start)
         }
         val refresh = 1 / hz
         // When each flip reaches the goggles: some delay, then the next refresh of the panel.

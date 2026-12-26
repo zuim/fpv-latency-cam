@@ -92,7 +92,9 @@ class FlasherActivity : Activity() {
 
     private fun flip() {
         light(!lit)
-        clock.postDelayed(::flip, 500L + Random.nextLong(100))
+        // Varied, as a steady beat could stay in step with the video link and hide part of the spread.
+        // Above 167 ms: more than three flashes a second can trigger seizures.
+        clock.postDelayed(::flip, 200L + Random.nextLong(100))
     }
 
     private fun light(on: Boolean) {

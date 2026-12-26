@@ -8,10 +8,14 @@ import org.junit.runners.Parameterized
 
 /** Simulated goggles with a black bar running down the screen, lit for [lit] of the time. */
 @RunWith(Parameterized::class)
-class RollingDetectorTest(private val hz: Double, private val lit: Double, private val color: Boolean, private val wide: Boolean, private val fps: Double) {
+class RollingDetectorTest(
+    private val hz: Double, private val lit: Double, private val color: Boolean, private val wide: Boolean, private val fps: Double, private val quick: Boolean,
+) {
+    private fun clip() = RollingBar(hz, lit, color, wide, seed = 7, fps = fps, phases = if (quick) 0.2..0.3 else 0.45..0.57)
+
     @Test
     fun `reads the first new light`() {
-        val clip = RollingBar(hz, lit, color, wide, seed = 7, fps = fps)
+        val clip = clip()
         val (flashes, rolling) = Method.AUTO.detect(clip.source, clip.display)
         assertTrue("taken for a steady screen", rolling)
         for (rising in if (color) listOf(true, false) else listOf(true)) {
@@ -23,7 +27,7 @@ class RollingDetectorTest(private val hz: Double, private val lit: Double, priva
 
     @Test
     fun `readings that count are right although the camera skips`() {
-        val clip = RollingBar(hz, lit, color, wide, seed = 7, fps = fps)
+        val clip = clip()
         val batch = (fps / 60).toInt()
         // A skip at every flash, at another moment each time: before it, over the source, between, over the display, after it.
         val gone = clip.truth.flatMapIndexed { k, t -> (t.source - 12 + k * 5 % 47).let { it until it + batch } }.toSet()
@@ -47,9 +51,10 @@ class RollingDetectorTest(private val hz: Double, private val lit: Double, priva
 
     companion object {
         @JvmStatic
-        @Parameterized.Parameters(name = "{0} Hz, lit {1}, color {2}, whole screen {3}, {4} fps")
+        @Parameterized.Parameters(name = "{0} Hz, lit {1}, color {2}, whole screen {3}, {4} fps, short flashes {5}")
         // 481 fps is what a Poco F8 Ultra really runs at in its 480 fps mode.
-        fun screens() = listOf(240.0, 481.07).flatMap { fps -> screens(fps) }
+        // The flashers flip every 0.2 to 0.3 s; other lights are slower.
+        fun screens() = listOf(240.0, 481.07).flatMap { fps -> screens(fps) }.flatMap { listOf(it + false, it + true) }
 
         private fun screens(fps: Double) = listOf(59.9, 90.2, 100.3, 120.1, 143.7).flatMapIndexed { i, hz ->
             listOf(0.25, 0.5, 0.8).map { lit -> arrayOf<Any>(hz, lit, true, i % 2 == 0, fps) } + listOf(arrayOf<Any>(hz, 0.5, false, i % 2 == 1, fps))

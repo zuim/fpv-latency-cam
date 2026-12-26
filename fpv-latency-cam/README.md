@@ -8,8 +8,9 @@ source to the first change on the display.
 
 ## Measuring
 
-1. **Flash.** Point the FPV camera at a light that goes hard on and off about once a second. **Flasher** turns a second
-   phone or tablet into one, best in *Color*; on a PC, open [flasher.html](../flasher.html) in a browser. Each light and dark phase has to last longer than the latency.
+1. **Flash.** Point the FPV camera at a light that goes hard on and off. **Flasher** turns a second
+   phone or tablet into one, best in *Color*; on a PC, open [flasher.html](../flasher.html) in a browser. Both change color
+   every 200 to 300 ms. Another light may be slower, but each phase has to outlast the latency and the display's full change.
 2. **Record.** Fix the phone in place, with the source and the goggle screen side by side at the same height.
    Drag the two boxes onto them; pinch or double-tap to look closer, which leaves the recording alone.
    *Meter* sets focus, shutter and ISO for the orange box; after that, change them by hand as needed. Press *Record*, or a volume key, for ten flashes or more. Recording stops after 30 s.
@@ -65,7 +66,7 @@ start screen lists what a phone really offers.
 Many goggles light only part of the screen at a time: filmed fast, a black bar runs down the picture. Then every spot
 goes dark and bright without anything happening. The app notices this and switches to a detector made for it
 (`RollingDetector.kt`). It compares each frame, in color, with earlier ones that had the bar in the same place. The bar
-can only darken a spot, so a spot with a new hue, or brighter than ever before, is new picture for certain.
+can only darken a spot, so a spot with a new hue, or clearly brighter than ever before, is new picture for certain.
 
 That is why *Color* in the Flasher (blue and yellow) works best there. With a white light, only dark → light is
 reliable on such screens. This detector was tested on simulated goggles, not yet on recordings of real ones.

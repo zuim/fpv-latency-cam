@@ -30,7 +30,7 @@ enum class Method(val label: String) {
  * compared, in colour, with the frames before the flash that look most like it, which are those with the bar in
  * the same place.
  *
- * The bar can only dim a cell towards black. A cell that takes on another hue, or gets brighter than it ever was,
+ * The bar can only dim a cell towards black. A cell that takes on another hue, or gets clearly brighter than it ever was,
  * is new picture for certain. That is why a flash between two colours is the best test pattern for such screens.
  * Only when no cell does that, as when a white light goes out, does the picture as a whole decide, and that is
  * less exact.
@@ -42,6 +42,12 @@ object RollingDetector {
 
     /** How many flashes' old pictures are remembered together. */
     private const val NEIGHBOURS = 8
+
+    /**
+     * How bright a cell can get without being new, as a share of its brightest. More than 1, as some positions of the
+     * bar are rare: when its rhythm nearly fits the camera's, it creeps, and the memory may never have seen a cell fully lit.
+     */
+    private const val BRIGHTER = 1.2
 
     /** The most similar frames whose range counts as explained; the bar falls between their positions. */
     private const val MATCHES = 4
@@ -171,11 +177,14 @@ object RollingDetector {
         return 0
     }
 
-    /** What the bar can do to one cell of the old picture: anything between its darkest and its brightest colour. */
+    /** What the bar can do to one cell of the old picture: anything between black and a little more than its brightest colour. */
     private class Shade(px: Array<DoubleArray>, mem: IntArray, private val cell: Int, private val depth: Int) {
         private val dark = DoubleArray(depth)
         private val span = DoubleArray(depth)
         private val length: Double
+
+        /** Where on the line from the darkest to the brightest colour black is; below 0 when the cell was never quite dark. */
+        private val black: Double
 
         init {
             val order = mem.sortedBy { f -> (0 until depth).sumOf { px[f][cell * depth + it] } }
@@ -185,12 +194,13 @@ object RollingDetector {
                 span[c] = order.takeLast(n).sumOf { px[it][cell * depth + c] } / n - dark[c]
             }
             length = span.sumOf { it * it }
+            black = if (length < 1) 0.0 else min(-(0 until depth).sumOf { dark[it] * span[it] } / length, 0.0)
         }
 
         fun distance(frame: DoubleArray, shine: DoubleArray?): Double {
             var along = 0.0
             for (c in 0 until depth) along += (at(frame, shine, c) - dark[c]) * span[c]
-            val share = if (length < 1) 0.5 else (along / length).coerceIn(0.0, 1.0)
+            val share = if (length < 1) 0.5 else (along / length).coerceIn(black, BRIGHTER)
             var sum = 0.0
             for (c in 0 until depth) {
                 val d = at(frame, shine, c) - dark[c] - share * span[c]

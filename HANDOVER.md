@@ -1,6 +1,6 @@
 # Handover: FPV Latency Cam
 
-State of 26 December 2026, version 0.6.1 (versionCode 10). Written so that someone can go on without the earlier
+State of 26 December 2026, version 0.6.2 (versionCode 11). Written so that someone can go on without the earlier
 conversation. `README.md` explains the app to its users; this file is about the work.
 
 ## The task, in the user's words
@@ -88,6 +88,14 @@ only and at most 240 fps below it. The sensor's readout alone takes 1.8 ms of th
 
 `flasher.html` is the app's Flasher as one file for a PC browser, with the page's drawing rate in the corner. Keep its colors
 and timing the same as in `FlasherActivity`.
+
+Both flip every 200 to 300 ms since 0.6.2 (500 to 600 before) for more samples in a recording. Checked by cutting the settled
+frames out of the user's two clips: the first change reads the same down to 60 ms a phase, the full change down to 100 ms. Do not go
+below 167 ms: more than three flashes a second can trigger seizures. Keep the random part, or the flash may lock to the video.
+
+The short flashes brought out a flaw in `RollingDetector`: when the bar's rhythm nearly fits the camera's, some of its positions
+are rare, and a cell a little darker or brighter than any remembered one passed for new picture, one or two refreshes early.
+Now a cell may go to black, or to 1.2 times its brightest (`BRIGHTER`). In simulation 42 of 4,810 readings were off before, none now.
 
 ### The camera skips a batch every few seconds
 

@@ -40,7 +40,8 @@
       lit = !lit;
       show();
       // The phases vary, as a steady beat could stay in step with the video link and hide part of the spread.
-      next = now + 500 + Math.random() * 100;
+      // They stay above 167 ms: more than three flashes a second can trigger seizures.
+      next = now + 200 + Math.random() * 100;
     }
     if (!since) since = now;
     else frames++;
