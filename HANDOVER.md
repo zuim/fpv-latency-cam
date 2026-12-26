@@ -1,6 +1,6 @@
 # Handover: FPV Latency Cam
 
-State of 26 December 2026, version 0.5.0 (versionCode 5). Written so that someone can go on without the earlier
+State of 26 December 2026, version 0.5.1 (versionCode 6). Written so that someone can go on without the earlier
 conversation. `README.md` explains the app to its users; this file is about the work.
 
 ## The task, in the user's words
@@ -51,8 +51,18 @@ Xiaomi 25102PCBEG, device name `myron`, Snapdragon 8 Elite Gen 5 (SM8850), Andro
    Xiaomi's app uses 2 as well, so the single sensor now comes first.
 4. **A shutter of a whole frame (1/480 s) slows the sensor to 465 fps.** `CaptureMode.longestNs` keeps 4 % free.
 
+Analysis decodes on one thread and reads pixels on up to four (`VideoFrames.readParallel`): about 1,300 frames a second on
+the Poco, four times as fast as before and close to what its decoder does alone. The results are identical.
+
 Also: results come once per 8 frames at 480 fps (about 60 a second), so their rate says nothing about the recording's.
 Decoding while the camera runs failed once ("Pending dequeue output buffer request cancelled"); the lab closes it first.
+
+### Nothing real is faster than 480 fps
+
+Xiaomi's camera app also offers 960 and 1920 fps. Its log shows that the camera then runs at 240 and 480 fps, with the same
+request otherwise, and `XiaomiAlgoMediaInterpolator` makes up the pictures in between. For latency those are worthless: a
+computed picture shows a change at a time nobody saw. Lower resolutions do not help: Android offers 480 fps at 1280x720
+only and at most 240 fps below it. The sensor's readout alone takes 1.8 ms of the 2.1 ms a frame has.
 
 ### What is known about Xiaomi's side
 
@@ -110,7 +120,11 @@ JDK 17 or newer, Android SDK platform 35 (from `dl.google.com`), then `./gradlew
 The APK is signed with the debug key in `signing/debug.keystore` (usual password `android`); Gradle takes it from there. With
 another key the phone refuses the update and the user has to uninstall, which deletes their clips. It is a debug key, not fit for a store release.
 
-There is no Git repository yet. The user was offered one and has not answered.
+Hand out `./gradlew :app:assembleRelease`: same key as the debug build, so either replaces the other, but Android runs it
+faster. `tools/probe.sh` and `run-as` need the debug build.
+
+The project is a local Git repository since 0.5.0, without a remote. It contains the debug key: replace that before
+publishing anything.
 
 ## Licences
 

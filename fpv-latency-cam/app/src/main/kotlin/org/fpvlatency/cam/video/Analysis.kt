@@ -5,6 +5,8 @@ import org.fpvlatency.core.Method
 import org.fpvlatency.core.Region
 import org.fpvlatency.core.RegionReader
 import java.io.File
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicInteger
 
 /** What one pass over a clip found: the flashes and the brightness of both regions, per frame. */
 class Analysis(
@@ -13,26 +15,25 @@ class Analysis(
     val rolling: Boolean = false,
 ) {
     companion object {
-        /** Decodes the whole clip; slow, and stops when its thread is interrupted. [progress] runs on that thread. */
+        /** Decodes the whole clip; slow, and stops when its thread is interrupted. [progress] runs on any thread. */
         fun run(file: File, source: Region, display: Region, method: Method, progress: (Int) -> Unit): Analysis = VideoFrames(file).use { video ->
             val n = video.timesUs.size
-            var readers: Pair<RegionReader, RegionReader>? = null
-            var shown = -1
-            video.read(0, n - 1) { i, y, u, v, color ->
-                val (s, d) = readers ?: run {
-                    val stored = video.size
-                    fun reader(r: Region) = RegionReader(r.toStored(video.rotation).pixels(stored.width, stored.height), n)
-                    (reader(source) to reader(display)).also { readers = it }
+            fun reader(r: Region) = RegionReader(r.toStored(video.rotation).pixels(video.size.width, video.size.height), n)
+            val s = reader(source)
+            val d = reader(display)
+            val done = AtomicInteger()
+            val pool = Executors.newFixedThreadPool((Runtime.getRuntime().availableProcessors() - 1).coerceIn(1, 4))
+            try {
+                video.readParallel(0, n - 1, pool) { i, y, u, v, color ->
+                    s.read(i, y, u, v, color)
+                    d.read(i, y, u, v, color)
+                    val k = done.incrementAndGet()
+                    if (k * 100L / n != (k - 1) * 100L / n) progress((k * 100L / n).toInt())
                 }
-                s.read(i, y, u, v, color)
-                d.read(i, y, u, v, color)
-                val percent = i * 100 / n
-                if (percent != shown) {
-                    shown = percent
-                    progress(percent)
-                }
+            } finally {
+                pool.shutdown()
             }
-            val (s, d) = readers ?: error("No frame of the video could be decoded")
+            check(done.get() > 0) { "No frame of the video could be decoded" }
             val a = s.series()
             val b = d.series()
             val (flashes, rolling) = method.detect(a, b)

@@ -31,6 +31,8 @@ class YuvColor(matrix: YuvMatrix, private val fullRange: Boolean) {
 /**
  * Reads one region of 4:2:0 frames into what the detector needs. Each of the 8 x 8 cells is averaged in YUV
  * and then converted, which is the same as averaging RGB except where single pixels clip, and far cheaper.
+ *
+ * Different frames may be read on different threads at the same time.
  */
 class RegionReader(private val box: IntArray, frames: Int) {
     private val mean = DoubleArray(frames)
@@ -40,15 +42,24 @@ class RegionReader(private val box: IntArray, frames: Int) {
     private val lost = BooleanArray(frames) { true }
     private val w = box[2] - box[0]
     private val h = box[3] - box[1]
-    private val rgb = DoubleArray(3)
-    private var row = ByteArray(0)
+    /** Working memory of one thread. */
+    private class Scratch {
+        val rgb = DoubleArray(3)
+        var row = ByteArray(0)
+        val sums = IntArray(GRID)
+    }
+    private val scratch = object : ThreadLocal<Scratch>() {
+        override fun initialValue() = Scratch()
+    }
 
     fun read(frame: Int, y: Plane, u: Plane, v: Plane, color: YuvColor) {
-        val luma = cellMeans(y, box[0], box[1], w, h)
+        val own = scratch.get()!!
+        val rgb = own.rgb
+        val luma = cellMeans(own, y, box[0], box[1], w, h)
         val cw = max(w / 2, 1)
         val ch = max(h / 2, 1)
-        val cb = cellMeans(u, box[0] / 2, box[1] / 2, cw, ch)
-        val cr = cellMeans(v, box[0] / 2, box[1] / 2, cw, ch)
+        val cb = cellMeans(own, u, box[0] / 2, box[1] / 2, cw, ch)
+        val cr = cellMeans(own, v, box[0] / 2, box[1] / 2, cw, ch)
         val total = DoubleArray(3)
         var weight = 0.0
         for (i in 0 until CELLS) {
@@ -70,33 +81,41 @@ class RegionReader(private val box: IntArray, frames: Int) {
 
     private fun span(i: Int, size: Int) = (i + 1) * size / GRID - i * size / GRID
 
-    private fun cellMeans(p: Plane, x0: Int, y0: Int, w: Int, h: Int): DoubleArray {
+    private fun cellMeans(own: Scratch, p: Plane, x0: Int, y0: Int, w: Int, h: Int): DoubleArray {
         val out = DoubleArray(CELLS)
-        val bytes = (w - 1) * p.pixelStride + 1
-        if (row.size < bytes) row = ByteArray(bytes)
+        val step = p.pixelStride
+        val bytes = (w - 1) * step + 1
+        if (own.row.size < bytes) own.row = ByteArray(bytes)
+        val row = own.row
+        val sums = own.sums
         val buffer = p.data.duplicate()
         for (r in 0 until GRID) {
             val from = r * h / GRID
             val to = max((r + 1) * h / GRID, from + 1)
+            sums.fill(0)
             for (y in from until to) {
-                buffer.position((y0 + y) * p.rowStride + x0 * p.pixelStride + p.offset)
+                buffer.position((y0 + y) * p.rowStride + x0 * step + p.offset)
                 buffer.get(row, 0, bytes)
                 for (c in 0 until GRID) {
                     val left = c * w / GRID
                     val right = max((c + 1) * w / GRID, left + 1)
                     var sum = 0
-                    var i = left * p.pixelStride
-                    val end = right * p.pixelStride
-                    while (i < end) {
-                        sum += row[i].toInt() and 255
-                        i += p.pixelStride
+                    if (step == 1) {
+                        for (i in left until right) sum += row[i].toInt() and 255
+                    } else {
+                        var i = left * step
+                        val end = right * step
+                        while (i < end) {
+                            sum += row[i].toInt() and 255
+                            i += step
+                        }
                     }
-                    out[r * GRID + c] += sum.toDouble()
+                    sums[c] += sum
                 }
             }
             for (c in 0 until GRID) {
                 val left = c * w / GRID
-                out[r * GRID + c] /= ((to - from) * (max((c + 1) * w / GRID, left + 1) - left)).toDouble()
+                out[r * GRID + c] = sums[c] / ((to - from) * (max((c + 1) * w / GRID, left + 1) - left)).toDouble()
             }
         }
         return out

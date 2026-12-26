@@ -3,7 +3,7 @@
 # Prints the app's lines and, after a failure, what the driver complained about.
 adb logcat -c
 adb shell am start -W -n org.fpvlatency.cam/.ProbeActivity "$@" >/dev/null
-for _ in $(seq 44); do
+for _ in $(seq 60); do
     out=$(adb logcat -d -v raw -s FpvProbe:I)
     grep -q RESULT <<<"$out" && break
     sleep 0.25

@@ -89,10 +89,13 @@ class ProbeActivity : Activity(), SurfaceHolder.Callback {
 
     /** Reads the last recording the way the app does, without the camera. */
     private fun analyze() = handler.post {
-        val file = File(cacheDir, "probe.mp4")
+        val file = File(cacheDir, text("file", "probe.mp4"))
+        val alone = SystemClock.elapsedRealtime()
+        runCatching { VideoFrames(file).use { v -> v.read(0, v.timesUs.size - 1) { _, _, _, _, _ -> } } }
+        say("decoding alone ${SystemClock.elapsedRealtime() - alone} ms")
         val start = SystemClock.elapsedRealtime()
-        runCatching { Analysis.run(file, Framing.SOURCE, Framing.DISPLAY, Method.AUTO) { if (it % 20 == 0) say("$it %") } }
-            .onSuccess { end("OK ${it.source.size} frames read in ${SystemClock.elapsedRealtime() - start} ms, brightness ${it.source.average()} and ${it.display.average()}, unread ${it.source.count(Float::isNaN)}, flashes ${it.flashes}") }
+        runCatching { Analysis.run(file, Framing.SOURCE, Framing.DISPLAY, Method.AUTO) {  } }
+            .onSuccess { end("OK ${it.source.size} frames read in ${SystemClock.elapsedRealtime() - start} ms, brightness ${it.source.average()} and ${it.display.average()}, unread ${it.source.count(Float::isNaN)}, flashes ${it.flashes.joinToString(" ") { f -> "${f.source}+${f.display?.minus(f.source)}" }}, sum ${it.source.contentHashCode()} ${it.display.contentHashCode()}") }
             .onFailure { end("FAILED after ${SystemClock.elapsedRealtime() - start} ms: ${it.stackTraceToString().take(900)}") }
     }
 

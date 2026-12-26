@@ -17,6 +17,9 @@ import org.fpvlatency.core.YuvMatrix
 import java.io.Closeable
 import java.io.File
 import java.util.concurrent.CancellationException
+import java.util.concurrent.ExecutionException
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Future
 
 /** Exact, frame-numbered access to a video file. Not thread safe: use it from one thread. */
 class VideoFrames(file: File) : Closeable {
@@ -36,6 +39,10 @@ class VideoFrames(file: File) : Closeable {
 
     /** Rate the camera shot at, when the file says so (slow-motion files). */
     val taggedCaptureFps: Double?
+
+    /** Set while pictures are read on other threads; [busy] holds those being read, by their decoder buffers. */
+    private var pool: ExecutorService? = null
+    private val busy = ArrayDeque<Pair<Int, Future<*>>>()
 
     private var position = -1
     private var inputDone = false
@@ -84,6 +91,41 @@ class VideoFrames(file: File) : Closeable {
         }
     }
 
+    /**
+     * Like [read], but calls [use] on the threads of [pool], for several frames at once and in any order. Decoding is much
+     * faster than reading pixels, so this uses the cores that would otherwise wait. All calls are over when it returns.
+     */
+    fun readParallel(first: Int, last: Int, pool: ExecutorService, use: (index: Int, y: Plane, u: Plane, v: Plane, color: YuvColor) -> Unit) {
+        this.pool = pool
+        try {
+            read(first, last, use)
+            while (busy.isNotEmpty()) finishOldest()
+        } finally {
+            this.pool = null
+            // The pictures belong to the decoder: nobody may still be reading them when it goes on or is closed.
+            while (busy.isNotEmpty()) runCatching { finishOldest() }
+        }
+    }
+
+    /** Waits for the oldest picture being read and gives it back to the decoder. Not to be interrupted, see above. */
+    private fun finishOldest() {
+        val (buffer, work) = busy.removeFirst()
+        var interrupted = false
+        try {
+            while (true) try {
+                work.get()
+                break
+            } catch (_: InterruptedException) {
+                interrupted = true
+            } catch (e: ExecutionException) {
+                throw e.cause ?: e
+            }
+        } finally {
+            codec?.releaseOutputBuffer(buffer, false)
+            if (interrupted) Thread.currentThread().interrupt()
+        }
+    }
+
     /** Frame [index] upright, at most [maxWidth] pixels wide before turning. */
     fun bitmap(index: Int, maxWidth: Int = 1280): Bitmap? {
         var out: Bitmap? = null
@@ -112,6 +154,7 @@ class VideoFrames(file: File) : Closeable {
     /** Feeds the decoder and takes at most one picture; false at the end of the video. */
     private fun step(use: (Int, Image) -> Unit): Boolean {
         val c = codec!!
+        while (busy.isNotEmpty() && (busy.size >= HELD || busy.first().second.isDone)) finishOldest()
         while (!inputDone) {
             val i = c.dequeueInputBuffer(0)
             if (i < 0) break
@@ -129,6 +172,7 @@ class VideoFrames(file: File) : Closeable {
         if (o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) color = color(c.outputFormat)
         if (o < 0) return true
         var retry = -1
+        var handedOver = false
         try {
             if (info.size > 0) {
                 val index = nearest(info.presentationTimeUs)
@@ -137,16 +181,21 @@ class VideoFrames(file: File) : Closeable {
                     check(!software) { "This phone cannot hand out decoded pictures" }
                     retry = index
                 } else {
-                    use(index, image)
+                    val p = pool
+                    if (p == null) use(index, image) else {
+                        busy += o to p.submit { use(index, image) }
+                        handedOver = true
+                    }
                     position = maxOf(position, index)
                 }
             }
         } finally {
-            c.releaseOutputBuffer(o, false)
+            if (!handedOver) c.releaseOutputBuffer(o, false)
         }
         if (retry >= 0) {
             // Some hardware decoders only output to a screen. Android's own decoder is slower but always readable.
             software = true
+            while (busy.isNotEmpty()) finishOldest()
             c.release()
             codec = null
             seek(retry)
@@ -262,6 +311,9 @@ class VideoFrames(file: File) : Closeable {
     private fun MediaFormat.int(key: String) = if (containsKey(key)) getInteger(key) else null
 
     private companion object {
+        /** Pictures taken from the decoder at a time. It has only a few to spare and stops when it runs out. */
+        const val HELD = 4
+
         const val YCBCR_P010 = 54 // ImageFormat.YCBCR_P010, named from API 31 on
     }
 }

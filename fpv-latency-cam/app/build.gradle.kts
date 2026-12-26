@@ -11,8 +11,8 @@ android {
         applicationId = "org.fpvlatency.cam"
         minSdk = 28
         targetSdk = 35
-        versionCode = 5
-        versionName = "0.5.0"
+        versionCode = 6
+        versionName = "0.5.1"
     }
 
     signingConfigs {
@@ -22,6 +22,12 @@ android {
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
+        }
+    }
+    buildTypes {
+        // The one to hand out: Android runs it faster than a debug build. Same key, so either replaces the other.
+        release {
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     buildFeatures {

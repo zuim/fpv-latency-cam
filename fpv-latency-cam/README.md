@@ -79,14 +79,18 @@ reliable on such screens. This detector was tested on simulated goggles, not yet
 ## Tested on
 
 A Poco F8 Ultra (Android 17) runs 1280x720 at 480 fps, measured 481, and 1920x1080 at 240 fps, both with manual shutter
-and ISO.
+and ISO. Its camera app's 960 and 1920 fps are 240 and 480 fps with computed pictures in between, so they are no use for
+measuring.
+
+Other phones with Android 9 or newer should work at whatever rate they offer to apps, but none has been tried yet.
+Without a fast mode, videos from the phone's own camera app can be imported.
 
 ## Building
 
 Needs JDK 17+ and the Android SDK (platform 35).
 
 ```bash
-./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug
+./gradlew :core:test :app:testDebugUnitTest :app:assembleRelease
 ```
 
 - `core/`: detector, frame clock, statistics, export and pixel reading. Plain Kotlin, no Android.
