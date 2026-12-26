@@ -48,6 +48,16 @@ class Timing(val timesUs: LongArray, val captureFps: Double? = null) {
 
     fun framesBetween(a: Int, b: Int) = slots[b] - slots[a]
     fun msBetween(a: Int, b: Int) = framesBetween(a, b) * frameMs
+
+    /**
+     * How many frames earlier something first seen in frame [i] may have happened, because the camera dropped frames
+     * right before it or up to [back] frames before that. 0 when none are missing there.
+     */
+    fun doubt(i: Int, back: Int = 0): Int {
+        if (i !in slots.indices) return 0
+        val gap = (i downTo max(i - back, 1)).firstOrNull { slots[it] - slots[it - 1] > 1 } ?: return 0
+        return slots[i] - slots[gap - 1] - 1
+    }
     fun spansDrop(a: Int, b: Int) = gaps.any { it > a && it <= b }
 
     /** Index of the frame closest to [us]. */

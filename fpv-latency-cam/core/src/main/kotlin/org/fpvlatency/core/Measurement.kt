@@ -1,6 +1,8 @@
 package org.fpvlatency.core
 
 import java.util.Locale
+import kotlin.math.ceil
+import kotlin.math.max
 import kotlin.math.sqrt
 
 enum class Direction(val label: String) {
@@ -9,16 +11,23 @@ enum class Direction(val label: String) {
     fun includes(rising: Boolean) = this == BOTH || rising == (this == RISING)
 }
 
-/** A user's change to one flash, keyed by the source frame the detector reported. */
-data class Edit(val source: Int? = null, val display: Int? = null, val excluded: Boolean = false) {
-    val isEmpty get() = source == null && display == null && !excluded
+/**
+ * A user's change to one flash, keyed by the source frame the detector reported. [excluded] is null while the
+ * user has not said whether the flash counts; then [Reading.unsure] decides.
+ */
+data class Edit(val source: Int? = null, val display: Int? = null, val excluded: Boolean? = null) {
+    val isEmpty get() = source == null && display == null && excluded == null
 }
 
 /** One flash as shown: the detector's reading with the user's edits applied. */
 data class Reading(
     val key: Int, val rising: Boolean, val source: Int, val display: Int?,
     val frames: Int?, val ms: Double?, val excluded: Boolean, val edited: Boolean, val spansDrop: Boolean,
+    /** By how many frames the reading can be off because the camera dropped some just when the source or display changed. */
+    val doubt: Int,
 ) {
+    /** A change fell into a gap, so when it happened is not known. Left out unless the user counts it. */
+    val unsure get() = ms != null && doubt > 0
     val counts get() = ms != null && !excluded
 }
 
@@ -36,20 +45,28 @@ data class Stats(val n: Int, val mean: Double, val median: Double, val min: Doub
 class Measurement(
     val timing: Timing, flashes: List<Flash>, edits: Map<Int, Edit>, direction: Direction, val rolling: Boolean = false,
 ) {
+    /** Frames for which a black bar can hide a new picture: a screen refreshes at least about 60 times a second. */
+    private val dark = if (rolling && timing.frameMs > 0) ceil(1000 / 60.0 / timing.frameMs).toInt() else 0
+
     val readings: List<Reading> = flashes.filter { direction.includes(it.rising) }.map { f ->
         val e = edits[f.source] ?: Edit()
         val source = e.source ?: f.source
         val display = (e.display ?: f.display)?.takeIf { it >= source }
+        val doubt = if (display == null) 0 else
+            max(timing.doubt(source), timing.doubt(display, dark.coerceAtMost(display - source - 1).coerceAtLeast(0)))
         Reading(
             key = f.source, rising = f.rising, source = source, display = display,
             frames = display?.let { timing.framesBetween(source, it) },
             ms = display?.let { timing.msBetween(source, it) },
-            excluded = e.excluded, edited = e.source != null || e.display != null,
+            excluded = e.excluded ?: (doubt > 0), edited = e.source != null || e.display != null,
             spansDrop = display != null && timing.spansDrop(source, display),
+            doubt = doubt,
         )
     }
     val stats = Stats.of(readings.filter { it.counts }.map { it.ms!! })
     val noReading = readings.count { it.display == null }
+    /** Flashes left out because a change fell into a gap. */
+    val unsure = readings.count { it.unsure && it.excluded }
 
     /** Things that make the numbers doubtful, worst first. */
     val warnings: List<String> = buildList {
@@ -61,7 +78,13 @@ class Measurement(
         }
         val n = stats?.n ?: 0
         if (n in 1..9) add("Only $n ${if (n == 1) "flash" else "flashes"} measured. Record 10 or more for a solid average.")
-        if (timing.droppedFrames > 0) add("The camera dropped ${timing.droppedFrames} frames. Flashes that span a drop are marked.")
+        if (timing.droppedFrames > 0) add(
+            "The camera dropped ${timing.droppedFrames} frames. " + when (unsure) {
+                0 -> "The readings allow for that."
+                1 -> "1 flash changed in such a gap and is left out."
+                else -> "$unsure flashes changed in such a gap and are left out."
+            },
+        )
         if (direction != Direction.RISING) add(
             if (rolling) "Light → dark readings are unreliable on a screen with a black bar, unless the source flashes between two colors."
             else "Light → dark readings are less proven than dark → light ones.",
@@ -82,6 +105,7 @@ object Report {
                 "no-reading".takeIf { r.display == null },
                 "edited".takeIf { r.edited },
                 "dropped-frame".takeIf { r.spansDrop },
+                "change-in-gap".takeIf { r.unsure },
             )
             append(
                 listOf(
@@ -99,6 +123,7 @@ object Report {
             append("Median ${fmt(s.median)} ms · mean ${fmt(s.mean)} ms\n")
             append("Range ${fmt(s.min)} to ${fmt(s.max)} ms · std dev ${fmt(s.stdDev)} ms · ${s.n} flashes\n")
         }
+        if (m.unsure > 0) append("Left out: ${m.unsure} that changed while the camera dropped frames\n")
         append("Resolution: one frame = ${fmt(m.timing.frameMs)} ms (${fmt(m.timing.fps, 0)} fps)\n")
         for ((k, v) in info.setup) append(k).append(": ").append(v).append('\n')
     }

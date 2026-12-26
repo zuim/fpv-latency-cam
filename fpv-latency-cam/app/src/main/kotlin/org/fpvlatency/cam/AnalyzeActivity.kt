@@ -369,8 +369,15 @@ class AnalyzeActivity : Activity() {
             if (f in r.source..last) edit(r) { it.copy(display = f) } else toast("The display has to change after the source.")
         })
         editor.addView(row(
-            button(if (r.excluded) "Count again" else "Leave out", compact = true) { edit(r) { it.copy(excluded = !it.excluded) } },
-            button("Undo edits", compact = true) { edit(r) { Edit() } }.apply { show(r.edited || r.excluded) },
+            button(if (r.excluded) "Count again" else "Leave out", compact = true) {
+                edit(r) { it.copy(excluded = (!r.excluded).takeIf { left -> left != r.unsure }) }
+            },
+            button("Undo edits", compact = true) { edit(r) { Edit() } }.apply { show(r.key in clip.edits) },
+        ))
+        if (r.unsure) editor.addView(label(
+            "⚠ The camera dropped frames just as this flash changed. The reading can be off by up to " +
+                "${fmt(r.doubt * measurement!!.timing.frameMs)} ms" + if (r.excluded) ", so it is left out." else ".",
+            14f, Ink.MUTED,
         ))
     }
 
@@ -379,7 +386,7 @@ class AnalyzeActivity : Activity() {
         readings.forEachIndexed { i, r ->
             val notes = listOfNotNull(
                 "light → dark".takeIf { !r.rising && clip.direction == Direction.BOTH },
-                "edited".takeIf { r.edited }, "⚠ dropped frame".takeIf { r.spansDrop }, "left out".takeIf { r.excluded },
+                "edited".takeIf { r.edited }, (if (r.unsure) "⚠ changed in a gap" else "spans a gap").takeIf { r.unsure || r.spansDrop }, "left out".takeIf { r.excluded },
             ).joinToString(" · ")
             val dim = if (r.counts) Ink.TEXT else Ink.MUTED
             list.addView(row(

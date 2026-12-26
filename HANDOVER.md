@@ -1,6 +1,6 @@
 # Handover: FPV Latency Cam
 
-State of 26 December 2026, version 0.5.1 (versionCode 6). Written so that someone can go on without the earlier
+State of 26 December 2026, version 0.5.2 (versionCode 7). Written so that someone can go on without the earlier
 conversation. `README.md` explains the app to its users; this file is about the work.
 
 ## The task, in the user's words
@@ -63,6 +63,23 @@ Xiaomi's camera app also offers 960 and 1920 fps. Its log shows that the camera 
 request otherwise, and `XiaomiAlgoMediaInterpolator` makes up the pictures in between. For latency those are worthless: a
 computed picture shows a change at a time nobody saw. Lower resolutions do not help: Android offers 480 fps at 1280x720
 only and at most 240 fps below it. The sensor's readout alone takes 1.8 ms of the 2.1 ms a frame has.
+
+### PC flasher
+
+`flasher.html` is the app's Flasher as one file for a PC browser, with the page's drawing rate in the corner. Keep its colors
+and timing the same as in `FlasherActivity`.
+
+### The camera skips a batch every few seconds
+
+At 480 and at 240 fps the Poco loses 16.6 ms of frames (one batch: 8 or 4 frames) about every 4 to 6 s. The driver log shows
+that they are never captured. It happens without recording and with the preview off screen, so encoder, file writing and
+display are not to blame; the cause is unknown. Using the phone meanwhile (screenshots, adb queries) seems to make it worse.
+Whether Xiaomi's camera app skips too has not been checked.
+
+Latencies across a gap are right, since `Timing` counts the lost frames. A flash whose source or display changes in the gap
+can be off by the whole gap, so `Measurement` leaves it out (`Reading.unsure`) unless the user counts it. Behind a black bar
+the change may show only after the gap, so there one refresh (1/60 s) before the display's change counts too. In simulated
+black-bar clips with a skip near every flash, no wrong reading of 2,873 counted ones was due to a skip.
 
 ### What is known about Xiaomi's side
 

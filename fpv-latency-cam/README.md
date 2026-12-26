@@ -9,7 +9,7 @@ source to the first change on the display.
 ## Measuring
 
 1. **Flash.** Point the FPV camera at a light that goes hard on and off about once a second. **Flasher** turns a second
-   phone or tablet into one, best in *Color*. Each light and dark phase has to last longer than the latency.
+   phone or tablet into one, best in *Color*; on a PC, open [flasher.html](../flasher.html) in a browser. Each light and dark phase has to last longer than the latency.
 2. **Record.** Fix the phone in place, with the source and the goggle screen side by side at the same height. Tap the
    picture to focus and meter. Press *Record*, or a volume key, for ten flashes or more. Recording stops after 30 s.
 3. **Measure.** Drag the blue box onto the source and the orange box onto the display, then *Measure*.
@@ -71,7 +71,8 @@ reliable on such screens. This detector was tested on simulated goggles, not yet
 ## Accuracy
 
 - One reading is a whole number of frames: 2.1 ms at 480 fps, 4.2 ms at 240 fps, 8.3 ms at 120 fps. The average of many flashes is finer.
-- Dropped frames are found from the timestamps and counted in. Affected flashes are marked.
+- Dropped frames are found from the timestamps and counted in. A flash that changes just while frames are missing can be
+  off by the whole gap, so it is marked and left out of the average; *Count again* overrules that.
 - If the display is lower or higher in the picture than the source, the rolling shutter shifts the result. The app
   says by how much when the camera reports its readout time.
 - Light → dark readings can be switched on, but are less proven; the default is dark → light.

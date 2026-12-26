@@ -70,6 +70,42 @@ class MeasurementTest {
     }
 
     @Test
+    fun `a flash that changes in a gap is left out`() {
+        // 480 fps, and the camera skips the eight frames before stored frames 100, 208 and 305.
+        val gone = (100..107) + (216..223) + (321..328)
+        val t = Timing(clock(500, 1e6 / 481).filterIndexed { i, _ -> i !in gone }.toLongArray())
+        assertArrayEquals(intArrayOf(100, 208, 305), t.gaps)
+        assertEquals(listOf(0, 0, 8, 0), listOf(0, 99, 100, 101).map { t.doubt(it) })
+        assertEquals(listOf(9, 10, 0), listOf(101, 102, 103).map { t.doubt(it, back = 2) })
+        val flashes = listOf(
+            Flash(true, 20, 40), Flash(true, 100, 120), // the source changed in the gap
+            Flash(true, 190, 208), // the display did
+            Flash(true, 290, 310), // spans one, both changes seen
+            Flash(true, 305, null, NoReading.NO_RESPONSE), Flash(true, 400, 420),
+        )
+        val m = Measurement(t, flashes, emptyMap(), Direction.RISING)
+        assertEquals(listOf(false, true, true, false, false, false), m.readings.map { it.excluded })
+        assertEquals(listOf(false, true, true, false, false, false), m.readings.map { it.unsure })
+        assertEquals(2, m.unsure)
+        assertEquals(3, m.stats!!.n)
+        assertEquals(28, m.readings[3].frames)
+        assertTrue(m.warnings.any { "2 flashes" in it && "left out" in it })
+        val info = ReportInfo("t", emptyList())
+        assertTrue(Regex("\n2,rising,100,120,20,[0-9.]+,Y,change-in-gap\n").containsMatchIn(Report.csv(m, info)))
+        assertTrue(Regex("\n4,rising,290,310,28,[0-9.]+,N,dropped-frame\n").containsMatchIn(Report.csv(m, info)))
+        assertTrue("Left out: 2" in Report.text(m, info))
+
+        // The user has the last word, and an edit that says nothing about counting does not change the rule.
+        val edits = mapOf(100 to Edit(excluded = false), 190 to Edit(source = 191), 20 to Edit(excluded = true))
+        assertEquals(listOf(true, false, true, false, false, false), Measurement(t, flashes, edits, Direction.RISING).readings.map { it.excluded })
+        assertEquals(1, Measurement(t, flashes, edits, Direction.RISING).unsure)
+
+        // Behind a black bar the new picture can show a little after the gap it came in; what the source did before is no doubt.
+        val bar = Measurement(t, listOf(Flash(true, 190, 212), Flash(true, 306, 310), Flash(true, 190, 230)), emptyMap(), Direction.RISING, rolling = true)
+        assertEquals(listOf(12, 0, 0), bar.readings.map { it.doubt })
+    }
+
+    @Test
     fun `nothing to measure`() {
         val m = Measurement(Timing(LongArray(0)), emptyList(), emptyMap(), Direction.BOTH)
         assertNull(m.stats)

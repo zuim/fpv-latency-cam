@@ -21,6 +21,30 @@ class RollingDetectorTest(private val hz: Double, private val lit: Double, priva
         }
     }
 
+    @Test
+    fun `readings that count are right although the camera skips`() {
+        val clip = RollingBar(hz, lit, color, wide, seed = 7, fps = fps)
+        val batch = (fps / 60).toInt()
+        // A skip at every flash, at another moment each time: before it, over the source, between, over the display, after it.
+        val gone = clip.truth.flatMapIndexed { k, t -> (t.source - 12 + k * 5 % 47).let { it until it + batch } }.toSet()
+        val kept = (0 until clip.frames).filter { it !in gone }
+        fun cut(s: RoiSeries) = RoiSeries(
+            kept.map { s.mean[it] }.toDoubleArray(), kept.map { s.bgr[it] }.toTypedArray(), kept.map { s.cells[it] }.toTypedArray(),
+            null, s.colors?.let { c -> kept.map { c[it] }.toTypedArray() },
+        )
+        val timing = Timing(kept.map { (it * 1e6 / fps).toLong() }.toLongArray())
+        val (flashes, rolling) = Method.AUTO.detect(cut(clip.source), cut(clip.display))
+        val m = Measurement(timing, flashes, emptyMap(), if (color) Direction.BOTH else Direction.RISING, rolling)
+        val wrong = m.readings.filter { it.counts }.mapNotNull { r ->
+            val t = clip.truth.filter { it.rising == r.rising }.minBy { kotlin.math.abs(it.source - kept[r.source]) }
+            "source ${t.source} read ${kept[r.source]}, display ${t.display} read ${kept[r.display!!]}, skips ${gone.filter { it in t.source - 12..t.display.last + 12 }}"
+                .takeIf { kept[r.source] != t.source || kept[r.display!!] !in t.display }
+        }
+        assertEquals(emptyList<String>(), wrong)
+        assertTrue("some skips hit", m.unsure > 0)
+        assertTrue("others do not", m.stats!!.n >= 5)
+    }
+
     companion object {
         @JvmStatic
         @Parameterized.Parameters(name = "{0} Hz, lit {1}, color {2}, whole screen {3}, {4} fps")

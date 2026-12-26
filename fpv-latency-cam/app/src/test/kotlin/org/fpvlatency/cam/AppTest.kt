@@ -71,7 +71,7 @@ class AppTest {
         setup = listOf("Camera" to "Phone, 240 fps · 1920×1080", "Exposure" to "1/240 s, ISO 400, manual")
         skewMs = 3.5
         analysis = sample()
-        edits = mapOf(217 to Edit(excluded = true), 344 to Edit(display = 352))
+        edits = mapOf(217 to Edit(excluded = true), 344 to Edit(display = 352), 471 to Edit(excluded = false))
     }
 
     @Test
@@ -90,6 +90,9 @@ class AppTest {
         assertEquals(a.summary, b.summary)
         assertEquals(a.analysis!!.flashes, b.analysis!!.flashes)
         assertEquals(a.analysis!!.source[91], b.analysis!!.source[91], 0.06f)
+        // Files from 0.5.1 and before say "excluded": false for every edited flash; that is not the user's wish to count it.
+        File(b.file.path + ".json").run { writeText(readText().replace("\"counted\":true", "\"old\":true")) }
+        assertEquals(mapOf(217 to Edit(excluded = true), 344 to Edit(display = 352), 471 to Edit()), Clip.all(context).single().edits)
         File(b.file.path + ".json").writeText("{broken")
         assertNull(Clip.all(context).single().analysis)
         b.delete()

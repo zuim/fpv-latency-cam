@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FPV Latency Flasher</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: #00f; font: 16px/1.4 system-ui, sans-serif; color: #fff; overflow: hidden; user-select: none; }
+  body.idle { cursor: none; }
+  #fps, #panel { position: fixed; background: #10141c; border-radius: 10px; }
+  #fps { top: 12px; right: 12px; padding: 4px 12px; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  #panel { left: 50%; bottom: 32px; transform: translateX(-50%); width: min(520px, calc(100% - 32px)); padding: 20px; }
+  .idle #panel { display: none; }
+  p { margin: 0 0 12px; }
+  .more { color: #a9b2c3; font-size: 14px; }
+  button { font: inherit; color: #fff; background: #2a3243; border: 2px solid transparent; border-radius: 8px; padding: 8px 16px; margin: 0 6px 0 0; cursor: pointer; }
+  button[aria-pressed=true] { border-color: #fff; }
+  button:focus-visible { outline: 2px solid #6ab0ff; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div id="fps" title="Pictures this page draws per second">– fps</div>
+<div id="panel">
+  <p>Point the FPV camera at this screen and film it together with the goggles. Click outside this box to hide or show it.</p>
+  <p class="more">Color stays readable when a black bar runs down the goggle screen. Set the monitor to full brightness and its highest refresh rate.</p>
+  <button id="color" aria-pressed="true">Color</button><button id="white" aria-pressed="false">White</button><button id="full">Full screen (F)</button>
+</div>
+<script>
+  // Blue and yellow differ in hue as well as in brightness, so either is told apart from a dark screen.
+  const LIGHTS = { color: ['#00f', '#ff0'], white: ['#000', '#fff'] };
+  const $ = id => document.getElementById(id);
+  let light = 'color', lit = false, next = 0, frames = 0, since = 0;
+
+  function show() { document.body.style.backgroundColor = LIGHTS[light][+lit]; }
+
+  function draw(now) {
+    if (now >= next) {
+      lit = !lit;
+      show();
+      // The phases vary, as a steady beat could stay in step with the video link and hide part of the spread.
+      next = now + 500 + Math.random() * 100;
+    }
+    if (!since) since = now;
+    else frames++;
+    if (now - since >= 1000) {
+      $('fps').textContent = Math.round(frames * 1000 / (now - since)) + ' fps';
+      frames = 0;
+      since = now;
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+
+  function choose(name) {
+    light = name;
+    for (const id in LIGHTS) $(id).setAttribute('aria-pressed', id === name);
+    show();
+  }
+  for (const id in LIGHTS) $(id).onclick = () => choose(id);
+
+  function full() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen().catch(() => {});
+  }
+  $('full').onclick = full;
+  addEventListener('keydown', e => { if (e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey) full(); });
+  addEventListener('click', e => { if (!e.target.closest('#panel, #fps')) document.body.classList.toggle('idle'); });
+
+  // Browsers stop drawing hidden pages, so counting starts over, and they let go of the wake lock.
+  async function awake() {
+    if (document.hidden) return;
+    frames = since = 0;
+    try { await navigator.wakeLock.request('screen'); } catch { /* not offered here: the page works without */ }
+  }
+  document.addEventListener('visibilitychange', awake);
+  awake();
+</script>
+</body>
+</html>

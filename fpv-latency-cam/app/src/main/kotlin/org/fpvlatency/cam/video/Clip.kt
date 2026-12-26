@@ -54,7 +54,8 @@ class Clip(val file: File) {
         summary?.let { o.put("summary", it) }
         o.put("setup", JSONArray(setup.map { JSONArray(listOf(it.first, it.second)) }))
         o.put("edits", JSONArray(edits.map { (k, e) ->
-            JSONObject().put("flash", k).put("source", e.source).put("display", e.display).put("excluded", e.excluded)
+            JSONObject().put("flash", k).put("source", e.source).put("display", e.display)
+                .put("excluded", e.excluded == true).put("counted", e.excluded == false)
         }))
         analysis?.let { a ->
             o.put("flashes", JSONArray(a.flashes.map {
@@ -83,7 +84,9 @@ class Clip(val file: File) {
         setup = o.optJSONArray("setup").orEmpty().map { it as JSONArray; it.getString(0) to it.getString(1) }
         edits = o.optJSONArray("edits").orEmpty().associate {
             it as JSONObject
-            it.getInt("flash") to Edit(it.int("source"), it.int("display"), it.optBoolean("excluded"))
+            // Up to 0.5.1 every edit had "excluded", so false there does not mean that the user wants it counted.
+            val excluded = if (it.optBoolean("excluded")) true else if (it.optBoolean("counted")) false else null
+            it.getInt("flash") to Edit(it.int("source"), it.int("display"), excluded)
         }
         o.optJSONArray("flashes")?.let { list ->
             analysis = Analysis(
