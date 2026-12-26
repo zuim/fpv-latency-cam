@@ -58,8 +58,8 @@ class AppTest {
             val delay = 6 + random.nextInt(5)
             for (f in on until on + 62) source[f] += 160f
             for (f in on + delay until on + delay + 62) display[f] += minOf(1f, (f - on - delay + 1) / 3f) * 90
-            flashes += Flash(true, on, if (k == 7) null else on + delay, if (k == 7) NoReading.NO_RESPONSE else null)
-            flashes += Flash(false, on + 62, on + 62 + delay, null, on + 61.5, on + 62.5 + delay)
+            flashes += Flash(true, on, if (k == 7) null else on + delay, if (k == 7) NoReading.NO_RESPONSE else null, if (k == 7) null else on + delay + 5)
+            flashes += Flash(false, on + 62, on + 62 + delay, null, on + 66 + delay)
         }
         return Analysis(flashes, source, display)
     }

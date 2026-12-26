@@ -11,8 +11,8 @@ android {
         applicationId = "org.fpvlatency.cam"
         minSdk = 28
         targetSdk = 35
-        versionCode = 9
-        versionName = "0.6.0"
+        versionCode = 10
+        versionName = "0.6.1"
     }
 
     signingConfigs {

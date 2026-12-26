@@ -35,7 +35,9 @@ object ReportImage {
         val hero = ink(188f, face = Fonts.race).apply { shader = LinearGradient(M, 0f, M + measureText(fmt(stats.median)), 0f, Ink.GLOW, null, Shader.TileMode.CLAMP) }
         val number = fmt(stats.median)
         c.drawText(number, M, 328f, hero)
-        c.drawText("ms median", M + hero.measureText(number) + 24, 328f, ink(44f, Ink.MUTED))
+        val beside = M + hero.measureText(number) + 24
+        c.drawText("ms median", beside, 328f, ink(44f, Ink.MUTED))
+        m.full?.let { c.drawText("full change ${fmt(it.median)} ms", beside, 268f, ink(44f, face = Fonts.race)) }
 
         val tiles = listOf(
             "Mean" to "${fmt(stats.mean)} ms", "Range" to "${fmt(stats.min)} to ${fmt(stats.max)} ms",

@@ -60,7 +60,7 @@ class Clip(val file: File) {
         analysis?.let { a ->
             o.put("flashes", JSONArray(a.flashes.map {
                 JSONObject().put("rising", it.rising).put("source", it.source).put("display", it.display).put("why", it.why?.name)
-                    .put("sourceHalf", it.sourceHalf).put("displayHalf", it.displayHalf)
+                    .put("full", it.full)
             }))
             o.put("rolling", a.rolling)
             o.put("sourceTrace", trace(a.source)).put("displayTrace", trace(a.display))
@@ -94,7 +94,7 @@ class Clip(val file: File) {
                 list.orEmpty().map {
                     it as JSONObject
                     val why = it.optString("why").ifEmpty { null }?.let(NoReading::valueOf)
-                    Flash(it.getBoolean("rising"), it.getInt("source"), it.int("display"), why, it.double("sourceHalf"), it.double("displayHalf"))
+                    Flash(it.getBoolean("rising"), it.getInt("source"), it.int("display"), why, it.int("full"))
                 },
                 floats(o.getJSONArray("sourceTrace")), floats(o.getJSONArray("displayTrace")), o.optBoolean("rolling"),
             )
@@ -111,7 +111,6 @@ class Clip(val file: File) {
     private fun trace(v: FloatArray) = JSONArray(v.map { Math.round(it * 10) })
     private fun floats(a: JSONArray) = FloatArray(a.length()) { a.getInt(it) / 10f }
     private fun JSONArray?.orEmpty(): List<Any> = if (this == null) emptyList() else List(length()) { get(it) }
-    private fun JSONObject.double(key: String) = optDouble(key).takeIf { !it.isNaN() }
     private fun JSONObject.int(key: String) = if (has(key) && !isNull(key)) getInt(key) else null
 
     companion object {

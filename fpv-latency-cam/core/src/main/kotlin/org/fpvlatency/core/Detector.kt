@@ -45,8 +45,8 @@ enum class NoReading { NO_RESPONSE, AFTER_LOST_FRAME }
 /** One source transition. [display] is null when there is no confident reading. */
 data class Flash(
     val rising: Boolean, val source: Int, val display: Int?, val why: NoReading? = null,
-    /** Where half of each change is reached, between two frames; see [ColorChange]. */
-    val sourceHalf: Double? = null, val displayHalf: Double? = null,
+    /** The frame from which the display has changed fully; see [ColorChange]. */
+    val full: Int? = null,
 )
 
 object Detector {

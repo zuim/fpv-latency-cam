@@ -72,10 +72,10 @@ reliable on such screens. This detector was tested on simulated goggles, not yet
 
 ## Accuracy
 
-- The big number counts to the *start* of the display's change: 5 % of the way from its old to its new color. The app learns
+- The big number counts to the *first change* of the display: 5 % of the way from its old to its new color. The app learns
   both colors from the clip, so any two work. Goggles mirror a little of the source's light at once; that stays below 5 %.
-- *Half* counts to the middle of the change, which is closer to what the eye notices. LCDs need several milliseconds for that.
-  With a black bar there is no such number, and the start is the first trace.
+- *Full change* counts to when the display has done 95 % of the way and stays there; LCDs need many milliseconds for that.
+  With a black bar there is no such number, and the big one is the first trace.
 - Both directions are also shown by themselves, since screens may be faster one way than the other.
 - One reading is a whole number of frames: 2.1 ms at 480 fps, 4.2 ms at 240 fps, 8.3 ms at 120 fps. The average of many flashes is finer.
 - Dropped frames are found from the timestamps and counted in. A flash that changes just while frames are missing can be

@@ -129,35 +129,36 @@ class MeasurementTest {
         val (flashes, rolling) = Method.STEADY.detect(s, d)
         val m = Measurement(Timing(clock(2600, 1e6 / 480)), ColorChange.add(flashes, s, d), emptyMap(), Direction.BOTH, rolling)
         assertTrue(m.readings.size >= 9)
-        // 0.8^n passes one half after 3.1 frames, the first of which is the frame the change starts in; the source jumps between two frames.
-        for (r in m.readings) assertEquals(10 + 2.6, r.halfMs!! * 0.48, 0.2)
+        // 0.8^n falls below 5 % with the 14th frame, and the change starts with the first.
+        for (r in m.readings) assertEquals(10 + 13.0, r.fullMs!! * 0.48, 0.05)
         assertTrue("the detector alone falls for them", flashes.count { it.display!! - it.source < 10 } > 4)
         assertEquals(List(m.readings.size) { 10 }, m.readings.map { it.frames })
-        assertTrue("Half of the change: median" in Report.text(m, ReportInfo("t", emptyList())))
+        assertTrue("Full change: median" in Report.text(m, ReportInfo("t", emptyList())))
 
         // Frames missing on the way there are counted in, but not when they hide the moment itself.
-        val lost = (463..466) + (733..736)
+        val lost = (463..466) + (741..743)
         val (s2, d2) = slowScreen(delay = 10, lost.toSet())
         val t2 = Timing(clock(2600, 1e6 / 480).filterIndexed { i, _ -> i !in lost }.toLongArray())
-        val halves = Measurement(t2, ColorChange.add(Method.STEADY.detect(s2, d2).first, s2, d2), emptyMap(), Direction.BOTH).readings
-        assertEquals(12.6, halves[1].halfMs!! * 0.48, 0.2)
-        assertNull(halves[2].halfMs)
-        assertNull(ColorChange.add(listOf(Flash(true, 200, null), Flash(true, 5, 9)), s, d).firstOrNull { it.displayHalf != null })
+        val fulls = Measurement(t2, ColorChange.add(Method.STEADY.detect(s2, d2).first, s2, d2), emptyMap(), Direction.BOTH).readings
+        assertEquals(23.0, fulls[1].fullMs!! * 0.48, 0.05)
+        assertNull(fulls[2].fullMs)
+        assertEquals(listOf(10, 10), fulls.slice(1..2).map { it.frames })
+        assertNull(ColorChange.add(listOf(Flash(true, 200, null), Flash(true, 5, 9)), s, d).firstOrNull { it.full != null })
     }
 
     @Test
     fun `both directions get their own numbers`() {
         // Dark to light takes 10 frames, light to dark 20; the flash at 700 is left out by hand.
-        val flashes = (0 until 8).map { k -> (100 + 100 * k).let { Flash(k % 2 == 0, it, it + if (k % 2 == 0) 10 else 20, null, it - 0.5, it + if (k % 2 == 0) 12.5 else 22.5) } }
+        val flashes = (0 until 8).map { k -> (100 + 100 * k).let { Flash(k % 2 == 0, it, it + if (k % 2 == 0) 10 else 20, null, it + if (k % 2 == 0) 13 else 23) } }
         val timing = Timing(clock(1000, 1000.0))
         for (d in Direction.entries) {
             val m = Measurement(timing, flashes, mapOf(700 to Edit(excluded = true)), d)
             assertEquals(listOf(Direction.RISING, Direction.FALLING), m.sides.map { it.direction })
             assertEquals(listOf(10.0, 20.0), m.sides.map { it.stats.median })
             assertEquals(listOf(3, 4), m.sides.map { it.stats.n })
-            assertEquals(listOf(13.0, 23.0), m.sides.map { it.half!!.median })
+            assertEquals(listOf(13.0, 23.0), m.sides.map { it.full!!.median })
             assertEquals(if (d == Direction.BOTH) 7 else if (d == Direction.RISING) 3 else 4, m.stats!!.n)
-            assertTrue("Dark → light: start 10.0 ms · half 13.0 ms (median of 3)" in Report.text(m, ReportInfo("t", emptyList())))
+            assertTrue("Dark → light: first 10.0 ms · full 13.0 ms (median of 3)" in Report.text(m, ReportInfo("t", emptyList())))
         }
         assertTrue(Measurement(timing, flashes.filter { it.rising }, emptyMap(), Direction.BOTH).sides.isEmpty())
     }

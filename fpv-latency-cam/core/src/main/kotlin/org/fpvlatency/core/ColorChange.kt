@@ -9,8 +9,8 @@ import kotlin.math.min
  *
  * The detectors report the first trace of anything. On real goggles that is too early: they mirror one or two percent of
  * the source's light at once, and a camera adjusting its exposure can shift the picture before the flash arrives. So the
- * display's answer only starts where [START] of the way is done and never undone. LCD goggles then take several more
- * milliseconds to change for the eye, which is why the moment half of the change is reached is kept as well.
+ * display's answer only starts where [START] of the way is done and never undone. LCD goggles then take many more
+ * milliseconds to get to the new colour, which is why the moment they are there ([FULL]) is kept as well.
  *
  * Not for a screen with a black bar, whose brightness never settles.
  */
@@ -20,6 +20,9 @@ object ColorChange {
 
     /** Share of the change that counts as its start: above any mirrored light, far below what one new video frame brings. */
     private const val START = 0.05
+
+    /** Share that counts as the full change. The last few percent creep in slowly and drown in noise. */
+    private const val FULL = 0.95
 
     /** Changes smaller than this many levels are too close to noise. */
     private const val MIN_CHANGE = 6.0
@@ -31,11 +34,11 @@ object ColorChange {
         val next = min(flashes.getOrNull(k + 1)?.source ?: (f.source + pace), source.size)
         val s = crossing(source, f.source, max(f.source - 3, 1), next)
         val d = crossing(display, f.source, f.source, next)
-        if (s == null || d == null || d.half < s.half) f else f.copy(display = d.start, sourceHalf = s.half, displayHalf = d.half)
+        if (s == null || d == null || d.half < s.half) f else f.copy(display = d.start, full = d.full)
     }
 
-    /** The first frame that shows the change, and between which frames, as a fraction, it gets half way. */
-    private class Way(val start: Int, val half: Double)
+    /** The first frame that shows the change, the first one more than half way, and the one from which it is complete. */
+    private class Way(val start: Int, val half: Int, val full: Int?)
 
     /** The change that begins at [flash], looked for from [from] on. */
     private fun crossing(series: RoiSeries, flash: Int, from: Int, next: Int): Way? {
@@ -55,7 +58,8 @@ object ColorChange {
             // Back from the middle of the change, so that nothing that came and went before it counts.
             var start = i
             while (start > 1 && share[start - 1] >= START) start--
-            return Way(frames[start], frames[i - 1] + (0.5 - share[i - 1]) / (share[i] - share[i - 1]) * (frames[i] - frames[i - 1]))
+            val full = (i until share.size - 2).firstOrNull { k -> (k..k + 2).all { share[it] >= FULL } }
+            return Way(frames[start], frames[i], full?.let { frames[it] })
         }
         return null
     }

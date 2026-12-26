@@ -84,6 +84,7 @@ class AnalyzeActivity : Activity() {
     private lateinit var guide: TextView
     private lateinit var results: LinearLayout
     private lateinit var hero: TextView
+    private lateinit var fullLine: TextView
     private lateinit var statsLine: TextView
     private lateinit var warnings: TextView
     private lateinit var direction: TextView
@@ -268,6 +269,8 @@ class AnalyzeActivity : Activity() {
 
         val s = m.stats
         race(s?.median)
+        fullLine.text = m.full?.let { "Full change after ${fmt(it.median)} ms" }.orEmpty()
+        fullLine.show(m.full != null)
         tiles.removeAllViews()
         if (s != null) for ((name, value) in listOf("Mean" to fmt(s.mean), "Fastest" to fmt(s.min), "Slowest" to fmt(s.max), "Spread" to "±${fmt(s.stdDev)}", "Flashes" to "${s.n}")) {
             tiles.addView(column(label(name, 12f, Ink.MUTED), label(value, 22f, face = Fonts.bold), gap = 2).padded(10, 8).apply { background = card(radius = 12) }.sized(0, WRAP, 1f))
@@ -277,7 +280,7 @@ class AnalyzeActivity : Activity() {
         for (d in m.sides) sides.addView(
             column(
                 label(d.direction.label, 12f, Ink.MUTED), label("${fmt(d.stats.median)} ms", 22f, face = Fonts.bold),
-                label(listOfNotNull(d.half?.let { "half ${fmt(it.median)} ms" }, "${d.stats.n} flashes").joinToString(" · "), 12f, Ink.MUTED), gap = 2,
+                label(listOfNotNull(d.full?.let { "full ${fmt(it.median)} ms" }, "${d.stats.n} flashes").joinToString(" · "), 12f, Ink.MUTED), gap = 2,
             ).padded(10, 8).apply { background = card(radius = 12) }.sized(0, WRAP, 1f),
         )
         sides.show(m.sides.isNotEmpty())
@@ -286,7 +289,7 @@ class AnalyzeActivity : Activity() {
             else "The display box shows no clear response to the flashes."
         } else {
             listOfNotNull(
-                m.half?.let { "Half of the change shows after ${fmt(it.median)} ms. The big number counts to where the change starts." },
+                m.full?.let { "The big number counts to the first change the display shows, the full change to when it has settled on the new color." },
                 "${flown(s.median)} Single readings come in steps of one frame, ${fmt(timing.frameMs)} ms.",
             ).joinToString("\n")
         }
@@ -433,7 +436,7 @@ class AnalyzeActivity : Activity() {
             list.addView(row(
                 label("${i + 1}", 14f, Ink.MUTED).sized(dp(32), WRAP),
                 label(r.ms?.let { "${fmt(it)} ms" } ?: "no reading", 19f, dim, Fonts.bold).sized(dp(104), WRAP),
-                label(listOfNotNull(r.frames?.let { "$it frames" }, r.halfMs?.let { "half ${fmt(it)} ms" }).joinToString("\n"), 14f, Ink.MUTED).sized(dp(96), WRAP),
+                label(listOfNotNull(r.frames?.let { "$it frames" }, r.fullMs?.let { "full ${fmt(it)} ms" }).joinToString("\n"), 14f, Ink.MUTED).sized(dp(96), WRAP),
                 label(notes, 13f, Ink.MUTED).sized(0, WRAP, 1f),
                 gap = 0,
             ).padded(12, 12).apply {
@@ -576,6 +579,7 @@ class AnalyzeActivity : Activity() {
         sides = row(gap = 6)
         share = button("Share result") { share() }
         screen = button("", compact = true) { pickMethod() }
+        fullLine = label("", 24f, face = Fonts.race)
         statsLine = label("", 14f, Ink.MUTED)
         warnings = label("", 14f, Ink.WARNING)
         direction = button("", compact = true) { pickDirection() }
@@ -589,7 +593,7 @@ class AnalyzeActivity : Activity() {
         editor = column(gap = 8).padded(12, 12).apply { background = card() }
         list = column()
         results = column(
-            hero, tiles.sized(FILL, WRAP), sides.sized(FILL, WRAP), statsLine, warnings, share.sized(FILL, WRAP),
+            hero, fullLine, tiles.sized(FILL, WRAP), sides.sized(FILL, WRAP), statsLine, warnings, share.sized(FILL, WRAP),
             row(direction.sized(0, WRAP, 1f), screen.sized(0, WRAP, 1f)).sized(FILL, WRAP),
             legend.sized(FILL, WRAP), chart.sized(FILL, dp(200)),
             label("Brightness, each from its own darkest to its brightest. Pinch to zoom, double-tap for all.", 12f, Ink.MUTED),

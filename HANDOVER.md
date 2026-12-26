@@ -1,6 +1,6 @@
 # Handover: FPV Latency Cam
 
-State of 26 December 2026, version 0.6.0 (versionCode 9). Written so that someone can go on without the earlier
+State of 26 December 2026, version 0.6.1 (versionCode 10). Written so that someone can go on without the earlier
 conversation. `README.md` explains the app to its users; this file is about the work.
 
 ## The task, in the user's words
@@ -64,11 +64,12 @@ Two of the user's clips, blue/yellow at 480 fps, LCD-like goggles without a blac
 - **The bare detector reads too early there.** It reports the first trace of any change. The goggles mirror 1 to 2 % of the
   monitor's light at once, and in some flashes the picture first shifts a few percent the wrong way (probably the FPV
   camera's exposure). `ColorChange` therefore takes the display's start from 5 % of the way between its own old and new color
-  and keeps the moment of 50 % as well. One clip went from 12.5 to about 16 ms (start) and 20 ms (half), both directions
-  together. `Detector` itself is untouched, for the parity test. `ColorChange` is not used with a black bar.
-- **The two directions differ a lot**: 18.7 ms dark → light and 10.4 ms light → dark in that clip (half: 27.7 and 16.5). The
-  cause is not known; the screens' pixels, the FPV camera's exposure and the monitor are candidates. A median over both
-  mixes two groups, so the result screen shows each direction by itself.
+  and keeps the moment of 95 %, the full change, as well (`Flash.full`). The user wants these two and no midpoint; the first
+  change matters most, as the goggles' whole screen is never in view. `Detector` itself is untouched, for the parity test.
+  `ColorChange` is not used with a black bar.
+- Medians, first / full change: clip 12-26-01 dark → light 18.7 / 39.5 ms, light → dark 11.4 / 27.0 ms; clip 12-32-38
+  10.4 / 33.3 and 10.4 / 29.1 ms. So the directions can differ, but not in every shot; why is not known. The result screen
+  shows each by itself.
 - Readings spread over about one 60 Hz video frame, as they should: the flash is not in step with the video.
 - The true latency of that setup is not known, so there is no proof of the absolute value yet. Filming two screens with a known offset would give it.
 - Boxes on the wrong screens give a time close to the flash interval. `looksSwapped` notices and the app offers to swap them.
@@ -116,7 +117,7 @@ Read in public repositories; facts only, no code was taken over.
 
 ### What to do next
 
-1. Find out why the two directions differ, for example by filming black/white too, and check the absolute value against a
+1. Find out why the two directions can differ, for example by filming black/white too, and check the absolute value against a
    known delay. If goggles with a black bar turn up, check `RollingDetector` with them.
 2. 480 fps needs light: indoors it metered ISO 3600 to 4079, the maximum, at the longest shutter.
 3. Whether 172 also works on other Xiaomi phones is unknown. If not, the app falls back by itself.
@@ -133,7 +134,7 @@ Not done, ideas only: correcting instead of only stating the rolling-shutter err
 ## The code
 
 - `core/` plain Kotlin: `Detector` (Bardwell's v1), `RollingDetector` and `Method` (black bar, automatic choice), `Timing`
-  (frame clock, dropped frames), `ColorChange` (start and half of the display's change), `Measurement` (edits, statistics, CSV, text), `PixelReader` (regions of decoded frames),
+  (frame clock, dropped frames), `ColorChange` (first and full change of the display), `Measurement` (edits, statistics, CSV, text), `PixelReader` (regions of decoded frames),
   `ManualProbe` (does the camera obey).
 - `app/.../camera/`: `CaptureMode` (what the phone offers), `Recipe` (ways to start a session), `CameraEngine` (the camera
   screen's session with its fallbacks), `ClipRecorder` (own encoder, and Android's recorder), `CameraLab`, `CameraLog`.
@@ -165,7 +166,7 @@ publishing anything.
 ## Licences
 
 Bardwell's `fpv-latency-tool` declares MIT in its `pyproject.toml` but has no licence file; the detector port and the test
-data come from it. `juliensnz/fpv-latency`, a similar iPhone app, is AGPL: nothing was taken from it, keep it that way. The
+data come from it. Checked on 26 December 2026: v1 is still its newest detector (release 0.3.0). `juliensnz/fpv-latency`, a similar iPhone app, is AGPL: nothing was taken from it, keep it that way. The
 decompiled Xiaomi apps were read for facts; do not copy from them. Barlow Condensed is under the OFL (`licenses/`).
 
 ## Sources
