@@ -1,0 +1,16 @@
+batch-001_49279648_a.gz
+batch-001_49279648_b.gz
+batch-002_524fef50_a.gz
+batch-003_5955484c_a.gz
+batch-003_a5a7c598_a.gz
+synthetic_single-step_a.gz
+synthetic_scanline-ramp_a.gz
+synthetic_staircase-dip_a.gz
+synthetic_strobing_a.gz
+synthetic_creeping-dark-level_a.gz
+synthetic_slow-fade_a.gz
+synthetic_glare_a.gz
+synthetic_stripe-swap_a.gz
+synthetic_soft-source_a.gz
+synthetic_moving-camera_a.gz
+synthetic_no-response_a.gz

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FPV Latency Cam</string>
+    <color name="icon_background">#0B0D13</color>
+    <style name="App" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/icon_background</item>
+        <item name="android:colorAccent">#EFEFEF</item>
+        <item name="android:navigationBarColor">@color/icon_background</item>
+        <item name="android:statusBarColor">@color/icon_background</item>
+        <item name="android:alertDialogTheme">@style/Dialog</item>
+    </style>
+    <style name="Dialog" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorBackground">#1B2130</item>
+        <item name="android:windowBackground">@drawable/dialog</item>
+        <item name="android:colorAccent">#6DB1FF</item>
+    </style>
+</resources>

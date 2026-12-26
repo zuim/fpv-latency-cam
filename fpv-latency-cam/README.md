@@ -1,0 +1,104 @@
+# FPV Latency Cam
+
+Measures the glass-to-glass latency of an FPV video link on an Android phone: record, analyse and share in one app.
+
+It uses the method of Joshua Bardwell's [fpv-latency-tool](https://github.com/joshuabardwell/fpv-latency-tool):
+film a flashing light and the goggles in one high-speed shot, then count the frames from the first change at the
+source to the first change on the display.
+
+## Measuring
+
+1. **Flash.** Point the FPV camera at a light that goes hard on and off about once a second. **Flasher** turns a second
+   phone or tablet into one, best in *Color*. Each light and dark phase has to last longer than the latency.
+2. **Record.** Fix the phone in place, with the source and the goggle screen side by side at the same height. Tap the
+   picture to focus and meter. Press *Record*, or a volume key, for ten flashes or more. Recording stops after 30 s.
+3. **Measure.** Drag the blue box onto the source and the orange box onto the display, then *Measure*.
+4. **Check.** Tap a flash to step through it frame by frame. Move a marker or leave a flash out where needed.
+   *Replay* plays the flash in slow motion.
+5. **Share** a result picture, a CSV table, or both with the video.
+
+Slow-motion videos from other cameras work too: *Import video*, or share one to the app. If the file plays in slow
+motion, set the rate it was shot at.
+
+## The camera
+
+The app lists every fixed rate of 60 fps and up that the phone offers to apps, and starts with the fastest. Slower
+rates are listed only when there is nothing better.
+
+Android has two ways to record fast. Normal sessions guarantee a manual shutter on most phones but often end at 60 or
+120 fps. The constrained high-speed session reaches 240 fps, but there Android lets the camera ignore manual exposure.
+So the app does not assume: it asks for two shutter speeds and checks that both the camera's report and the
+preview's brightness follow.
+
+| Shown | Meaning |
+|---|---|
+| Manual ✓ | Shutter and ISO are obeyed |
+| Manual ? | The camera reports your values, but the scene was too dark or bright to confirm them |
+| Auto, locked | The camera overrides manual values, so exposure is metered and locked; *Brightness* shifts it |
+
+Fast modes can also crash a phone's camera driver ("error 4"), depending on how they are started. The app knows
+several ways and tries them in turn, waiting for the camera service to come back in between:
+
+- the main sensor's own camera, past the phone's multi-lens zoom, where the phone answers for it without listing it;
+- Android's standard way, with single requests where the driver batches by itself;
+- on Xiaomi phones, telling the driver that this is slow motion, which 480 fps needs there;
+- with Android's own recorder instead of the app's encoder, and a few more.
+
+It remembers what worked and goes on to the next slower mode when nothing does. Modes above 240 fps are the default
+where a way to run them is known (Xiaomi), and elsewhere once picked or found by the camera lab.
+
+The *Camera lab* on the start screen tests this phone's fast modes and writes a report to share. That takes about a
+minute. Where none of the usual ways runs the fastest mode, it goes on with some thirty more to find out what breaks
+it, which can take ten minutes.
+
+Stabilisation and, where possible, noise reduction are off. The default shutter is as long as a frame allows, because a
+short one can miss a flash between two frames. In high-speed modes that is 4 % less than a frame: the sensor needs the
+rest, or it slows down.
+
+A phone's own camera app may offer faster modes that the maker keeps from other apps. *Share camera report* on the
+start screen lists what a phone really offers.
+
+## Goggles with a black bar
+
+Many goggles light only part of the screen at a time: filmed fast, a black bar runs down the picture. Then every spot
+goes dark and bright without anything happening. The app notices this and switches to a detector made for it
+(`RollingDetector.kt`). It compares each frame, in color, with earlier ones that had the bar in the same place. The bar
+can only darken a spot, so a spot with a new hue, or brighter than ever before, is new picture for certain.
+
+That is why *Color* in the Flasher (blue and yellow) works best there. With a white light, only dark → light is
+reliable on such screens. This detector was tested on simulated goggles, not yet on recordings of real ones.
+
+## Accuracy
+
+- One reading is a whole number of frames: 2.1 ms at 480 fps, 4.2 ms at 240 fps, 8.3 ms at 120 fps. The average of many flashes is finer.
+- Dropped frames are found from the timestamps and counted in. Affected flashes are marked.
+- If the display is lower or higher in the picture than the source, the rolling shutter shifts the result. The app
+  says by how much when the camera reports its readout time.
+- Light → dark readings can be switched on, but are less proven; the default is dark → light.
+
+## Tested on
+
+A Poco F8 Ultra (Android 17) runs 1280x720 at 480 fps, measured 481, and 1920x1080 at 240 fps, both with manual shutter
+and ISO.
+
+## Building
+
+Needs JDK 17+ and the Android SDK (platform 35).
+
+```bash
+./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug
+```
+
+- `core/`: detector, frame clock, statistics, export and pixel reading. Plain Kotlin, no Android.
+- `app/`: camera, video decoding and screens. No libraries besides Kotlin's own.
+
+`RollingDetectorTest` checks the black-bar detector on simulated goggles of 60 to 144 Hz. `DetectorParityTest` compares the detector with the original's output on Bardwell's reference library, frame by frame.
+`tools/make_fixtures.py` rebuilds its data.
+
+## Credits
+
+The typeface is Barlow Condensed by Jeremy Tribby (SIL Open Font License, `licenses/`).
+
+The detector (`core/.../Detector.kt`) is a port of `core/detect_v1.py` from fpv-latency-tool by Joshua Bardwell, and the
+test data in `core/src/test/resources/reference` is derived from that project's reference library. Its `pyproject.toml`
+declares the MIT licence. This app is not affiliated with him.

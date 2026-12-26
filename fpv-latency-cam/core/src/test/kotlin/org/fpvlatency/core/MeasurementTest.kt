@@ -1,0 +1,156 @@
+package org.fpvlatency.core
+
+import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.nio.ByteBuffer
+
+class MeasurementTest {
+    private fun clock(n: Int, stepUs: Double = 1e6 / 240) = LongArray(n) { (it * stepUs).toLong() }
+
+    @Test
+    fun `a dropped frame does not shorten a latency`() {
+        val times = clock(101).toMutableList().apply { removeAt(50) }.toLongArray()
+        val t = Timing(times)
+        assertEquals(240.0, t.fps, 0.1)
+        assertEquals(1, t.droppedFrames)
+        assertArrayEquals(intArrayOf(50), t.gaps)
+        assertEquals(10, t.framesBetween(45, 54)) // stored nine apart, really ten
+        assertEquals(41.67, t.msBetween(45, 54), 0.01)
+        assertTrue(t.spansDrop(45, 54))
+        assertFalse(t.spansDrop(50, 54))
+    }
+
+    @Test
+    fun `a coarse container clock is not a drop`() {
+        // 240 fps on a 600 Hz clock: 3.33 and 5 ms alternate.
+        val t = Timing(LongArray(200) { (it * 2.5).toLong() * 1_000_000 / 600 })
+        assertEquals(0, t.droppedFrames)
+        assertEquals(240.0, t.fps, 1.0)
+        assertEquals(20, t.framesBetween(30, 50))
+    }
+
+    @Test
+    fun `slow motion files use the rate they were shot at`() {
+        val t = Timing(clock(100, 1e6 / 30), captureFps = 960.0)
+        assertEquals(30.0, t.fileFps, 0.01)
+        assertEquals(10 / 0.96, t.msBetween(10, 20), 1e-9)
+    }
+
+    @Test
+    fun `nearest frame`() {
+        val t = Timing(longArrayOf(0, 100, 200, 300))
+        assertEquals(listOf(0, 1, 2, 3), listOf(-5L, 140L, 151L, 999L).map(t::nearest))
+    }
+
+    @Test
+    fun `edits, exclusions and directions reach the statistics`() {
+        val flashes = listOf(
+            Flash(true, 10, 20), Flash(false, 40, 45), Flash(true, 70, null, NoReading.NO_RESPONSE), Flash(true, 100, 108), Flash(true, 130, 190),
+        )
+        val edits = mapOf(100 to Edit(source = 101, display = 109), 130 to Edit(excluded = true))
+        val m = Measurement(Timing(clock(200, 1000.0)), flashes, edits, Direction.RISING)
+        assertEquals(4, m.readings.size)
+        assertEquals(1, m.noReading)
+        val s = m.stats!!
+        assertEquals(2, s.n)
+        assertEquals(9.0, s.median, 1e-9)
+        assertEquals(1.414, s.stdDev, 1e-3)
+        assertEquals(5, Measurement(m.timing, flashes, edits, Direction.BOTH).readings.size)
+        val csv = Report.csv(m, ReportInfo("Air unit\n=1+1", listOf("Goggles" to "X")))
+        assertEquals("# Air unit =1+1", csv.lines()[0])
+        assertTrue(csv.contains("\n1,rising,10,20,10,10.000,N,\n"))
+        assertTrue(csv.contains("\n2,rising,70,,,,N,no-reading\n"))
+        assertTrue(csv.contains("\n3,rising,101,109,8,8.000,N,edited\n"))
+        assertTrue(csv.contains("\n4,rising,130,190,60,60.000,Y,\n"))
+        assertTrue(Report.text(m, ReportInfo("t", emptyList())).contains("Median 9.0 ms"))
+    }
+
+    @Test
+    fun `nothing to measure`() {
+        val m = Measurement(Timing(LongArray(0)), emptyList(), emptyMap(), Direction.BOTH)
+        assertNull(m.stats)
+        assertTrue(Report.text(m, ReportInfo("t", emptyList())).contains("No readings"))
+        val flat = RoiSeries(DoubleArray(50) { 5.0 }, Array(50) { DoubleArray(3) }, Array(50) { DoubleArray(CELLS) })
+        assertTrue(Detector.detect(flat, flat).isEmpty())
+    }
+
+    @Test
+    fun `regions survive the rotation tag`() {
+        // A mark at the top left of the stored picture is at the top right once turned 90 degrees clockwise.
+        assertRegion(Region(0.0, 0.0, 0.1, 0.2), Region(0.8, 0.0, 1.0, 0.1).toStored(90))
+        assertRegion(Region(0.0, 0.0, 0.1, 0.2), Region(0.9, 0.8, 1.0, 1.0).toStored(180))
+        assertRegion(Region(0.0, 0.0, 0.1, 0.2), Region(0.0, 0.9, 0.2, 1.0).toStored(270))
+        assertArrayEquals(intArrayOf(92, 0, 100, 8), Region(0.99, 0.0, 1.0, 0.01).pixels(100, 100))
+    }
+
+    private fun assertRegion(e: Region, a: Region) {
+        assertArrayEquals(doubleArrayOf(e.left, e.top, e.right, e.bottom), doubleArrayOf(a.left, a.top, a.right, a.bottom), 1e-9)
+    }
+
+    @Test
+    fun `reads cells of NV12 and P010 frames`() {
+        val w = 64
+        val h = 48
+        for (wide in listOf(1, 2)) {
+            val stride = w * wide + 32
+            val y = ByteBuffer.allocateDirect(stride * h)
+            val uv = ByteBuffer.allocateDirect(stride * h / 2)
+            // Limited-range white in the right half of the box, black elsewhere, neutral chroma.
+            for (r in 0 until h) for (c in 0 until w) y.put(r * stride + c * wide + wide - 1, (if (c >= 32) 235 else 16).toByte())
+            for (i in 0 until uv.capacity()) uv.put(i, 128.toByte())
+            val reader = RegionReader(intArrayOf(16, 8, 48, 40), 2)
+            val u = Plane(uv, stride, 2 * wide, wide - 1)
+            // The V plane starts one sample later, as Android hands it out.
+            uv.position(wide)
+            val v = Plane(uv.slice(), stride, 2 * wide, wide - 1)
+            reader.read(1, Plane(y, stride, wide, wide - 1), u, v, YuvColor(YuvMatrix.BT709, false))
+            val s = reader.series()
+            assertTrue(s.lost!![0])
+            assertFalse(s.lost!![1])
+            assertEquals(127.5, s.mean[1], 0.01)
+            assertEquals(0.0, s.cells[1][3], 0.01)
+            assertEquals(255.0, s.cells[1][4], 0.01)
+        }
+    }
+
+    @Test
+    fun `colour conversion`() {
+        val out = DoubleArray(3)
+        YuvColor(YuvMatrix.BT709, false).bgr(63.0, 102.0, 240.0, out) // pure red
+        assertArrayEquals(doubleArrayOf(0.0, 0.0, 255.0), out, 2.0)
+        YuvColor(YuvMatrix.BT601, true).bgr(29.0, 255.0, 107.0, out) // pure blue
+        assertArrayEquals(doubleArrayOf(254.0, 0.0, 0.0), out, 2.0)
+    }
+
+    @Test
+    fun `manual exposure is only trusted when the picture follows`() {
+        val long = ProbeShot(4_000_000, 4_010_000, 100.0)
+        assertEquals(ManualSupport.CONFIRMED, judgeManual(long, ProbeShot(500_000, 498_000, 40.0)))
+        assertEquals(ManualSupport.IGNORED, judgeManual(long, ProbeShot(500_000, 498_000, 99.0)))
+        assertEquals(ManualSupport.IGNORED, judgeManual(long, ProbeShot(500_000, 4_000_000, 40.0)))
+        assertEquals(ManualSupport.IGNORED, judgeManual(long, ProbeShot(500_000, null, 40.0)))
+        assertEquals(ManualSupport.REPORTED, judgeManual(long.copy(brightness = 5.0), ProbeShot(500_000, 498_000, 4.0)))
+        assertEquals(ManualSupport.REPORTED, judgeManual(long.copy(brightness = 255.0), ProbeShot(500_000, 498_000, 250.0)))
+    }
+
+    @Test
+    fun `metered light becomes the longest shutter`() {
+        val frame = 1_000_000_000L / 240
+        assertEquals(frame to 400, longestShutter(frame / 2, 800, 10_000L..frame, 50..6400))
+        val bright = longestShutter(100_000, 100, 10_000L..frame, 50..6400)
+        assertEquals(200_000L to 50, bright)
+        assertEquals(frame to 6400, longestShutter(33_000_000, 6400, 10_000L..frame, 50..6400))
+    }
+
+    @Test
+    fun `a display below the source reads short`() {
+        // Source in the top row, display in the bottom row, 4 ms readout: a simultaneous flash shows up in the
+        // display's rows of the same frame or one before, never later.
+        assertEquals(4.0, rollingShutterMs(Region(0.0, 0.0, 1.0, 0.0), Region(0.0, 1.0, 1.0, 1.0), 4.0), 1e-9)
+        assertEquals(0.0, rollingShutterMs(Region(0.0, 0.2, 0.1, 0.4), Region(0.5, 0.1, 0.9, 0.5), 4.0), 1e-9)
+    }
+}

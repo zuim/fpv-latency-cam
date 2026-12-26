@@ -1,0 +1,231 @@
+FPV Latency Cam 0.2.0
+Xiaomi 25102PCBEG (myron), Android 17, SDK 37
+
+== Back 0 (23 mm)
+level 3, capabilities 0, 9, 3, 7, 4, 5, 1, 6, 2, 19, 18, 20, 11
+exposure [25641, 1000000000] ns, ISO [64, 4079]
+focus: min 10.0 dpt, modes 0, 1, 2, 3, 4, 5
+physical ids 2, 3, 4
+fps ranges [15, 15], [24, 24], [12, 30], [30, 30], [12, 60], [60, 60]
+high speed 1280x720: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240], [30, 480], [60, 480], [480, 480]
+high speed 720x480: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed 640x480: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed 544x306: [30, 120], [60, 120], [120, 120]
+high speed 1920x1080: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed table: 1920/1080/30/120/1 1920/1080/60/120/1 1920/1080/120/120/1 1920/1080/30/240/1 1920/1080/60/240/1 1920/1080/240/240/1 1280/720/30/120/1 1280/720/60/120/1 1280/720/120/120/1 1280/720/30/240/1 1280/720/60/240/1 1280/720/240/240/1 1280/720/30/480/1 1280/720/60/480/1 1280/720/480/480/1 720/480/30/120/1 720/480/60/120/1 720/480/120/120/1 720/480/30/240/1 720/480/60/240/1 720/480/240/240/1 640/480/30/120/1 640/480/60/120/1 640/480/120/120/1 640/480/30/240/1 640/480/60/240/1 640/480/240/240/1 544/306/30/120/1 544/306/60/120/1 544/306/120/120/1
+session keys: android.control.aeTargetFpsRange, android.control.extendedSceneMode, android.control.videoStabilizationMode, android.sensor.testPatternMode, org.codeaurora.qcamera3.sessionParameters.overrideResourceCostValidation, org.codeaurora.qcamera3.sessionParameters.enableMFNR, org.codeaurora.qcamera3.sessionParameters.HDRMode, org.codeaurora.qcamera3.sessionParameters.SnapshotHDRMode, org.codeaurora.qcamera3.sessionParameters.numPCRsBeforeStreamOn, org.codeaurora.qcamera3.sessionParameters.EnableMCXMasterCb, org.codeaurora.qcamera3.sessionParameters.McxYuvCallbackInfo, org.codeaurora.qcamera3.sessionParameters.McxRawCallbackInfo, org.codeaurora.qcamera3.sessionParameters.HDRVideoMode, org.codeaurora.qcamera3.sessionParameters.dynamicFPSConfig, org.codeaurora.qcamera3.sessionParameters.RawCbSourceType, org.codeaurora.qcamera3.sessionParameters.ExtendedMaxZoom, org.codeaurora.qcamera3.sessionParameters.EnableVSR, org.codeaurora.qcamera3.sessionParameters.enableMCTFwithReferenceFrame, org.codeaurora.qcamera3.sessionParameters.enableQLL, org.codeaurora.qcamera3.sessionParameters.contour_version, org.codeaurora.qcamera3.sessionParameters.enableStatsVisualizer, org.codeaurora.qcamera3.sessionParameters.enablePerReqSync, org.codeaurora.qcamera3.sessionParameters.EnableInsensorZoom, org.codeaurora.qcamera3.sessionParameters.EnableSnapshotOnlyInsensorZoom, org.codeaurora.qcamera3.sessionParameters.EnableAutoHDR, org.codeaurora.qcamera3.sessionParameters.numHDRexposure, org.codeaurora.qcamera3.sessionParameters.EnableHDRDCGMode, org.codeaurora.qcamera3.sessionParameters.HDRModePreference, org.codeaurora.qcamera3.sessionParameters.EnableAFBracketing, org.codeaurora.qcamera3.sessionParameters.InduceEventType, org.codeaurora.qcamera3.sessionParameters.InduceErrorType, org.codeaurora.qcamera3.sessionParameters.InduceSessionName, org.codeaurora.qcamera3.sessionParameters.InducePipelineName, org.codeaurora.qcamera3.sessionParameters.InduceNodeName, org.codeaurora.qcamera3.sessionParameters.InducePortId, org.codeaurora.qcamera3.sessionParameters.InduceRequestId, org.codeaurora.qcamera3.sessionParameters.InduceErrorCode, org.codeaurora.qcamera3.sessionParameters.InduceDelayTime, org.codeaurora.qcamera3.sessionParameters.InduceKMDNotifyType, org.codeaurora.qcamera3.sessionParameters.enableSecureMode, org.codeaurora.qcamera3.sessionParameters.EnableAFFocusMap, org.codeaurora.qcamera3.sessionParameters.EnableIdealRAW, org.codeaurora.qcamera3.sessionParameters.EnableSalinet, org.codeaurora.qcamera3.sessionParameters.AICameraMode, org.codeaurora.qcamera3.sessionParameters.EnableAICameraHSR, org.codeaurora.qcamera3.sessionParameters.BlurMode, org.codeaurora.qcamera3.sessionParameters.EnableVIULL, org.codeaurora.qcamera3.sessionParameters.HALOutputBufferCombined, org.codeaurora.qcamera3.sessionParameters.HorizonLevelControl, org.codeaurora.qcamera3.sessionParameters.EnableXCFAOptimization, org.codeaurora.qcamera3.sessionParameters.ExtraPreviewMaxBuffers, org.codeaurora.qcamera3.sessionParameters.EnableOfflineHALZSL, org.codeaurora.qcamera3.sessionParameters.EnableCinematicMode, org.codeaurora.qcamera3.sessionParameters.EISMode, org.codeaurora.qcamera3.sessionParameters.DepthMode, org.codeaurora.qcamera3.sessionParameters.EnableSportHDRMode, org.codeaurora.qcamera3.sessionParameters.EnableVAI, org.codeaurora.qcamera3.sessionParameters.EnableUseFRCtoComplementFramesforVideo, com.qti.qualcomm.spatialVideo.SpatialVideoMode, com.xiaomi.liveshot.enabled, com.xiaomi.camera.asd.smartScene, xiaomi.pro.video.movie.enabled, xiaomi.pro.video.log.enabled, xiaomi.video.cinelook.enabled, xiaomi.videofilter.enabled, com.xiaomi.subdev.custom.enable, com.xiaomi.camera.bokehConfig.stream, com.xiaomi.sessionparams.operation, com.xiaomi.sessionparams.clientName, com.xiaomi.sessionparams.cameraxConnection, com.xiaomi.sessionparams.thirdPartyYUVSnapshot, com.xiaomi.sessionparams.EnableVideoHDR, com.xiaomi.sessionparams.enableLofic, com.xiaomi.sessionparams.selfieUnfold, com.xiaomi.sessionparams.processId, com.xiaomi.sessionparams.MiStreamUsecase, com.xiaomi.sessionparams.remoteConnection, com.xiaomi.sessionparams.gestureEffect, com.xiaomi.sessionparams.customizeFunctionMask, com.xiaomi.sessionparams.jpegrEnable, com.xiaomi.sessionparams.trdCloudSwitch, com.xiaomi.sessionparams.enableVideoSuperEis, com.xiaomi.sessionparams.previewEisMarginInfo, com.xiaomi.sessionparams.videoEisMarginInfo, com.xiaomi.sessionparams.miviEisEnable, com.xiaomi.objectTrackingConfig.FeatureEnable, xiaomi.app.module
+normal 4096x2160: up to 30 fps
+normal 4096x1884: up to 30 fps
+normal 3840x2160: up to 30 fps
+normal 3264x1836: up to 60 fps
+normal 3264x1502: up to 60 fps
+normal 3200x1800: up to 60 fps
+normal 3200x1440: up to 60 fps
+normal 2880x2160: up to 60 fps
+normal 2684x2016: up to 60 fps
+normal 2560x1440: up to 60 fps
+normal 2352x1080: up to 60 fps
+normal 1920x1440: up to 60 fps
+normal 1920x1080: up to 60 fps
+normal 1620x1080: up to 60 fps
+normal 1600x1200: up to 60 fps
+normal 1568x720: up to 60 fps
+normal 1440x1080: up to 60 fps
+normal 1280x960: up to 60 fps
+normal 1280x720: up to 60 fps
+normal 960x720: up to 60 fps
+
+== Front 1 (21 mm)
+level 3, capabilities 0, 9, 3, 7, 4, 5, 1, 6, 2, 19, 18, 20
+exposure [47281, 463475177] ns, ISO [56, 3100]
+focus: min 0.0 dpt, modes 0
+physical ids 
+fps ranges [10, 10], [15, 15], [24, 24], [10, 30], [30, 30], [10, 60], [60, 60]
+high speed 1280x720: [30, 120], [60, 120], [120, 120]
+high speed 720x480: [30, 120], [60, 120], [120, 120]
+high speed 640x480: [30, 120], [60, 120], [120, 120]
+high speed 544x306: [30, 120], [60, 120], [120, 120]
+high speed table: 1280/720/30/120/1 1280/720/60/120/1 1280/720/120/120/1 720/480/30/120/1 720/480/60/120/1 720/480/120/120/1 640/480/30/120/1 640/480/60/120/1 640/480/120/120/1 544/306/30/120/1 544/306/60/120/1 544/306/120/120/1
+session keys: android.control.aeTargetFpsRange, android.control.videoStabilizationMode, android.sensor.testPatternMode, org.codeaurora.qcamera3.sessionParameters.overrideResourceCostValidation, org.codeaurora.qcamera3.sessionParameters.enableMFNR, org.codeaurora.qcamera3.sessionParameters.HDRMode, org.codeaurora.qcamera3.sessionParameters.SnapshotHDRMode, org.codeaurora.qcamera3.sessionParameters.numPCRsBeforeStreamOn, org.codeaurora.qcamera3.sessionParameters.HDRVideoMode, org.codeaurora.qcamera3.sessionParameters.dynamicFPSConfig, org.codeaurora.qcamera3.sessionParameters.RawCbSourceType, org.codeaurora.qcamera3.sessionParameters.ExtendedMaxZoom, org.codeaurora.qcamera3.sessionParameters.EnableVSR, org.codeaurora.qcamera3.sessionParameters.enableMCTFwithReferenceFrame, org.codeaurora.qcamera3.sessionParameters.enableQLL, org.codeaurora.qcamera3.sessionParameters.contour_version, org.codeaurora.qcamera3.sessionParameters.enableStatsVisualizer, org.codeaurora.qcamera3.sessionParameters.EnableInsensorZoom, org.codeaurora.qcamera3.sessionParameters.EnableAutoHDR, org.codeaurora.qcamera3.sessionParameters.numHDRexposure, org.codeaurora.qcamera3.sessionParameters.EnableHDRDCGMode, org.codeaurora.qcamera3.sessionParameters.HDRModePreference, org.codeaurora.qcamera3.sessionParameters.EnableAFBracketing, org.codeaurora.qcamera3.sessionParameters.InduceEventType, org.codeaurora.qcamera3.sessionParameters.InduceErrorType, org.codeaurora.qcamera3.sessionParameters.InduceSessionName, org.codeaurora.qcamera3.sessionParameters.InducePipelineName, org.codeaurora.qcamera3.sessionParameters.InduceNodeName, org.codeaurora.qcamera3.sessionParameters.InducePortId, org.codeaurora.qcamera3.sessionParameters.InduceRequestId, org.codeaurora.qcamera3.sessionParameters.InduceErrorCode, org.codeaurora.qcamera3.sessionParameters.InduceDelayTime, org.codeaurora.qcamera3.sessionParameters.InduceKMDNotifyType, org.codeaurora.qcamera3.sessionParameters.enableSecureMode, org.codeaurora.qcamera3.sessionParameters.EnableAFFocusMap, org.codeaurora.qcamera3.sessionParameters.EnableIdealRAW, org.codeaurora.qcamera3.sessionParameters.EnableSalinet, org.codeaurora.qcamera3.sessionParameters.AICameraMode, org.codeaurora.qcamera3.sessionParameters.EnableAICameraHSR, org.codeaurora.qcamera3.sessionParameters.BlurMode, org.codeaurora.qcamera3.sessionParameters.EnableVIULL, org.codeaurora.qcamera3.sessionParameters.HALOutputBufferCombined, org.codeaurora.qcamera3.sessionParameters.HorizonLevelControl, org.codeaurora.qcamera3.sessionParameters.EnableXCFAOptimization, org.codeaurora.qcamera3.sessionParameters.ExtraPreviewMaxBuffers, org.codeaurora.qcamera3.sessionParameters.EnableOfflineHALZSL, org.codeaurora.qcamera3.sessionParameters.EnableCinematicMode, org.codeaurora.qcamera3.sessionParameters.EISMode, org.codeaurora.qcamera3.sessionParameters.DepthMode, org.codeaurora.qcamera3.sessionParameters.EnableSportHDRMode, org.codeaurora.qcamera3.sessionParameters.EnableVAI, org.codeaurora.qcamera3.sessionParameters.EnableUseFRCtoComplementFramesforVideo, com.xiaomi.liveshot.enabled, com.xiaomi.camera.asd.smartScene, xiaomi.pro.video.movie.enabled, xiaomi.pro.video.log.enabled, xiaomi.video.cinelook.enabled, xiaomi.videofilter.enabled, com.xiaomi.subdev.custom.enable, com.xiaomi.camera.bokehConfig.stream, com.xiaomi.sessionparams.operation, com.xiaomi.sessionparams.clientName, com.xiaomi.sessionparams.cameraxConnection, com.xiaomi.sessionparams.thirdPartyYUVSnapshot, com.xiaomi.sessionparams.EnableVideoHDR, com.xiaomi.sessionparams.enableLofic, com.xiaomi.sessionparams.selfieUnfold, com.xiaomi.sessionparams.processId, com.xiaomi.sessionparams.MiStreamUsecase, com.xiaomi.sessionparams.remoteConnection, com.xiaomi.sessionparams.gestureEffect, com.xiaomi.sessionparams.customizeFunctionMask, com.xiaomi.sessionparams.jpegrEnable, com.xiaomi.sessionparams.trdCloudSwitch, com.xiaomi.sessionparams.enableVideoSuperEis, com.xiaomi.sessionparams.previewEisMarginInfo, com.xiaomi.sessionparams.videoEisMarginInfo, com.xiaomi.sessionparams.miviEisEnable, com.xiaomi.objectTrackingConfig.FeatureEnable, xiaomi.app.module
+normal 2880x2160: up to 30 fps
+normal 3264x1836: up to 30 fps
+normal 3200x1800: up to 30 fps
+normal 2684x2016: up to 30 fps
+normal 3264x1502: up to 30 fps
+normal 3200x1440: up to 30 fps
+normal 2560x1440: up to 30 fps
+normal 1920x1440: up to 30 fps
+normal 2352x1080: up to 30 fps
+normal 1920x1080: up to 30 fps
+normal 1600x1200: up to 30 fps
+normal 1620x1080: up to 30 fps
+normal 1440x1080: up to 30 fps
+normal 1280x960: up to 30 fps
+normal 1568x720: up to 60 fps
+normal 1280x720: up to 60 fps
+normal 960x720: up to 60 fps
+
+== Back 2 (23 mm) (not listed)
+level 3, capabilities 0, 9, 3, 7, 4, 5, 1, 6, 2, 19, 18, 20
+exposure [20002, 1000000000] ns, ISO [64, 4079]
+focus: min 10.0 dpt, modes 0, 1, 2, 3, 4, 5
+physical ids 
+fps ranges [15, 15], [24, 24], [12, 30], [30, 30], [12, 60], [60, 60]
+high speed 1280x720: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240], [30, 480], [60, 480], [480, 480]
+high speed 720x480: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed 640x480: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed 544x306: [30, 120], [60, 120], [120, 120]
+high speed 1920x1080: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed table: 1920/1080/30/120/1 1920/1080/60/120/1 1920/1080/120/120/1 1920/1080/30/240/1 1920/1080/60/240/1 1920/1080/240/240/1 1280/720/30/120/1 1280/720/60/120/1 1280/720/120/120/1 1280/720/30/240/1 1280/720/60/240/1 1280/720/240/240/1 1280/720/30/480/1 1280/720/60/480/1 1280/720/480/480/1 720/480/30/120/1 720/480/60/120/1 720/480/120/120/1 720/480/30/240/1 720/480/60/240/1 720/480/240/240/1 640/480/30/120/1 640/480/60/120/1 640/480/120/120/1 640/480/30/240/1 640/480/60/240/1 640/480/240/240/1 544/306/30/120/1 544/306/60/120/1 544/306/120/120/1
+session keys: android.control.aeTargetFpsRange, android.control.videoStabilizationMode, android.sensor.testPatternMode, org.codeaurora.qcamera3.sessionParameters.overrideResourceCostValidation, org.codeaurora.qcamera3.sessionParameters.enableMFNR, org.codeaurora.qcamera3.sessionParameters.HDRMode, org.codeaurora.qcamera3.sessionParameters.SnapshotHDRMode, org.codeaurora.qcamera3.sessionParameters.numPCRsBeforeStreamOn, org.codeaurora.qcamera3.sessionParameters.HDRVideoMode, org.codeaurora.qcamera3.sessionParameters.dynamicFPSConfig, org.codeaurora.qcamera3.sessionParameters.RawCbSourceType, org.codeaurora.qcamera3.sessionParameters.ExtendedMaxZoom, org.codeaurora.qcamera3.sessionParameters.EnableVSR, org.codeaurora.qcamera3.sessionParameters.enableMCTFwithReferenceFrame, org.codeaurora.qcamera3.sessionParameters.enableQLL, org.codeaurora.qcamera3.sessionParameters.contour_version, org.codeaurora.qcamera3.sessionParameters.enableStatsVisualizer, org.codeaurora.qcamera3.sessionParameters.EnableInsensorZoom, org.codeaurora.qcamera3.sessionParameters.EnableAutoHDR, org.codeaurora.qcamera3.sessionParameters.numHDRexposure, org.codeaurora.qcamera3.sessionParameters.EnableHDRDCGMode, org.codeaurora.qcamera3.sessionParameters.HDRModePreference, org.codeaurora.qcamera3.sessionParameters.EnableAFBracketing, org.codeaurora.qcamera3.sessionParameters.InduceEventType, org.codeaurora.qcamera3.sessionParameters.InduceErrorType, org.codeaurora.qcamera3.sessionParameters.InduceSessionName, org.codeaurora.qcamera3.sessionParameters.InducePipelineName, org.codeaurora.qcamera3.sessionParameters.InduceNodeName, org.codeaurora.qcamera3.sessionParameters.InducePortId, org.codeaurora.qcamera3.sessionParameters.InduceRequestId, org.codeaurora.qcamera3.sessionParameters.InduceErrorCode, org.codeaurora.qcamera3.sessionParameters.InduceDelayTime, org.codeaurora.qcamera3.sessionParameters.InduceKMDNotifyType, org.codeaurora.qcamera3.sessionParameters.enableSecureMode, org.codeaurora.qcamera3.sessionParameters.EnableAFFocusMap, org.codeaurora.qcamera3.sessionParameters.EnableIdealRAW, org.codeaurora.qcamera3.sessionParameters.EnableSalinet, org.codeaurora.qcamera3.sessionParameters.AICameraMode, org.codeaurora.qcamera3.sessionParameters.EnableAICameraHSR, org.codeaurora.qcamera3.sessionParameters.BlurMode, org.codeaurora.qcamera3.sessionParameters.EnableVIULL, org.codeaurora.qcamera3.sessionParameters.HALOutputBufferCombined, org.codeaurora.qcamera3.sessionParameters.HorizonLevelControl, org.codeaurora.qcamera3.sessionParameters.EnableXCFAOptimization, org.codeaurora.qcamera3.sessionParameters.ExtraPreviewMaxBuffers, org.codeaurora.qcamera3.sessionParameters.EnableOfflineHALZSL, org.codeaurora.qcamera3.sessionParameters.EnableCinematicMode, org.codeaurora.qcamera3.sessionParameters.EISMode, org.codeaurora.qcamera3.sessionParameters.DepthMode, org.codeaurora.qcamera3.sessionParameters.EnableSportHDRMode, org.codeaurora.qcamera3.sessionParameters.EnableVAI, org.codeaurora.qcamera3.sessionParameters.EnableUseFRCtoComplementFramesforVideo, com.xiaomi.liveshot.enabled, com.xiaomi.camera.asd.smartScene, xiaomi.pro.video.movie.enabled, xiaomi.pro.video.log.enabled, xiaomi.video.cinelook.enabled, xiaomi.videofilter.enabled, com.xiaomi.subdev.custom.enable, com.xiaomi.camera.bokehConfig.stream, com.xiaomi.sessionparams.operation, com.xiaomi.sessionparams.clientName, com.xiaomi.sessionparams.cameraxConnection, com.xiaomi.sessionparams.thirdPartyYUVSnapshot, com.xiaomi.sessionparams.EnableVideoHDR, com.xiaomi.sessionparams.enableLofic, com.xiaomi.sessionparams.selfieUnfold, com.xiaomi.sessionparams.processId, com.xiaomi.sessionparams.MiStreamUsecase, com.xiaomi.sessionparams.remoteConnection, com.xiaomi.sessionparams.gestureEffect, com.xiaomi.sessionparams.customizeFunctionMask, com.xiaomi.sessionparams.jpegrEnable, com.xiaomi.sessionparams.trdCloudSwitch, com.xiaomi.sessionparams.enableVideoSuperEis, com.xiaomi.sessionparams.previewEisMarginInfo, com.xiaomi.sessionparams.videoEisMarginInfo, com.xiaomi.sessionparams.miviEisEnable, com.xiaomi.objectTrackingConfig.FeatureEnable, xiaomi.app.module
+normal 4096x2160: up to 30 fps
+normal 3840x2160: up to 30 fps
+normal 4096x1884: up to 30 fps
+normal 2880x2160: up to 60 fps
+normal 3264x1836: up to 60 fps
+normal 3200x1800: up to 60 fps
+normal 2684x2016: up to 60 fps
+normal 3264x1502: up to 60 fps
+normal 3200x1440: up to 60 fps
+normal 2560x1440: up to 60 fps
+normal 1920x1440: up to 60 fps
+normal 2352x1080: up to 60 fps
+normal 1920x1080: up to 60 fps
+normal 1600x1200: up to 60 fps
+normal 1620x1080: up to 60 fps
+normal 1440x1080: up to 60 fps
+normal 1280x960: up to 60 fps
+normal 1568x720: up to 60 fps
+normal 1280x720: up to 60 fps
+normal 960x720: up to 60 fps
+
+== Back 3 (18 mm) (not listed)
+level 3, capabilities 0, 9, 3, 7, 4, 5, 1, 6, 2, 19, 18, 20
+exposure [25641, 1000000000] ns, ISO [50, 800]
+focus: min 0.0 dpt, modes 0
+physical ids 
+fps ranges [10, 10], [10, 12], [12, 12], [15, 15], [24, 24], [10, 30], [30, 30], [10, 60], [60, 60]
+high speed 1280x720: [30, 120], [60, 120], [120, 120]
+high speed 720x480: [30, 120], [60, 120], [120, 120]
+high speed 640x480: [30, 120], [60, 120], [120, 120]
+high speed 544x306: [30, 120], [60, 120], [120, 120]
+high speed 1920x1080: [30, 120], [60, 120], [120, 120]
+high speed table: 1920/1080/30/120/1 1920/1080/60/120/1 1920/1080/120/120/1 1280/720/30/120/1 1280/720/60/120/1 1280/720/120/120/1 720/480/30/120/1 720/480/60/120/1 720/480/120/120/1 640/480/30/120/1 640/480/60/120/1 640/480/120/120/1 544/306/30/120/1 544/306/60/120/1 544/306/120/120/1
+session keys: android.control.aeTargetFpsRange, android.control.videoStabilizationMode, android.sensor.testPatternMode, org.codeaurora.qcamera3.sessionParameters.overrideResourceCostValidation, org.codeaurora.qcamera3.sessionParameters.enableMFNR, org.codeaurora.qcamera3.sessionParameters.HDRMode, org.codeaurora.qcamera3.sessionParameters.SnapshotHDRMode, org.codeaurora.qcamera3.sessionParameters.numPCRsBeforeStreamOn, org.codeaurora.qcamera3.sessionParameters.HDRVideoMode, org.codeaurora.qcamera3.sessionParameters.dynamicFPSConfig, org.codeaurora.qcamera3.sessionParameters.RawCbSourceType, org.codeaurora.qcamera3.sessionParameters.ExtendedMaxZoom, org.codeaurora.qcamera3.sessionParameters.EnableVSR, org.codeaurora.qcamera3.sessionParameters.enableMCTFwithReferenceFrame, org.codeaurora.qcamera3.sessionParameters.enableQLL, org.codeaurora.qcamera3.sessionParameters.contour_version, org.codeaurora.qcamera3.sessionParameters.enableStatsVisualizer, org.codeaurora.qcamera3.sessionParameters.EnableInsensorZoom, org.codeaurora.qcamera3.sessionParameters.EnableAutoHDR, org.codeaurora.qcamera3.sessionParameters.numHDRexposure, org.codeaurora.qcamera3.sessionParameters.EnableHDRDCGMode, org.codeaurora.qcamera3.sessionParameters.HDRModePreference, org.codeaurora.qcamera3.sessionParameters.EnableAFBracketing, org.codeaurora.qcamera3.sessionParameters.InduceEventType, org.codeaurora.qcamera3.sessionParameters.InduceErrorType, org.codeaurora.qcamera3.sessionParameters.InduceSessionName, org.codeaurora.qcamera3.sessionParameters.InducePipelineName, org.codeaurora.qcamera3.sessionParameters.InduceNodeName, org.codeaurora.qcamera3.sessionParameters.InducePortId, org.codeaurora.qcamera3.sessionParameters.InduceRequestId, org.codeaurora.qcamera3.sessionParameters.InduceErrorCode, org.codeaurora.qcamera3.sessionParameters.InduceDelayTime, org.codeaurora.qcamera3.sessionParameters.InduceKMDNotifyType, org.codeaurora.qcamera3.sessionParameters.enableSecureMode, org.codeaurora.qcamera3.sessionParameters.EnableAFFocusMap, org.codeaurora.qcamera3.sessionParameters.EnableIdealRAW, org.codeaurora.qcamera3.sessionParameters.EnableSalinet, org.codeaurora.qcamera3.sessionParameters.AICameraMode, org.codeaurora.qcamera3.sessionParameters.EnableAICameraHSR, org.codeaurora.qcamera3.sessionParameters.BlurMode, org.codeaurora.qcamera3.sessionParameters.EnableVIULL, org.codeaurora.qcamera3.sessionParameters.HALOutputBufferCombined, org.codeaurora.qcamera3.sessionParameters.HorizonLevelControl, org.codeaurora.qcamera3.sessionParameters.EnableXCFAOptimization, org.codeaurora.qcamera3.sessionParameters.ExtraPreviewMaxBuffers, org.codeaurora.qcamera3.sessionParameters.EnableOfflineHALZSL, org.codeaurora.qcamera3.sessionParameters.EnableCinematicMode, org.codeaurora.qcamera3.sessionParameters.EISMode, org.codeaurora.qcamera3.sessionParameters.DepthMode, org.codeaurora.qcamera3.sessionParameters.EnableSportHDRMode, org.codeaurora.qcamera3.sessionParameters.EnableVAI, org.codeaurora.qcamera3.sessionParameters.EnableUseFRCtoComplementFramesforVideo, com.xiaomi.liveshot.enabled, com.xiaomi.camera.asd.smartScene, xiaomi.pro.video.movie.enabled, xiaomi.pro.video.log.enabled, xiaomi.video.cinelook.enabled, xiaomi.videofilter.enabled, com.xiaomi.subdev.custom.enable, com.xiaomi.camera.bokehConfig.stream, com.xiaomi.sessionparams.operation, com.xiaomi.sessionparams.clientName, com.xiaomi.sessionparams.cameraxConnection, com.xiaomi.sessionparams.thirdPartyYUVSnapshot, com.xiaomi.sessionparams.EnableVideoHDR, com.xiaomi.sessionparams.enableLofic, com.xiaomi.sessionparams.selfieUnfold, com.xiaomi.sessionparams.processId, com.xiaomi.sessionparams.MiStreamUsecase, com.xiaomi.sessionparams.remoteConnection, com.xiaomi.sessionparams.gestureEffect, com.xiaomi.sessionparams.customizeFunctionMask, com.xiaomi.sessionparams.jpegrEnable, com.xiaomi.sessionparams.trdCloudSwitch, com.xiaomi.sessionparams.enableVideoSuperEis, com.xiaomi.sessionparams.previewEisMarginInfo, com.xiaomi.sessionparams.videoEisMarginInfo, com.xiaomi.sessionparams.miviEisEnable, com.xiaomi.objectTrackingConfig.FeatureEnable, xiaomi.app.module
+normal 4096x2160: up to 30 fps
+normal 3840x2160: up to 30 fps
+normal 4096x1884: up to 30 fps
+normal 2880x2160: up to 60 fps
+normal 3264x1836: up to 60 fps
+normal 3200x1800: up to 60 fps
+normal 2684x2016: up to 60 fps
+normal 3264x1502: up to 60 fps
+normal 3200x1440: up to 60 fps
+normal 2560x1440: up to 60 fps
+normal 1920x1440: up to 60 fps
+normal 2352x1080: up to 60 fps
+normal 1920x1080: up to 60 fps
+normal 1600x1200: up to 60 fps
+normal 1620x1080: up to 60 fps
+normal 1440x1080: up to 60 fps
+normal 1280x960: up to 60 fps
+normal 1568x720: up to 60 fps
+normal 1280x720: up to 60 fps
+normal 960x720: up to 60 fps
+
+== Back 4 (114 mm) (not listed)
+level 3, capabilities 0, 9, 3, 7, 4, 5, 1, 6, 2, 19, 18, 20
+exposure [20807, 1000000000] ns, ISO [25, 4000]
+focus: min 3.3333333 dpt, modes 0, 1, 2, 3, 4, 5
+physical ids 
+fps ranges [14, 15], [15, 15], [24, 24], [14, 30], [30, 30], [14, 60], [60, 60]
+high speed 1280x720: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed 720x480: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed 640x480: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed 544x306: [30, 120], [60, 120], [120, 120]
+high speed 1920x1080: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed table: 1920/1080/30/120/1 1920/1080/60/120/1 1920/1080/120/120/1 1920/1080/30/240/1 1920/1080/60/240/1 1920/1080/240/240/1 1280/720/30/120/1 1280/720/60/120/1 1280/720/120/120/1 1280/720/30/240/1 1280/720/60/240/1 1280/720/240/240/1 720/480/30/120/1 720/480/60/120/1 720/480/120/120/1 720/480/30/240/1 720/480/60/240/1 720/480/240/240/1 640/480/30/120/1 640/480/60/120/1 640/480/120/120/1 640/480/30/240/1 640/480/60/240/1 640/480/240/240/1 544/306/30/120/1 544/306/60/120/1 544/306/120/120/1
+session keys: android.control.aeTargetFpsRange, android.control.videoStabilizationMode, android.sensor.testPatternMode, org.codeaurora.qcamera3.sessionParameters.overrideResourceCostValidation, org.codeaurora.qcamera3.sessionParameters.enableMFNR, org.codeaurora.qcamera3.sessionParameters.HDRMode, org.codeaurora.qcamera3.sessionParameters.SnapshotHDRMode, org.codeaurora.qcamera3.sessionParameters.numPCRsBeforeStreamOn, org.codeaurora.qcamera3.sessionParameters.HDRVideoMode, org.codeaurora.qcamera3.sessionParameters.dynamicFPSConfig, org.codeaurora.qcamera3.sessionParameters.RawCbSourceType, org.codeaurora.qcamera3.sessionParameters.ExtendedMaxZoom, org.codeaurora.qcamera3.sessionParameters.EnableVSR, org.codeaurora.qcamera3.sessionParameters.enableMCTFwithReferenceFrame, org.codeaurora.qcamera3.sessionParameters.enableQLL, org.codeaurora.qcamera3.sessionParameters.contour_version, org.codeaurora.qcamera3.sessionParameters.enableStatsVisualizer, org.codeaurora.qcamera3.sessionParameters.EnableInsensorZoom, org.codeaurora.qcamera3.sessionParameters.EnableAutoHDR, org.codeaurora.qcamera3.sessionParameters.numHDRexposure, org.codeaurora.qcamera3.sessionParameters.EnableHDRDCGMode, org.codeaurora.qcamera3.sessionParameters.HDRModePreference, org.codeaurora.qcamera3.sessionParameters.EnableAFBracketing, org.codeaurora.qcamera3.sessionParameters.InduceEventType, org.codeaurora.qcamera3.sessionParameters.InduceErrorType, org.codeaurora.qcamera3.sessionParameters.InduceSessionName, org.codeaurora.qcamera3.sessionParameters.InducePipelineName, org.codeaurora.qcamera3.sessionParameters.InduceNodeName, org.codeaurora.qcamera3.sessionParameters.InducePortId, org.codeaurora.qcamera3.sessionParameters.InduceRequestId, org.codeaurora.qcamera3.sessionParameters.InduceErrorCode, org.codeaurora.qcamera3.sessionParameters.InduceDelayTime, org.codeaurora.qcamera3.sessionParameters.InduceKMDNotifyType, org.codeaurora.qcamera3.sessionParameters.enableSecureMode, org.codeaurora.qcamera3.sessionParameters.EnableAFFocusMap, org.codeaurora.qcamera3.sessionParameters.EnableIdealRAW, org.codeaurora.qcamera3.sessionParameters.EnableSalinet, org.codeaurora.qcamera3.sessionParameters.AICameraMode, org.codeaurora.qcamera3.sessionParameters.EnableAICameraHSR, org.codeaurora.qcamera3.sessionParameters.BlurMode, org.codeaurora.qcamera3.sessionParameters.EnableVIULL, org.codeaurora.qcamera3.sessionParameters.HALOutputBufferCombined, org.codeaurora.qcamera3.sessionParameters.HorizonLevelControl, org.codeaurora.qcamera3.sessionParameters.EnableXCFAOptimization, org.codeaurora.qcamera3.sessionParameters.ExtraPreviewMaxBuffers, org.codeaurora.qcamera3.sessionParameters.EnableOfflineHALZSL, org.codeaurora.qcamera3.sessionParameters.EnableCinematicMode, org.codeaurora.qcamera3.sessionParameters.EISMode, org.codeaurora.qcamera3.sessionParameters.DepthMode, org.codeaurora.qcamera3.sessionParameters.EnableSportHDRMode, org.codeaurora.qcamera3.sessionParameters.EnableVAI, org.codeaurora.qcamera3.sessionParameters.EnableUseFRCtoComplementFramesforVideo, com.xiaomi.liveshot.enabled, com.xiaomi.camera.asd.smartScene, xiaomi.pro.video.movie.enabled, xiaomi.pro.video.log.enabled, xiaomi.video.cinelook.enabled, xiaomi.videofilter.enabled, com.xiaomi.subdev.custom.enable, com.xiaomi.camera.bokehConfig.stream, com.xiaomi.sessionparams.operation, com.xiaomi.sessionparams.clientName, com.xiaomi.sessionparams.cameraxConnection, com.xiaomi.sessionparams.thirdPartyYUVSnapshot, com.xiaomi.sessionparams.EnableVideoHDR, com.xiaomi.sessionparams.enableLofic, com.xiaomi.sessionparams.selfieUnfold, com.xiaomi.sessionparams.processId, com.xiaomi.sessionparams.MiStreamUsecase, com.xiaomi.sessionparams.remoteConnection, com.xiaomi.sessionparams.gestureEffect, com.xiaomi.sessionparams.customizeFunctionMask, com.xiaomi.sessionparams.jpegrEnable, com.xiaomi.sessionparams.trdCloudSwitch, com.xiaomi.sessionparams.enableVideoSuperEis, com.xiaomi.sessionparams.previewEisMarginInfo, com.xiaomi.sessionparams.videoEisMarginInfo, com.xiaomi.sessionparams.miviEisEnable, com.xiaomi.objectTrackingConfig.FeatureEnable, xiaomi.app.module
+normal 4096x2160: up to 30 fps
+normal 3840x2160: up to 30 fps
+normal 4096x1884: up to 30 fps
+normal 2880x2160: up to 60 fps
+normal 3264x1836: up to 60 fps
+normal 3200x1800: up to 60 fps
+normal 2684x2016: up to 60 fps
+normal 3264x1502: up to 60 fps
+normal 3200x1440: up to 60 fps
+normal 2560x1440: up to 60 fps
+normal 1920x1440: up to 60 fps
+normal 2352x1080: up to 60 fps
+normal 1920x1080: up to 60 fps
+normal 1600x1200: up to 60 fps
+normal 1620x1080: up to 60 fps
+normal 1440x1080: up to 60 fps
+normal 1280x960: up to 60 fps
+normal 1568x720: up to 60 fps
+normal 1280x720: up to 60 fps
+normal 960x720: up to 60 fps
+
+== Back 5 (23 mm) (not listed)
+level 3, capabilities 0, 9, 3, 7, 4, 5, 1, 6, 2, 19, 18, 20, 11
+exposure [25641, 1000000000] ns, ISO [64, 4079]
+focus: min 10.0 dpt, modes 0, 1, 2, 3, 4, 5
+physical ids 2, 3, 4
+fps ranges [15, 15], [24, 24], [12, 30], [30, 30], [12, 60], [60, 60]
+high speed 1280x720: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240], [30, 480], [60, 480], [480, 480]
+high speed 720x480: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed 640x480: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed 544x306: [30, 120], [60, 120], [120, 120]
+high speed 1920x1080: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed table: 1920/1080/30/120/1 1920/1080/60/120/1 1920/1080/120/120/1 1920/1080/30/240/1 1920/1080/60/240/1 1920/1080/240/240/1 1280/720/30/120/1 1280/720/60/120/1 1280/720/120/120/1 1280/720/30/240/1 1280/720/60/240/1 1280/720/240/240/1 1280/720/30/480/1 1280/720/60/480/1 1280/720/480/480/1 720/480/30/120/1 720/480/60/120/1 720/480/120/120/1 720/480/30/240/1 720/480/60/240/1 720/480/240/240/1 640/480/30/120/1 640/480/60/120/1 640/480/120/120/1 640/480/30/240/1 640/480/60/240/1 640/480/240/240/1 544/306/30/120/1 544/306/60/120/1 544/306/120/120/1
+session keys: android.control.aeTargetFpsRange, android.control.extendedSceneMode, android.control.videoStabilizationMode, android.sensor.testPatternMode, org.codeaurora.qcamera3.sessionParameters.overrideResourceCostValidation, org.codeaurora.qcamera3.sessionParameters.enableMFNR, org.codeaurora.qcamera3.sessionParameters.HDRMode, org.codeaurora.qcamera3.sessionParameters.SnapshotHDRMode, org.codeaurora.qcamera3.sessionParameters.numPCRsBeforeStreamOn, org.codeaurora.qcamera3.sessionParameters.EnableMCXMasterCb, org.codeaurora.qcamera3.sessionParameters.McxYuvCallbackInfo, org.codeaurora.qcamera3.sessionParameters.McxRawCallbackInfo, org.codeaurora.qcamera3.sessionParameters.HDRVideoMode, org.codeaurora.qcamera3.sessionParameters.dynamicFPSConfig, org.codeaurora.qcamera3.sessionParameters.RawCbSourceType, org.codeaurora.qcamera3.sessionParameters.ExtendedMaxZoom, org.codeaurora.qcamera3.sessionParameters.EnableVSR, org.codeaurora.qcamera3.sessionParameters.enableMCTFwithReferenceFrame, org.codeaurora.qcamera3.sessionParameters.enableQLL, org.codeaurora.qcamera3.sessionParameters.contour_version, org.codeaurora.qcamera3.sessionParameters.enableStatsVisualizer, org.codeaurora.qcamera3.sessionParameters.enablePerReqSync, org.codeaurora.qcamera3.sessionParameters.EnableInsensorZoom, org.codeaurora.qcamera3.sessionParameters.EnableSnapshotOnlyInsensorZoom, org.codeaurora.qcamera3.sessionParameters.EnableAutoHDR, org.codeaurora.qcamera3.sessionParameters.numHDRexposure, org.codeaurora.qcamera3.sessionParameters.EnableHDRDCGMode, org.codeaurora.qcamera3.sessionParameters.HDRModePreference, org.codeaurora.qcamera3.sessionParameters.EnableAFBracketing, org.codeaurora.qcamera3.sessionParameters.InduceEventType, org.codeaurora.qcamera3.sessionParameters.InduceErrorType, org.codeaurora.qcamera3.sessionParameters.InduceSessionName, org.codeaurora.qcamera3.sessionParameters.InducePipelineName, org.codeaurora.qcamera3.sessionParameters.InduceNodeName, org.codeaurora.qcamera3.sessionParameters.InducePortId, org.codeaurora.qcamera3.sessionParameters.InduceRequestId, org.codeaurora.qcamera3.sessionParameters.InduceErrorCode, org.codeaurora.qcamera3.sessionParameters.InduceDelayTime, org.codeaurora.qcamera3.sessionParameters.InduceKMDNotifyType, org.codeaurora.qcamera3.sessionParameters.enableSecureMode, org.codeaurora.qcamera3.sessionParameters.EnableAFFocusMap, org.codeaurora.qcamera3.sessionParameters.EnableIdealRAW, org.codeaurora.qcamera3.sessionParameters.EnableSalinet, org.codeaurora.qcamera3.sessionParameters.AICameraMode, org.codeaurora.qcamera3.sessionParameters.EnableAICameraHSR, org.codeaurora.qcamera3.sessionParameters.BlurMode, org.codeaurora.qcamera3.sessionParameters.EnableVIULL, org.codeaurora.qcamera3.sessionParameters.HALOutputBufferCombined, org.codeaurora.qcamera3.sessionParameters.HorizonLevelControl, org.codeaurora.qcamera3.sessionParameters.EnableXCFAOptimization, org.codeaurora.qcamera3.sessionParameters.ExtraPreviewMaxBuffers, org.codeaurora.qcamera3.sessionParameters.EnableOfflineHALZSL, org.codeaurora.qcamera3.sessionParameters.EnableCinematicMode, org.codeaurora.qcamera3.sessionParameters.EISMode, org.codeaurora.qcamera3.sessionParameters.DepthMode, org.codeaurora.qcamera3.sessionParameters.EnableSportHDRMode, org.codeaurora.qcamera3.sessionParameters.EnableVAI, org.codeaurora.qcamera3.sessionParameters.EnableUseFRCtoComplementFramesforVideo, com.qti.qualcomm.spatialVideo.SpatialVideoMode, com.xiaomi.liveshot.enabled, com.xiaomi.camera.asd.smartScene, xiaomi.pro.video.movie.enabled, xiaomi.pro.video.log.enabled, xiaomi.video.cinelook.enabled, xiaomi.videofilter.enabled, com.xiaomi.subdev.custom.enable, com.xiaomi.camera.bokehConfig.stream, com.xiaomi.sessionparams.operation, com.xiaomi.sessionparams.clientName, com.xiaomi.sessionparams.cameraxConnection, com.xiaomi.sessionparams.thirdPartyYUVSnapshot, com.xiaomi.sessionparams.EnableVideoHDR, com.xiaomi.sessionparams.enableLofic, com.xiaomi.sessionparams.selfieUnfold, com.xiaomi.sessionparams.processId, com.xiaomi.sessionparams.MiStreamUsecase, com.xiaomi.sessionparams.remoteConnection, com.xiaomi.sessionparams.gestureEffect, com.xiaomi.sessionparams.customizeFunctionMask, com.xiaomi.sessionparams.jpegrEnable, com.xiaomi.sessionparams.trdCloudSwitch, com.xiaomi.sessionparams.enableVideoSuperEis, com.xiaomi.sessionparams.previewEisMarginInfo, com.xiaomi.sessionparams.videoEisMarginInfo, com.xiaomi.sessionparams.miviEisEnable, com.xiaomi.objectTrackingConfig.FeatureEnable, xiaomi.app.module
+normal 4096x2160: up to 30 fps
+normal 4096x1884: up to 30 fps
+normal 3840x2160: up to 30 fps
+normal 3264x1836: up to 60 fps
+normal 3264x1502: up to 60 fps
+normal 3200x1800: up to 60 fps
+normal 3200x1440: up to 60 fps
+normal 2880x2160: up to 60 fps
+normal 2684x2016: up to 60 fps
+normal 2560x1440: up to 60 fps
+normal 2352x1080: up to 60 fps
+normal 1920x1440: up to 60 fps
+normal 1920x1080: up to 60 fps
+normal 1620x1080: up to 60 fps
+normal 1600x1200: up to 60 fps
+normal 1568x720: up to 60 fps
+normal 1440x1080: up to 60 fps
+normal 1280x960: up to 60 fps
+normal 1280x720: up to 60 fps
+normal 960x720: up to 60 fps
+
+Vendor request keys: org.codeaurora.qcamera3.sessionParameters.overrideResourceCostValidation, org.codeaurora.qcamera3.sessionParameters.enableMFNR, org.codeaurora.qcamera3.sessionParameters.HDRMode, org.codeaurora.qcamera3.sessionParameters.SnapshotHDRMode, org.codeaurora.qcamera3.sessionParameters.numPCRsBeforeStreamOn, org.codeaurora.qcamera3.sessionParameters.EnableMCXMasterCb, org.codeaurora.qcamera3.sessionParameters.McxYuvCallbackInfo, org.codeaurora.qcamera3.sessionParameters.McxRawCallbackInfo, org.codeaurora.qcamera3.sessionParameters.HDRVideoMode, org.codeaurora.qcamera3.sessionParameters.dynamicFPSConfig, org.codeaurora.qcamera3.sessionParameters.RawCbSourceType, org.codeaurora.qcamera3.sessionParameters.ExtendedMaxZoom, org.codeaurora.qcamera3.sessionParameters.EnableVSR, org.codeaurora.qcamera3.sessionParameters.enableMCTFwithReferenceFrame, org.codeaurora.qcamera3.sessionParameters.enableQLL, org.codeaurora.qcamera3.sessionParameters.contour_version, org.codeaurora.qcamera3.sessionParameters.enableStatsVisualizer, org.codeaurora.qcamera3.sessionParameters.enablePerReqSync, org.codeaurora.qcamera3.sessionParameters.EnableInsensorZoom, org.codeaurora.qcamera3.sessionParameters.EnableSnapshotOnlyInsensorZoom, org.codeaurora.qcamera3.sessionParameters.EnableAutoHDR, org.codeaurora.qcamera3.sessionParameters.numHDRexposure, org.codeaurora.qcamera3.sessionParameters.EnableHDRDCGMode, org.codeaurora.qcamera3.sessionParameters.HDRModePreference, org.codeaurora.qcamera3.sessionParameters.EnableAFBracketing, org.codeaurora.qcamera3.sessionParameters.InduceEventType, org.codeaurora.qcamera3.sessionParameters.InduceErrorType, org.codeaurora.qcamera3.sessionParameters.InduceSessionName, org.codeaurora.qcamera3.sessionParameters.InducePipelineName, org.codeaurora.qcamera3.sessionParameters.InduceNodeName, org.codeaurora.qcamera3.sessionParameters.InducePortId, org.codeaurora.qcamera3.sessionParameters.InduceRequestId, org.codeaurora.qcamera3.sessionParameters.InduceErrorCode, org.codeaurora.qcamera3.sessionParameters.InduceDelayTime, org.codeaurora.qcamera3.sessionParameters.InduceKMDNotifyType, org.codeaurora.qcamera3.sessionParameters.enableSecureMode, org.codeaurora.qcamera3.sessionParameters.EnableAFFocusMap, org.codeaurora.qcamera3.sessionParameters.EnableIdealRAW, org.codeaurora.qcamera3.sessionParameters.EnableSalinet, org.codeaurora.qcamera3.sessionParameters.AICameraMode, org.codeaurora.qcamera3.sessionParameters.EnableAICameraHSR, org.codeaurora.qcamera3.sessionParameters.BlurMode, org.codeaurora.qcamera3.sessionParameters.EnableVIULL, org.codeaurora.qcamera3.sessionParameters.HALOutputBufferCombined, org.codeaurora.qcamera3.sessionParameters.HorizonLevelControl, org.codeaurora.qcamera3.sessionParameters.EnableXCFAOptimization, org.codeaurora.qcamera3.sessionParameters.ExtraPreviewMaxBuffers, org.codeaurora.qcamera3.sessionParameters.EnableOfflineHALZSL, org.codeaurora.qcamera3.sessionParameters.EnableCinematicMode, org.codeaurora.qcamera3.sessionParameters.EISMode, org.codeaurora.qcamera3.sessionParameters.DepthMode, org.codeaurora.qcamera3.sessionParameters.EnableSportHDRMode, org.codeaurora.qcamera3.sessionParameters.EnableVAI, org.codeaurora.qcamera3.sessionParameters.EnableUseFRCtoComplementFramesforVideo, com.qti.qualcomm.spatialVideo.SpatialVideoMode, com.xiaomi.liveshot.enabled, com.xiaomi.camera.asd.smartScene, xiaomi.pro.video.movie.enabled, xiaomi.pro.video.log.enabled, xiaomi.video.cinelook.enabled, xiaomi.videofilter.enabled, com.xiaomi.subdev.custom.enable, com.xiaomi.camera.bokehConfig.stream, com.xiaomi.sessionparams.operation, com.xiaomi.sessionparams.clientName, com.xiaomi.sessionparams.cameraxConnection, com.xiaomi.sessionparams.thirdPartyYUVSnapshot, com.xiaomi.sessionparams.EnableVideoHDR, com.xiaomi.sessionparams.enableLofic, com.xiaomi.sessionparams.selfieUnfold, com.xiaomi.sessionparams.processId, com.xiaomi.sessionparams.MiStreamUsecase, com.xiaomi.sessionparams.remoteConnection, com.xiaomi.sessionparams.gestureEffect, com.xiaomi.sessionparams.customizeFunctionMask, com.xiaomi.sessionparams.jpegrEnable, com.xiaomi.sessionparams.trdCloudSwitch, com.xiaomi.sessionparams.enableVideoSuperEis, com.xiaomi.sessionparams.previewEisMarginInfo, com.xiaomi.sessionparams.videoEisMarginInfo, com.xiaomi.sessionparams.miviEisEnable, com.xiaomi.objectTrackingConfig.FeatureEnable, xiaomi.app.module
+
+== Modes offered
+0/1280x720/480/hs: Back 0 (23 mm) · high speed, c2.qti.avc.encoder
+0/1920x1080/240/hs: Back 0 (23 mm) · high speed, c2.qti.avc.encoder
+0/1280x720/240/hs: Back 0 (23 mm) · high speed, c2.qti.avc.encoder
+0/720x480/240/hs: Back 0 (23 mm) · high speed, c2.qti.avc.encoder
+0/640x480/240/hs: Back 0 (23 mm) · high speed, c2.qti.avc.encoder
+0/1920x1080/120/hs: Back 0 (23 mm) · high speed, c2.qti.avc.encoder
+0/1280x720/120/hs: Back 0 (23 mm) · high speed, c2.qti.avc.encoder
+0/720x480/120/hs: Back 0 (23 mm) · high speed, c2.qti.avc.encoder
+0/640x480/120/hs: Back 0 (23 mm) · high speed, c2.qti.avc.encoder
+0/544x306/120/hs: Back 0 (23 mm) · high speed, c2.qti.avc.encoder
+0/1920x1080/60/std: Back 0 (23 mm) · manual exposure, c2.qti.avc.encoder
+0/2560x1440/60/std: Back 0 (23 mm) · manual exposure, c2.qti.avc.encoder
+0/1280x720/60/std: Back 0 (23 mm) · manual exposure, c2.qti.avc.encoder
+0/3200x1800/60/std: Back 0 (23 mm) · manual exposure, c2.qti.avc.encoder
+0/3264x1836/60/std: Back 0 (23 mm) · manual exposure, c2.qti.avc.encoder
+
+== Log
+12-26 10:11:14.219 open 0/1280x720/480/hs, way "plain"
+12-26 10:11:14.499 configured
+12-26 10:11:15.377 broke while STARTING: The camera failed (error 4)
+12-26 10:11:17.270 open 0/1280x720/480/hs, way "plain"
+12-26 10:11:17.419 configured
+12-26 10:11:18.104 broke while STARTING: The camera failed (error 4)
+12-26 10:12:24.671 open 0/1280x720/480/hs, way "plain"
+12-26 10:12:25.274 broke while STARTING: The camera stopped: CAMERA_ERROR (3): endConfigureLocked:963: Camera 0: Error configuring streams: Broken pipe (-32)

@@ -1,0 +1,300 @@
+FPV Latency Cam 0.4.0
+Xiaomi 25102PCBEG (myron), Android 17, SDK 37
+
+== Back 0 (23 mm)
+level 3, capabilities 0, 9, 3, 7, 4, 5, 1, 6, 2, 19, 18, 20, 11
+exposure [25641, 1000000000] ns, ISO [64, 4079]
+focus: min 10.0 dpt, modes 0, 1, 2, 3, 4, 5
+physical ids 2, 3, 4
+fps ranges [15, 15], [24, 24], [12, 30], [30, 30], [12, 60], [60, 60]
+high speed 1280x720: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240], [30, 480], [60, 480], [480, 480]
+high speed 720x480: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed 640x480: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed 544x306: [30, 120], [60, 120], [120, 120]
+high speed 1920x1080: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed table: 1920/1080/30/120/1 1920/1080/60/120/1 1920/1080/120/120/1 1920/1080/30/240/1 1920/1080/60/240/1 1920/1080/240/240/1 1280/720/30/120/1 1280/720/60/120/1 1280/720/120/120/1 1280/720/30/240/1 1280/720/60/240/1 1280/720/240/240/1 1280/720/30/480/1 1280/720/60/480/1 1280/720/480/480/1 720/480/30/120/1 720/480/60/120/1 720/480/120/120/1 720/480/30/240/1 720/480/60/240/1 720/480/240/240/1 640/480/30/120/1 640/480/60/120/1 640/480/120/120/1 640/480/30/240/1 640/480/60/240/1 640/480/240/240/1 544/306/30/120/1 544/306/60/120/1 544/306/120/120/1
+normal 4096x2160: up to 30 fps
+normal 4096x1884: up to 30 fps
+normal 3840x2160: up to 30 fps
+normal 3264x1836: up to 60 fps
+normal 3264x1502: up to 60 fps
+normal 3200x1800: up to 60 fps
+normal 3200x1440: up to 60 fps
+normal 2880x2160: up to 60 fps
+normal 2684x2016: up to 60 fps
+normal 2560x1440: up to 60 fps
+normal 2352x1080: up to 60 fps
+normal 1920x1440: up to 60 fps
+normal 1920x1080: up to 60 fps
+normal 1620x1080: up to 60 fps
+normal 1600x1200: up to 60 fps
+normal 1568x720: up to 60 fps
+normal 1440x1080: up to 60 fps
+normal 1280x960: up to 60 fps
+normal 1280x720: up to 60 fps
+normal 960x720: up to 60 fps
+
+== Front 1 (21 mm)
+level 3, capabilities 0, 9, 3, 7, 4, 5, 1, 6, 2, 19, 18, 20
+exposure [47281, 463475177] ns, ISO [56, 3100]
+focus: min 0.0 dpt, modes 0
+physical ids 
+fps ranges [10, 10], [15, 15], [24, 24], [10, 30], [30, 30], [10, 60], [60, 60]
+high speed 1280x720: [30, 120], [60, 120], [120, 120]
+high speed 720x480: [30, 120], [60, 120], [120, 120]
+high speed 640x480: [30, 120], [60, 120], [120, 120]
+high speed 544x306: [30, 120], [60, 120], [120, 120]
+high speed table: 1280/720/30/120/1 1280/720/60/120/1 1280/720/120/120/1 720/480/30/120/1 720/480/60/120/1 720/480/120/120/1 640/480/30/120/1 640/480/60/120/1 640/480/120/120/1 544/306/30/120/1 544/306/60/120/1 544/306/120/120/1
+normal 2880x2160: up to 30 fps
+normal 3264x1836: up to 30 fps
+normal 3200x1800: up to 30 fps
+normal 2684x2016: up to 30 fps
+normal 3264x1502: up to 30 fps
+normal 3200x1440: up to 30 fps
+normal 2560x1440: up to 30 fps
+normal 1920x1440: up to 30 fps
+normal 2352x1080: up to 30 fps
+normal 1920x1080: up to 30 fps
+normal 1600x1200: up to 30 fps
+normal 1620x1080: up to 30 fps
+normal 1440x1080: up to 30 fps
+normal 1280x960: up to 30 fps
+normal 1568x720: up to 60 fps
+normal 1280x720: up to 60 fps
+normal 960x720: up to 60 fps
+
+== Back 2 (23 mm) (not listed)
+level 3, capabilities 0, 9, 3, 7, 4, 5, 1, 6, 2, 19, 18, 20
+exposure [20002, 1000000000] ns, ISO [64, 4079]
+focus: min 10.0 dpt, modes 0, 1, 2, 3, 4, 5
+physical ids 
+fps ranges [15, 15], [24, 24], [12, 30], [30, 30], [12, 60], [60, 60]
+high speed 1280x720: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240], [30, 480], [60, 480], [480, 480]
+high speed 720x480: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed 640x480: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed 544x306: [30, 120], [60, 120], [120, 120]
+high speed 1920x1080: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed table: 1920/1080/30/120/1 1920/1080/60/120/1 1920/1080/120/120/1 1920/1080/30/240/1 1920/1080/60/240/1 1920/1080/240/240/1 1280/720/30/120/1 1280/720/60/120/1 1280/720/120/120/1 1280/720/30/240/1 1280/720/60/240/1 1280/720/240/240/1 1280/720/30/480/1 1280/720/60/480/1 1280/720/480/480/1 720/480/30/120/1 720/480/60/120/1 720/480/120/120/1 720/480/30/240/1 720/480/60/240/1 720/480/240/240/1 640/480/30/120/1 640/480/60/120/1 640/480/120/120/1 640/480/30/240/1 640/480/60/240/1 640/480/240/240/1 544/306/30/120/1 544/306/60/120/1 544/306/120/120/1
+normal 4096x2160: up to 30 fps
+normal 3840x2160: up to 30 fps
+normal 4096x1884: up to 30 fps
+normal 2880x2160: up to 60 fps
+normal 3264x1836: up to 60 fps
+normal 3200x1800: up to 60 fps
+normal 2684x2016: up to 60 fps
+normal 3264x1502: up to 60 fps
+normal 3200x1440: up to 60 fps
+normal 2560x1440: up to 60 fps
+normal 1920x1440: up to 60 fps
+normal 2352x1080: up to 60 fps
+normal 1920x1080: up to 60 fps
+normal 1600x1200: up to 60 fps
+normal 1620x1080: up to 60 fps
+normal 1440x1080: up to 60 fps
+normal 1280x960: up to 60 fps
+normal 1568x720: up to 60 fps
+normal 1280x720: up to 60 fps
+normal 960x720: up to 60 fps
+
+== Back 3 (18 mm) (not listed)
+level 3, capabilities 0, 9, 3, 7, 4, 5, 1, 6, 2, 19, 18, 20
+exposure [25641, 1000000000] ns, ISO [50, 800]
+focus: min 0.0 dpt, modes 0
+physical ids 
+fps ranges [10, 10], [10, 12], [12, 12], [15, 15], [24, 24], [10, 30], [30, 30], [10, 60], [60, 60]
+high speed 1280x720: [30, 120], [60, 120], [120, 120]
+high speed 720x480: [30, 120], [60, 120], [120, 120]
+high speed 640x480: [30, 120], [60, 120], [120, 120]
+high speed 544x306: [30, 120], [60, 120], [120, 120]
+high speed 1920x1080: [30, 120], [60, 120], [120, 120]
+high speed table: 1920/1080/30/120/1 1920/1080/60/120/1 1920/1080/120/120/1 1280/720/30/120/1 1280/720/60/120/1 1280/720/120/120/1 720/480/30/120/1 720/480/60/120/1 720/480/120/120/1 640/480/30/120/1 640/480/60/120/1 640/480/120/120/1 544/306/30/120/1 544/306/60/120/1 544/306/120/120/1
+normal 4096x2160: up to 30 fps
+normal 3840x2160: up to 30 fps
+normal 4096x1884: up to 30 fps
+normal 2880x2160: up to 60 fps
+normal 3264x1836: up to 60 fps
+normal 3200x1800: up to 60 fps
+normal 2684x2016: up to 60 fps
+normal 3264x1502: up to 60 fps
+normal 3200x1440: up to 60 fps
+normal 2560x1440: up to 60 fps
+normal 1920x1440: up to 60 fps
+normal 2352x1080: up to 60 fps
+normal 1920x1080: up to 60 fps
+normal 1600x1200: up to 60 fps
+normal 1620x1080: up to 60 fps
+normal 1440x1080: up to 60 fps
+normal 1280x960: up to 60 fps
+normal 1568x720: up to 60 fps
+normal 1280x720: up to 60 fps
+normal 960x720: up to 60 fps
+
+== Back 4 (114 mm) (not listed)
+level 3, capabilities 0, 9, 3, 7, 4, 5, 1, 6, 2, 19, 18, 20
+exposure [20807, 1000000000] ns, ISO [25, 4000]
+focus: min 3.3333333 dpt, modes 0, 1, 2, 3, 4, 5
+physical ids 
+fps ranges [14, 15], [15, 15], [24, 24], [14, 30], [30, 30], [14, 60], [60, 60]
+high speed 1280x720: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed 720x480: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed 640x480: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed 544x306: [30, 120], [60, 120], [120, 120]
+high speed 1920x1080: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed table: 1920/1080/30/120/1 1920/1080/60/120/1 1920/1080/120/120/1 1920/1080/30/240/1 1920/1080/60/240/1 1920/1080/240/240/1 1280/720/30/120/1 1280/720/60/120/1 1280/720/120/120/1 1280/720/30/240/1 1280/720/60/240/1 1280/720/240/240/1 720/480/30/120/1 720/480/60/120/1 720/480/120/120/1 720/480/30/240/1 720/480/60/240/1 720/480/240/240/1 640/480/30/120/1 640/480/60/120/1 640/480/120/120/1 640/480/30/240/1 640/480/60/240/1 640/480/240/240/1 544/306/30/120/1 544/306/60/120/1 544/306/120/120/1
+normal 4096x2160: up to 30 fps
+normal 3840x2160: up to 30 fps
+normal 4096x1884: up to 30 fps
+normal 2880x2160: up to 60 fps
+normal 3264x1836: up to 60 fps
+normal 3200x1800: up to 60 fps
+normal 2684x2016: up to 60 fps
+normal 3264x1502: up to 60 fps
+normal 3200x1440: up to 60 fps
+normal 2560x1440: up to 60 fps
+normal 1920x1440: up to 60 fps
+normal 2352x1080: up to 60 fps
+normal 1920x1080: up to 60 fps
+normal 1600x1200: up to 60 fps
+normal 1620x1080: up to 60 fps
+normal 1440x1080: up to 60 fps
+normal 1280x960: up to 60 fps
+normal 1568x720: up to 60 fps
+normal 1280x720: up to 60 fps
+normal 960x720: up to 60 fps
+
+== Back 5 (23 mm) (not listed)
+level 3, capabilities 0, 9, 3, 7, 4, 5, 1, 6, 2, 19, 18, 20, 11
+exposure [25641, 1000000000] ns, ISO [64, 4079]
+focus: min 10.0 dpt, modes 0, 1, 2, 3, 4, 5
+physical ids 2, 3, 4
+fps ranges [15, 15], [24, 24], [12, 30], [30, 30], [12, 60], [60, 60]
+high speed 1280x720: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240], [30, 480], [60, 480], [480, 480]
+high speed 720x480: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed 640x480: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed 544x306: [30, 120], [60, 120], [120, 120]
+high speed 1920x1080: [30, 120], [60, 120], [120, 120], [30, 240], [60, 240], [240, 240]
+high speed table: 1920/1080/30/120/1 1920/1080/60/120/1 1920/1080/120/120/1 1920/1080/30/240/1 1920/1080/60/240/1 1920/1080/240/240/1 1280/720/30/120/1 1280/720/60/120/1 1280/720/120/120/1 1280/720/30/240/1 1280/720/60/240/1 1280/720/240/240/1 1280/720/30/480/1 1280/720/60/480/1 1280/720/480/480/1 720/480/30/120/1 720/480/60/120/1 720/480/120/120/1 720/480/30/240/1 720/480/60/240/1 720/480/240/240/1 640/480/30/120/1 640/480/60/120/1 640/480/120/120/1 640/480/30/240/1 640/480/60/240/1 640/480/240/240/1 544/306/30/120/1 544/306/60/120/1 544/306/120/120/1
+normal 4096x2160: up to 30 fps
+normal 4096x1884: up to 30 fps
+normal 3840x2160: up to 30 fps
+normal 3264x1836: up to 60 fps
+normal 3264x1502: up to 60 fps
+normal 3200x1800: up to 60 fps
+normal 3200x1440: up to 60 fps
+normal 2880x2160: up to 60 fps
+normal 2684x2016: up to 60 fps
+normal 2560x1440: up to 60 fps
+normal 2352x1080: up to 60 fps
+normal 1920x1440: up to 60 fps
+normal 1920x1080: up to 60 fps
+normal 1620x1080: up to 60 fps
+normal 1600x1200: up to 60 fps
+normal 1568x720: up to 60 fps
+normal 1440x1080: up to 60 fps
+normal 1280x960: up to 60 fps
+normal 1280x720: up to 60 fps
+normal 960x720: up to 60 fps
+
+Session keys: android.control.aeTargetFpsRange, android.control.extendedSceneMode, android.control.videoStabilizationMode, android.sensor.testPatternMode, org.codeaurora.qcamera3.sessionParameters.overrideResourceCostValidation, org.codeaurora.qcamera3.sessionParameters.enableMFNR, org.codeaurora.qcamera3.sessionParameters.HDRMode, org.codeaurora.qcamera3.sessionParameters.SnapshotHDRMode, org.codeaurora.qcamera3.sessionParameters.numPCRsBeforeStreamOn, org.codeaurora.qcamera3.sessionParameters.EnableMCXMasterCb, org.codeaurora.qcamera3.sessionParameters.McxYuvCallbackInfo, org.codeaurora.qcamera3.sessionParameters.McxRawCallbackInfo, org.codeaurora.qcamera3.sessionParameters.HDRVideoMode, org.codeaurora.qcamera3.sessionParameters.dynamicFPSConfig, org.codeaurora.qcamera3.sessionParameters.RawCbSourceType, org.codeaurora.qcamera3.sessionParameters.ExtendedMaxZoom, org.codeaurora.qcamera3.sessionParameters.EnableVSR, org.codeaurora.qcamera3.sessionParameters.enableMCTFwithReferenceFrame, org.codeaurora.qcamera3.sessionParameters.enableQLL, org.codeaurora.qcamera3.sessionParameters.contour_version, org.codeaurora.qcamera3.sessionParameters.enableStatsVisualizer, org.codeaurora.qcamera3.sessionParameters.enablePerReqSync, org.codeaurora.qcamera3.sessionParameters.EnableInsensorZoom, org.codeaurora.qcamera3.sessionParameters.EnableSnapshotOnlyInsensorZoom, org.codeaurora.qcamera3.sessionParameters.EnableAutoHDR, org.codeaurora.qcamera3.sessionParameters.numHDRexposure, org.codeaurora.qcamera3.sessionParameters.EnableHDRDCGMode, org.codeaurora.qcamera3.sessionParameters.HDRModePreference, org.codeaurora.qcamera3.sessionParameters.EnableAFBracketing, org.codeaurora.qcamera3.sessionParameters.InduceEventType, org.codeaurora.qcamera3.sessionParameters.InduceErrorType, org.codeaurora.qcamera3.sessionParameters.InduceSessionName, org.codeaurora.qcamera3.sessionParameters.InducePipelineName, org.codeaurora.qcamera3.sessionParameters.InduceNodeName, org.codeaurora.qcamera3.sessionParameters.InducePortId, org.codeaurora.qcamera3.sessionParameters.InduceRequestId, org.codeaurora.qcamera3.sessionParameters.InduceErrorCode, org.codeaurora.qcamera3.sessionParameters.InduceDelayTime, org.codeaurora.qcamera3.sessionParameters.InduceKMDNotifyType, org.codeaurora.qcamera3.sessionParameters.enableSecureMode, org.codeaurora.qcamera3.sessionParameters.EnableAFFocusMap, org.codeaurora.qcamera3.sessionParameters.EnableIdealRAW, org.codeaurora.qcamera3.sessionParameters.EnableSalinet, org.codeaurora.qcamera3.sessionParameters.AICameraMode, org.codeaurora.qcamera3.sessionParameters.EnableAICameraHSR, org.codeaurora.qcamera3.sessionParameters.BlurMode, org.codeaurora.qcamera3.sessionParameters.EnableVIULL, org.codeaurora.qcamera3.sessionParameters.HALOutputBufferCombined, org.codeaurora.qcamera3.sessionParameters.HorizonLevelControl, org.codeaurora.qcamera3.sessionParameters.EnableXCFAOptimization, org.codeaurora.qcamera3.sessionParameters.ExtraPreviewMaxBuffers, org.codeaurora.qcamera3.sessionParameters.EnableOfflineHALZSL, org.codeaurora.qcamera3.sessionParameters.EnableCinematicMode, org.codeaurora.qcamera3.sessionParameters.EISMode, org.codeaurora.qcamera3.sessionParameters.DepthMode, org.codeaurora.qcamera3.sessionParameters.EnableSportHDRMode, org.codeaurora.qcamera3.sessionParameters.EnableVAI, org.codeaurora.qcamera3.sessionParameters.EnableUseFRCtoComplementFramesforVideo, com.qti.qualcomm.spatialVideo.SpatialVideoMode, com.xiaomi.liveshot.enabled, com.xiaomi.camera.asd.smartScene, xiaomi.pro.video.movie.enabled, xiaomi.pro.video.log.enabled, xiaomi.video.cinelook.enabled, xiaomi.videofilter.enabled, com.xiaomi.subdev.custom.enable, com.xiaomi.camera.bokehConfig.stream, com.xiaomi.sessionparams.operation, com.xiaomi.sessionparams.clientName, com.xiaomi.sessionparams.cameraxConnection, com.xiaomi.sessionparams.thirdPartyYUVSnapshot, com.xiaomi.sessionparams.EnableVideoHDR, com.xiaomi.sessionparams.enableLofic, com.xiaomi.sessionparams.selfieUnfold, com.xiaomi.sessionparams.processId, com.xiaomi.sessionparams.MiStreamUsecase, com.xiaomi.sessionparams.remoteConnection, com.xiaomi.sessionparams.gestureEffect, com.xiaomi.sessionparams.customizeFunctionMask, com.xiaomi.sessionparams.jpegrEnable, com.xiaomi.sessionparams.trdCloudSwitch, com.xiaomi.sessionparams.enableVideoSuperEis, com.xiaomi.sessionparams.previewEisMarginInfo, com.xiaomi.sessionparams.videoEisMarginInfo, com.xiaomi.sessionparams.miviEisEnable, com.xiaomi.objectTrackingConfig.FeatureEnable, xiaomi.app.module
+
+Private request keys: org.codeaurora.qcamera3.sessionParameters.overrideResourceCostValidation, org.codeaurora.qcamera3.sessionParameters.enableMFNR, org.codeaurora.qcamera3.sessionParameters.HDRMode, org.codeaurora.qcamera3.sessionParameters.SnapshotHDRMode, org.codeaurora.qcamera3.sessionParameters.numPCRsBeforeStreamOn, org.codeaurora.qcamera3.sessionParameters.EnableMCXMasterCb, org.codeaurora.qcamera3.sessionParameters.McxYuvCallbackInfo, org.codeaurora.qcamera3.sessionParameters.McxRawCallbackInfo, org.codeaurora.qcamera3.sessionParameters.HDRVideoMode, org.codeaurora.qcamera3.sessionParameters.dynamicFPSConfig, org.codeaurora.qcamera3.sessionParameters.RawCbSourceType, org.codeaurora.qcamera3.sessionParameters.ExtendedMaxZoom, org.codeaurora.qcamera3.sessionParameters.EnableVSR, org.codeaurora.qcamera3.sessionParameters.enableMCTFwithReferenceFrame, org.codeaurora.qcamera3.sessionParameters.enableQLL, org.codeaurora.qcamera3.sessionParameters.contour_version, org.codeaurora.qcamera3.sessionParameters.enableStatsVisualizer, org.codeaurora.qcamera3.sessionParameters.enablePerReqSync, org.codeaurora.qcamera3.sessionParameters.EnableInsensorZoom, org.codeaurora.qcamera3.sessionParameters.EnableSnapshotOnlyInsensorZoom, org.codeaurora.qcamera3.sessionParameters.EnableAutoHDR, org.codeaurora.qcamera3.sessionParameters.numHDRexposure, org.codeaurora.qcamera3.sessionParameters.EnableHDRDCGMode, org.codeaurora.qcamera3.sessionParameters.HDRModePreference, org.codeaurora.qcamera3.sessionParameters.EnableAFBracketing, org.codeaurora.qcamera3.sessionParameters.InduceEventType, org.codeaurora.qcamera3.sessionParameters.InduceErrorType, org.codeaurora.qcamera3.sessionParameters.InduceSessionName, org.codeaurora.qcamera3.sessionParameters.InducePipelineName, org.codeaurora.qcamera3.sessionParameters.InduceNodeName, org.codeaurora.qcamera3.sessionParameters.InducePortId, org.codeaurora.qcamera3.sessionParameters.InduceRequestId, org.codeaurora.qcamera3.sessionParameters.InduceErrorCode, org.codeaurora.qcamera3.sessionParameters.InduceDelayTime, org.codeaurora.qcamera3.sessionParameters.InduceKMDNotifyType, org.codeaurora.qcamera3.sessionParameters.enableSecureMode, org.codeaurora.qcamera3.sessionParameters.EnableAFFocusMap, org.codeaurora.qcamera3.sessionParameters.EnableIdealRAW, org.codeaurora.qcamera3.sessionParameters.EnableSalinet, org.codeaurora.qcamera3.sessionParameters.AICameraMode, org.codeaurora.qcamera3.sessionParameters.EnableAICameraHSR, org.codeaurora.qcamera3.sessionParameters.BlurMode, org.codeaurora.qcamera3.sessionParameters.EnableVIULL, org.codeaurora.qcamera3.sessionParameters.HALOutputBufferCombined, org.codeaurora.qcamera3.sessionParameters.HorizonLevelControl, org.codeaurora.qcamera3.sessionParameters.EnableXCFAOptimization, org.codeaurora.qcamera3.sessionParameters.ExtraPreviewMaxBuffers, org.codeaurora.qcamera3.sessionParameters.EnableOfflineHALZSL, org.codeaurora.qcamera3.sessionParameters.EnableCinematicMode, org.codeaurora.qcamera3.sessionParameters.EISMode, org.codeaurora.qcamera3.sessionParameters.DepthMode, org.codeaurora.qcamera3.sessionParameters.EnableSportHDRMode, org.codeaurora.qcamera3.sessionParameters.EnableVAI, org.codeaurora.qcamera3.sessionParameters.EnableUseFRCtoComplementFramesforVideo, com.qti.qualcomm.spatialVideo.SpatialVideoMode, com.xiaomi.liveshot.enabled, com.xiaomi.camera.asd.smartScene, xiaomi.pro.video.movie.enabled, xiaomi.pro.video.log.enabled, xiaomi.video.cinelook.enabled, xiaomi.videofilter.enabled, com.xiaomi.subdev.custom.enable, com.xiaomi.camera.bokehConfig.stream, com.xiaomi.sessionparams.operation, com.xiaomi.sessionparams.clientName, com.xiaomi.sessionparams.cameraxConnection, com.xiaomi.sessionparams.thirdPartyYUVSnapshot, com.xiaomi.sessionparams.EnableVideoHDR, com.xiaomi.sessionparams.enableLofic, com.xiaomi.sessionparams.selfieUnfold, com.xiaomi.sessionparams.processId, com.xiaomi.sessionparams.MiStreamUsecase, com.xiaomi.sessionparams.remoteConnection, com.xiaomi.sessionparams.gestureEffect, com.xiaomi.sessionparams.customizeFunctionMask, com.xiaomi.sessionparams.jpegrEnable, com.xiaomi.sessionparams.trdCloudSwitch, com.xiaomi.sessionparams.enableVideoSuperEis, com.xiaomi.sessionparams.previewEisMarginInfo, com.xiaomi.sessionparams.videoEisMarginInfo, com.xiaomi.sessionparams.miviEisEnable, com.xiaomi.objectTrackingConfig.FeatureEnable, xiaomi.app.module
+
+
+== Modes offered
+0/1280x720/480/hs: Back 0 (23 mm) · high speed, c2.qti.avc.encoder
+0/1920x1080/240/hs: Back 0 (23 mm) · high speed, c2.qti.avc.encoder
+0/1280x720/240/hs: Back 0 (23 mm) · high speed, c2.qti.avc.encoder
+4/1920x1080/240/hs: Back 4 (114 mm) · high speed, c2.qti.avc.encoder
+4/1280x720/240/hs: Back 4 (114 mm) · high speed, c2.qti.avc.encoder
+0/1920x1080/120/hs: Back 0 (23 mm) · high speed, c2.qti.avc.encoder
+0/1280x720/120/hs: Back 0 (23 mm) · high speed, c2.qti.avc.encoder
+3/1920x1080/120/hs: Back 3 (18 mm) · high speed, c2.qti.avc.encoder
+4/1920x1080/120/hs: Back 4 (114 mm) · high speed, c2.qti.avc.encoder
+3/1280x720/120/hs: Back 3 (18 mm) · high speed, c2.qti.avc.encoder
+4/1280x720/120/hs: Back 4 (114 mm) · high speed, c2.qti.avc.encoder
+0/1920x1080/60/std: Back 0 (23 mm) · manual exposure, c2.qti.avc.encoder
+0/2560x1440/60/std: Back 0 (23 mm) · manual exposure, c2.qti.avc.encoder
+0/1280x720/60/std: Back 0 (23 mm) · manual exposure, c2.qti.avc.encoder
+0/3200x1800/60/std: Back 0 (23 mm) · manual exposure, c2.qti.avc.encoder
+0/3264x1836/60/std: Back 0 (23 mm) · manual exposure, c2.qti.avc.encoder
+3/1920x1080/60/std: Back 3 (18 mm) · manual exposure, c2.qti.avc.encoder
+4/1920x1080/60/std: Back 4 (114 mm) · manual exposure, c2.qti.avc.encoder
+3/2560x1440/60/std: Back 3 (18 mm) · manual exposure, c2.qti.avc.encoder
+3/1280x720/60/std: Back 3 (18 mm) · manual exposure, c2.qti.avc.encoder
+4/2560x1440/60/std: Back 4 (114 mm) · manual exposure, c2.qti.avc.encoder
+4/1280x720/60/std: Back 4 (114 mm) · manual exposure, c2.qti.avc.encoder
+3/3200x1800/60/std: Back 3 (18 mm) · manual exposure, c2.qti.avc.encoder
+4/3200x1800/60/std: Back 4 (114 mm) · manual exposure, c2.qti.avc.encoder
+3/3264x1836/60/std: Back 3 (18 mm) · manual exposure, c2.qti.avc.encoder
+4/3264x1836/60/std: Back 4 (114 mm) · manual exposure, c2.qti.avc.encoder
+
+== Log
+12-26 10:11:14.219 open 0/1280x720/480/hs, way "plain"
+12-26 10:11:14.499 configured
+12-26 10:11:15.377 broke while STARTING: The camera failed (error 4)
+12-26 10:11:17.270 open 0/1280x720/480/hs, way "plain"
+12-26 10:11:17.419 configured
+12-26 10:11:18.104 broke while STARTING: The camera failed (error 4)
+12-26 10:12:24.671 open 0/1280x720/480/hs, way "plain"
+12-26 10:12:25.274 broke while STARTING: The camera stopped: CAMERA_ERROR (3): endConfigureLocked:963: Camera 0: Error configuring streams: Broken pipe (-32)
+12-26 11:02:27.800 plan for 0/1920x1080/240/hs: plain, sensor 2, as Xiaomi camera, system recorder, sensor 2, system recorder, other batch, split
+12-26 11:02:27.802 open 0/1920x1080/240/hs, way "plain"
+12-26 11:02:28.007 configured
+12-26 11:02:33.040 broke while STARTING: The camera stopped: no picture arrives
+12-26 11:02:35.840 open 0/1920x1080/240/hs, way "sensor 2"
+12-26 11:02:35.972 configured
+12-26 11:02:40.990 broke while STARTING: The camera stopped: no picture arrives
+12-26 11:02:42.643 open 0/1920x1080/240/hs, way "as Xiaomi camera"
+12-26 11:02:42.727 configured
+12-26 11:02:47.748 broke while STARTING: The camera stopped: no picture arrives
+12-26 11:02:49.405 open 0/1920x1080/240/hs, way "system recorder"
+12-26 11:02:49.571 configured
+12-26 11:02:54.586 broke while STARTING: The camera stopped: no picture arrives
+12-26 11:02:57.084 open 0/1920x1080/240/hs, way "sensor 2, system recorder"
+12-26 11:02:57.210 configured
+12-26 11:03:09.261 == lab, 25102PCBEG, heat 0
+12-26 11:03:15.118 1 0/1920x1080/60/std "full": OK, configured at 212 ms, first picture at 393 ms, reports 59.4 fps, 10000000 ns, ISO 211, skew 6402561, recorded 128 frames at 60.0 fps, 4 dropped, 6828 kB, asked 16666666 ns ISO 800, got 16666666 ns ISO 800, asked 2777777 ns ISO 800, got 2777777 ns ISO 800
+12-26 11:03:15.822 keeping "full" for 0/1920x1080/60/std
+12-26 11:03:22.486 2 0/1920x1080/120/hs "plain": OK, configured at 133 ms, batch of 1, first picture at 234 ms, reports 60.1 fps, 2000000 ns, ISO 1160, skew 2704327, recorded 265 frames at 120.2 fps, 0 dropped, 12460 kB, asked 8333333 ns ISO 800, got 8333333 ns ISO 800, asked 1388888 ns ISO 800, got 1388888 ns ISO 800
+12-26 11:03:23.191 keeping "plain" for 0/1920x1080/120/hs
+12-26 11:03:45.948 analysis of a 0/1920x1080/240/hs recording: FAILED, java.lang.IllegalStateException: Pending dequeue output buffer request cancelled
+
+12-26 11:03:46.409 3 0/1920x1080/240/hs "plain": OK, configured at 184 ms, batch of 1, first picture at 327 ms, reports 60.2 fps, 4086538 ns, ISO 4079, skew 2704327, recorded 517 frames at 240.4 fps, 12 dropped, 23187 kB, asked 4166666 ns ISO 800, got 4166666 ns ISO 800, asked 694444 ns ISO 800, got 694444 ns ISO 800
+12-26 11:03:47.110 keeping "plain" for 0/1920x1080/240/hs
+12-26 11:03:48.133 the camera service was away for 1022 ms
+12-26 11:03:50.176 4 0/1280x720/480/hs "sensor 2, only preview": FAILED, camera error 4 at 1907 ms after configured at 206 ms, batch of 1
+12-26 11:03:55.664 the camera service was away for 1044 ms
+12-26 11:03:57.811 5 0/1280x720/480/hs "sensor 2, only preview, offscreen": FAILED, camera error 4 at 2001 ms after configured at 141 ms, batch of 1
+12-26 11:04:02.366 6 0/1280x720/480/hs "sensor 2, only recorder": FAILED, android.hardware.camera2.CameraAccessException: CAMERA_ERROR (3): endConfigureLocked:963: Camera 2: Error configuring streams: Function not implemented (-38)
+12-26 11:04:08.901 7 0/1280x720/480/hs "sensor 2, plain": FAILED, camera error 4 at 2026 ms after configured at 149 ms, batch of 1
+12-26 11:04:15.324 8 0/1280x720/480/hs "sensor 2, other batch": FAILED, camera error 4 at 1971 ms after configured at 151 ms, batch of 1
+12-26 11:04:21.864 9 0/1280x720/480/hs "sensor 2, split": FAILED, camera error 4 at 2007 ms after configured at 147 ms, batch of 1
+12-26 11:04:28.363 10 0/1280x720/480/hs "sensor 2, not announced": FAILED, camera error 4 at 1998 ms after configured at 144 ms, batch of 1
+12-26 11:04:34.767 11 0/1280x720/480/hs "sensor 2, offscreen preview": FAILED, camera error 4 at 1939 ms after configured at 158 ms, batch of 1
+12-26 11:04:41.216 12 0/1280x720/480/hs "sensor 2, system recorder": FAILED, camera error 4 at 1945 ms after configured at 160 ms, batch of 1
+12-26 11:04:47.701 13 0/1280x720/480/hs "sensor 2, system recorder, other batch": FAILED, camera error 4 at 2009 ms after configured at 166 ms, batch of 1
+12-26 11:04:54.247 14 0/1280x720/480/hs "sensor 2, H.265": FAILED, camera error 4 at 2054 ms after configured at 156 ms, batch of 1
+12-26 11:05:00.816 15 0/1280x720/480/hs "sensor 2, no processing": FAILED, camera error 4 at 1977 ms after configured at 161 ms, batch of 1
+12-26 11:05:07.332 16 0/1280x720/480/hs "sensor 2, as Xiaomi camera": FAILED, camera error 4 at 2046 ms after configured at 171 ms, batch of 1
+12-26 11:05:13.817 17 0/1280x720/480/hs "sensor 2, as Xiaomi camera, no processing, high-speed purpose": FAILED, camera error 4 at 1995 ms after configured at 166 ms, batch of 1
+12-26 11:05:20.366 18 0/1280x720/480/hs "sensor 2, as Xiaomi camera, normal purpose, system recorder": FAILED, camera error 4 at 2063 ms after configured at 151 ms, batch of 1
+12-26 11:05:25.472 19 0/1280x720/480/hs "only preview": FAILED, camera error 4 at 601 ms after configured at 170 ms, batch of 1
+12-26 11:05:31.065 20 0/1280x720/480/hs "only preview, offscreen": FAILED, camera error 4 at 965 ms after configured at 241 ms, batch of 1
+12-26 11:05:36.166 21 0/1280x720/480/hs "only recorder": FAILED, camera error 4 at 608 ms after configured at 163 ms, batch of 1
+12-26 11:05:41.257 22 0/1280x720/480/hs "plain": FAILED, camera error 4 at 624 ms after configured at 161 ms, batch of 1
+12-26 11:05:46.305 23 0/1280x720/480/hs "other batch": FAILED, camera error 4 at 614 ms after configured at 170 ms, batch of 1
+12-26 11:05:51.375 24 0/1280x720/480/hs "split": FAILED, camera error 4 at 599 ms after configured at 170 ms, batch of 1
+12-26 11:05:56.476 25 0/1280x720/480/hs "not announced": FAILED, camera error 4 at 637 ms after configured at 130 ms, batch of 1
+12-26 11:06:01.626 26 0/1280x720/480/hs "offscreen preview": FAILED, camera error 4 at 618 ms after configured at 183 ms, batch of 1
+12-26 11:06:06.661 27 0/1280x720/480/hs "system recorder": FAILED, camera error 4 at 598 ms after configured at 144 ms, batch of 1
+12-26 11:06:11.711 28 0/1280x720/480/hs "system recorder, other batch": FAILED, camera error 4 at 607 ms after configured at 174 ms, batch of 1
+12-26 11:06:16.804 29 0/1280x720/480/hs "H.265": FAILED, camera error 4 at 620 ms after configured at 169 ms, batch of 1
+12-26 11:06:21.996 30 0/1280x720/480/hs "no processing": FAILED, camera error 4 at 620 ms after configured at 166 ms, batch of 1
+12-26 11:06:27.230 31 0/1280x720/480/hs "as Xiaomi camera": FAILED, camera error 4 at 648 ms after configured at 157 ms, batch of 1
+12-26 11:06:32.430 32 0/1280x720/480/hs "as Xiaomi camera, no processing, high-speed purpose": FAILED, camera error 4 at 649 ms after configured at 166 ms, batch of 1
+12-26 11:06:37.618 33 0/1280x720/480/hs "as Xiaomi camera, normal purpose, system recorder": FAILED, camera error 4 at 702 ms after configured at 196 ms, batch of 1
+12-26 11:06:48.699 34 4/1920x1080/240/hs "plain": OK, configured at 185 ms, batch of 1, first picture at 307 ms, reports 60.2 fps, 4033336 ns, ISO 4000, skew 3664495, recorded 530 frames at 240.9 fps, 0 dropped, 27797 kB, asked 4166666 ns ISO 800, got 4166666 ns ISO 800, asked 694444 ns ISO 800, got 694444 ns ISO 800
+12-26 11:06:49.404 keeping "plain" for 4/1920x1080/240/hs
+12-26 11:06:56.086 35 3/1920x1080/120/hs "plain": OK, configured at 178 ms, batch of 1, first picture at 279 ms, reports 60.0 fps, 8290652 ns, ISO 713, skew 5761844, recorded 262 frames at 120.0 fps, 0 dropped, 14594 kB, asked 8333333 ns ISO 800, got 8333333 ns ISO 797, asked 1388888 ns ISO 800, got 1388888 ns ISO 797
+12-26 11:06:56.791 keeping "plain" for 3/1920x1080/120/hs
+12-26 11:06:56.792 == lab over, good: 0/1920x1080/60/std, 0/1920x1080/120/hs, 0/1920x1080/240/hs, 4/1920x1080/240/hs, 3/1920x1080/120/hs
