@@ -62,11 +62,11 @@ class MeasurementTest {
         assertEquals(5, Measurement(m.timing, flashes, edits, Direction.BOTH).readings.size)
         val csv = Report.csv(m, ReportInfo("Air unit\n=1+1", listOf("Goggles" to "X")))
         assertEquals("# Air unit =1+1", csv.lines()[0])
-        assertTrue(csv.contains("\n1,rising,10,20,10,10.000,N,\n"))
-        assertTrue(csv.contains("\n2,rising,70,,,,N,no-reading\n"))
-        assertTrue(csv.contains("\n3,rising,101,109,8,8.000,N,edited\n"))
-        assertTrue(csv.contains("\n4,rising,130,190,60,60.000,Y,\n"))
-        assertTrue(Report.text(m, ReportInfo("t", emptyList())).contains("Median 9.0 ms"))
+        assertTrue(csv.contains("\n1,rising,10,20,10,10.000,N,,\n"))
+        assertTrue(csv.contains("\n2,rising,70,,,,N,no-reading,\n"))
+        assertTrue(csv.contains("\n3,rising,101,109,8,8.000,N,edited,\n"))
+        assertTrue(csv.contains("\n4,rising,130,190,60,60.000,Y,,\n"))
+        assertTrue(Report.text(m, ReportInfo("t", emptyList())).contains("median 9.0 ms"))
     }
 
     @Test
@@ -91,8 +91,8 @@ class MeasurementTest {
         assertEquals(28, m.readings[3].frames)
         assertTrue(m.warnings.any { "2 flashes" in it && "left out" in it })
         val info = ReportInfo("t", emptyList())
-        assertTrue(Regex("\n2,rising,100,120,20,[0-9.]+,Y,change-in-gap\n").containsMatchIn(Report.csv(m, info)))
-        assertTrue(Regex("\n4,rising,290,310,28,[0-9.]+,N,dropped-frame\n").containsMatchIn(Report.csv(m, info)))
+        assertTrue(Regex("\n2,rising,100,120,20,[0-9.]+,Y,change-in-gap,\n").containsMatchIn(Report.csv(m, info)))
+        assertTrue(Regex("\n4,rising,290,310,28,[0-9.]+,N,dropped-frame,\n").containsMatchIn(Report.csv(m, info)))
         assertTrue("Left out: 2" in Report.text(m, info))
 
         // The user has the last word, and an edit that says nothing about counting does not change the rule.
@@ -103,6 +103,74 @@ class MeasurementTest {
         // Behind a black bar the new picture can show a little after the gap it came in; what the source did before is no doubt.
         val bar = Measurement(t, listOf(Flash(true, 190, 212), Flash(true, 306, 310), Flash(true, 190, 230)), emptyMap(), Direction.RISING, rolling = true)
         assertEquals(listOf(12, 0, 0), bar.readings.map { it.doubt })
+    }
+
+    /** A source and an LCD that starts [delay] frames after it and takes a while, with a small dip the wrong way first.
+     * It mirrors 2 % of the source at once. */
+    private fun slowScreen(delay: Int, lost: Set<Int> = emptySet()): Pair<RoiSeries, RoiSeries> {
+        val n = 2600
+        fun state(f: Int) = if (f >= 200 && ((f - 200) / 260) % 2 == 0) 1.0 else 0.0
+        fun series(v: (Int) -> DoubleArray): RoiSeries {
+            val kept = (0 until n).filter { it !in lost }
+            val bgr = kept.map(v)
+            val mean = DoubleArray(kept.size) { RoiSeries.gray(bgr[it][0], bgr[it][1], bgr[it][2]) }
+            return RoiSeries(mean, bgr.toTypedArray(), Array(kept.size) { f -> DoubleArray(CELLS) { mean[f] } })
+        }
+        val level = DoubleArray(n)
+        for (f in 1 until n) level[f] = level[f - 1] + ((if (f >= delay) state(f - delay) else 0.0) - level[f - 1]) * 0.2
+        fun dip(f: Int) = if (f >= 203 && (f - 200) % 260 in 3 until delay) 5.0 else 0.0
+        return series { f -> DoubleArray(3) { c -> if (c == 0) 230 - 200 * state(f) else 20 + 220 * state(f) } } to
+            series { f -> (level[f] + 0.02 * state(f)).let { doubleArrayOf(230 - 190 * it, 105 + 60 * it - dip(f), 1 + 180 * it) } }
+    }
+
+    @Test
+    fun `mirrored light and a dip before the answer do not count`() {
+        val (s, d) = slowScreen(delay = 10)
+        val (flashes, rolling) = Method.STEADY.detect(s, d)
+        val m = Measurement(Timing(clock(2600, 1e6 / 480)), ColorChange.add(flashes, s, d), emptyMap(), Direction.BOTH, rolling)
+        assertTrue(m.readings.size >= 9)
+        // 0.8^n passes one half after 3.1 frames, the first of which is the frame the change starts in; the source jumps between two frames.
+        for (r in m.readings) assertEquals(10 + 2.6, r.halfMs!! * 0.48, 0.2)
+        assertTrue("the detector alone falls for them", flashes.count { it.display!! - it.source < 10 } > 4)
+        assertEquals(List(m.readings.size) { 10 }, m.readings.map { it.frames })
+        assertTrue("Half of the change: median" in Report.text(m, ReportInfo("t", emptyList())))
+
+        // Frames missing on the way there are counted in, but not when they hide the moment itself.
+        val lost = (463..466) + (733..736)
+        val (s2, d2) = slowScreen(delay = 10, lost.toSet())
+        val t2 = Timing(clock(2600, 1e6 / 480).filterIndexed { i, _ -> i !in lost }.toLongArray())
+        val halves = Measurement(t2, ColorChange.add(Method.STEADY.detect(s2, d2).first, s2, d2), emptyMap(), Direction.BOTH).readings
+        assertEquals(12.6, halves[1].halfMs!! * 0.48, 0.2)
+        assertNull(halves[2].halfMs)
+        assertNull(ColorChange.add(listOf(Flash(true, 200, null), Flash(true, 5, 9)), s, d).firstOrNull { it.displayHalf != null })
+    }
+
+    @Test
+    fun `both directions get their own numbers`() {
+        // Dark to light takes 10 frames, light to dark 20; the flash at 700 is left out by hand.
+        val flashes = (0 until 8).map { k -> (100 + 100 * k).let { Flash(k % 2 == 0, it, it + if (k % 2 == 0) 10 else 20, null, it - 0.5, it + if (k % 2 == 0) 12.5 else 22.5) } }
+        val timing = Timing(clock(1000, 1000.0))
+        for (d in Direction.entries) {
+            val m = Measurement(timing, flashes, mapOf(700 to Edit(excluded = true)), d)
+            assertEquals(listOf(Direction.RISING, Direction.FALLING), m.sides.map { it.direction })
+            assertEquals(listOf(10.0, 20.0), m.sides.map { it.stats.median })
+            assertEquals(listOf(3, 4), m.sides.map { it.stats.n })
+            assertEquals(listOf(13.0, 23.0), m.sides.map { it.half!!.median })
+            assertEquals(if (d == Direction.BOTH) 7 else if (d == Direction.RISING) 3 else 4, m.stats!!.n)
+            assertTrue("Dark → light: start 10.0 ms · half 13.0 ms (median of 3)" in Report.text(m, ReportInfo("t", emptyList())))
+        }
+        assertTrue(Measurement(timing, flashes.filter { it.rising }, emptyMap(), Direction.BOTH).sides.isEmpty())
+    }
+
+    @Test
+    fun `swapped boxes are noticed`() {
+        val (s, d) = slowScreen(delay = 10)
+        val right = Method.STEADY.detect(s, d).first
+        val wrong = Method.STEADY.detect(d, s).first
+        assertFalse(looksSwapped(right, wrong))
+        assertTrue(looksSwapped(wrong, right))
+        assertFalse(looksSwapped(right, emptyList()))
+        assertFalse(looksSwapped(emptyList(), right))
     }
 
     @Test

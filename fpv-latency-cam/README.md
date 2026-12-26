@@ -11,10 +11,12 @@ source to the first change on the display.
 1. **Flash.** Point the FPV camera at a light that goes hard on and off about once a second. **Flasher** turns a second
    phone or tablet into one, best in *Color*; on a PC, open [flasher.html](../flasher.html) in a browser. Each light and dark phase has to last longer than the latency.
 2. **Record.** Fix the phone in place, with the source and the goggle screen side by side at the same height.
-   *Meter* sets focus, shutter and ISO for the orange frame; after that, change them by hand as needed. Press *Record*, or a volume key, for ten flashes or more. Recording stops after 30 s.
-3. **Measure.** Drag the blue box onto the source and the orange box onto the display, then *Measure*.
+   Drag the two boxes onto them; pinch or double-tap to look closer, which leaves the recording alone.
+   *Meter* sets focus, shutter and ISO for the orange box; after that, change them by hand as needed. Press *Record*, or a volume key, for ten flashes or more. Recording stops after 30 s.
+3. **Measure.** Check that the blue box is inside the source and the orange box inside the display, then *Measure*. *Zoom to*
+   brings a box up close for fine placing.
 4. **Check.** Tap a flash to step through it frame by frame. Move a marker or leave a flash out where needed.
-   *Replay* plays the flash in slow motion.
+   *Replay* plays the flash in slow motion. The picture shows the time and how long ago the source changed.
 5. **Share** a result picture, a CSV table, or both with the video.
 
 Slow-motion videos from other cameras work too: *Import video*, or share one to the app. If the file plays in slow
@@ -70,6 +72,11 @@ reliable on such screens. This detector was tested on simulated goggles, not yet
 
 ## Accuracy
 
+- The big number counts to the *start* of the display's change: 5 % of the way from its old to its new color. The app learns
+  both colors from the clip, so any two work. Goggles mirror a little of the source's light at once; that stays below 5 %.
+- *Half* counts to the middle of the change, which is closer to what the eye notices. LCDs need several milliseconds for that.
+  With a black bar there is no such number, and the start is the first trace.
+- Both directions are also shown by themselves, since screens may be faster one way than the other.
 - One reading is a whole number of frames: 2.1 ms at 480 fps, 4.2 ms at 240 fps, 8.3 ms at 120 fps. The average of many flashes is finer.
 - Dropped frames are found from the timestamps and counted in. A flash that changes just while frames are missing can be
   off by the whole gap, so it is marked and left out of the average; *Count again* overrules that.

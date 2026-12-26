@@ -1,9 +1,11 @@
 package org.fpvlatency.cam.video
 
 import org.fpvlatency.core.Flash
+import org.fpvlatency.core.ColorChange
 import org.fpvlatency.core.Method
 import org.fpvlatency.core.Region
 import org.fpvlatency.core.RegionReader
+import org.fpvlatency.core.looksSwapped
 import java.io.File
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicInteger
@@ -13,6 +15,8 @@ class Analysis(
     val flashes: List<Flash>, val source: FloatArray, val display: FloatArray,
     /** The display was read as one with a black bar running over it. */
     val rolling: Boolean = false,
+    /** Source and display seem to be each other's; only known right after measuring. */
+    val swapped: Boolean = false,
 ) {
     companion object {
         /** Decodes the whole clip; slow, and stops when its thread is interrupted. [progress] runs on any thread. */
@@ -37,7 +41,10 @@ class Analysis(
             val a = s.series()
             val b = d.series()
             val (flashes, rolling) = method.detect(a, b)
-            Analysis(flashes, floats(a.mean), floats(b.mean), rolling)
+            Analysis(
+                if (rolling) flashes else ColorChange.add(flashes, a, b), floats(a.mean), floats(b.mean), rolling,
+                swapped = looksSwapped(flashes, method.detect(b, a).first),
+            )
         }
 
         private fun floats(v: DoubleArray) = FloatArray(v.size) { v[it].toFloat() }

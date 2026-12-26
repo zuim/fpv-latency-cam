@@ -7,14 +7,18 @@ import android.graphics.RectF
 import android.view.View
 import org.fpvlatency.core.Region
 
-/** Where source and display best sit in the picture. New clips start with their boxes there. */
+/** Where source and display best sit in the picture. The camera's boxes start there, and so do those of imported clips. */
 object Framing {
     val SOURCE = Region(0.10, 0.24, 0.40, 0.70)
     val DISPLAY = Region(0.60, 0.24, 0.90, 0.70)
 }
 
-/** The camera's frame marks: a place for the source, one for the display, and the level line between them. */
-class HudView(context: Context) : View(context) {
+/**
+ * The camera's frame marks: a box for the source, one for the display, and the level line between them. The boxes
+ * can be dragged into place, small ones after a closer look: that enlarges [preview] on the screen and leaves the
+ * recording alone.
+ */
+class HudView(context: Context, private val preview: View) : BoxView(context) {
     private val d = resources.displayMetrics.density
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
@@ -27,18 +31,40 @@ class HudView(context: Context) : View(context) {
     }
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val plate = RectF()
-    private val box = RectF()
-
     var recording = false
-        set(v) { field = v; invalidate() }
+        set(v) {
+            // The whole picture while recording, so that nothing slips out of it unseen.
+            if (v && !field) zoomTo(null)
+            field = v
+            invalidate()
+        }
+
+    override val locked get() = recording
+    override val closest get() = 8f
+
+    override fun onLook() {
+        preview.pivotX = 0f
+        preview.pivotY = 0f
+        preview.scaleX = zoom
+        preview.scaleY = zoom
+        preview.translationX = panX
+        preview.translationY = panY
+    }
 
     override fun onDraw(canvas: Canvas) {
-        corners(canvas, Framing.SOURCE, Ink.SOURCE, "SOURCE")
-        corners(canvas, Framing.DISPLAY, Ink.DISPLAY, "DISPLAY")
+        place()
+        val area = boxes.area
+        corners(canvas, source, Ink.SOURCE, "SOURCE")
+        corners(canvas, display, Ink.DISPLAY, "DISPLAY")
         line.color = 0x60FFFFFF
-        val y = height * Framing.SOURCE.centerY.toFloat()
-        canvas.drawLine(width * 0.46f, y, width * 0.49f, y, line)
-        canvas.drawLine(width * 0.51f, y, width * 0.54f, y, line)
+        val y = area.top + area.height() * source.centerY.toFloat()
+        val from = area.left + area.width() * minOf(source.right, display.right).toFloat() + 12 * d
+        val to = area.left + area.width() * maxOf(source.left, display.left).toFloat() - 12 * d
+        if (to > from) canvas.drawLine(from, y, to, y, line)
+        if (zoom > 1f) {
+            val note = "${"%.0f".format(zoom)}× closer · double-tap for all"
+            tag(canvas, note, width - text.measureText(note) - 24 * d, 12 * d + text.textSize * 1.15f)
+        }
         if (recording) {
             line.color = Ink.RECORD
             val m = d
@@ -47,15 +73,17 @@ class HudView(context: Context) : View(context) {
     }
 
     private fun corners(canvas: Canvas, r: Region, color: Int, name: String) {
-        box.set(width * r.left.toFloat(), height * r.top.toFloat(), width * r.right.toFloat(), height * r.bottom.toFloat())
+        val box = boxes.place(r)
         line.color = color
-        val a = 18 * d
+        val a = minOf(18 * d, box.width() / 3, box.height() / 3)
         for ((x, sx) in listOf(box.left to 1, box.right to -1)) for ((y, sy) in listOf(box.top to 1, box.bottom to -1)) {
             canvas.drawLine(x, y, x + sx * a, y, line)
             canvas.drawLine(x, y, x, y + sy * a, line)
         }
-        val x = box.left
-        val y = box.top - 8 * d
+        tag(canvas, name, box.left, box.top - 8 * d)
+    }
+
+    private fun tag(canvas: Canvas, name: String, x: Float, y: Float) {
         plate.set(x, y - text.textSize * 1.15f, x + text.measureText(name) + 14 * d, y + text.textSize * 0.3f)
         fill.color = 0xB00B0D13.toInt()
         canvas.drawRoundRect(plate, 5 * d, 5 * d, fill)

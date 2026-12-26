@@ -55,6 +55,7 @@ import org.fpvlatency.cam.ui.show
 import org.fpvlatency.cam.ui.sized
 import org.fpvlatency.cam.video.Clip
 import org.fpvlatency.core.ManualSupport
+import org.fpvlatency.core.Region
 import org.fpvlatency.core.fmt
 import java.io.File
 import kotlin.math.exp
@@ -297,6 +298,8 @@ class CameraActivity : Activity(), CameraEngine.Listener, SurfaceHolder.Callback
         val clip = Clip(file)
         clip.title = Build.MODEL + " recording"
         clip.askedFps = m.fps
+        clip.source = hud.source
+        clip.display = hud.display
         clip.skewMs = live?.skewNs?.let { it / 1e6 }
         clip.setup = listOfNotNull(
             "Camera" to "${Build.MODEL}, ${m.title}",
@@ -452,7 +455,7 @@ class CameraActivity : Activity(), CameraEngine.Listener, SurfaceHolder.Callback
     private fun meter(focusOnly: Boolean) {
         if (limits == null || recordingSince != 0L) return
         limits = null
-        engine.meterAt(Framing.DISPLAY.centerX.toFloat(), Framing.DISPLAY.centerY.toFloat(), focusOnly)
+        engine.meterAt(hud.display.centerX.toFloat(), hud.display.centerY.toFloat(), focusOnly)
         render()
     }
 
@@ -492,7 +495,10 @@ class CameraActivity : Activity(), CameraEngine.Listener, SurfaceHolder.Callback
             }
         }
         picture.addView(surface, FrameLayout.LayoutParams(FILL, FILL))
-        hud = HudView(this)
+        hud = HudView(this, surface)
+        Region.restore(prefs.getString("source", null))?.let { hud.source = it }
+        Region.restore(prefs.getString("display", null))?.let { hud.display = it }
+        hud.onRegions = { prefs.edit().putString("source", hud.source.store()).putString("display", hud.display.store()).apply() }
         readout = label("", 18f, face = Fonts.race).padded(12, 8).apply { background = rounded(0xB00B0D13.toInt(), dp(10).toFloat()) }
         picture.addView(hud, FrameLayout.LayoutParams(FILL, FILL))
         picture.addView(readout, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.TOP or Gravity.START).apply { setMargins(dp(10), dp(10), 0, 0) })
@@ -518,6 +524,6 @@ class CameraActivity : Activity(), CameraEngine.Listener, SurfaceHolder.Callback
     }
 
     private companion object {
-        const val FRAMING = "Put source and display into their frames, at the same height. Then press Meter."
+        const val FRAMING = "Drag the boxes onto source and display (pinch to zoom), then press Meter."
     }
 }

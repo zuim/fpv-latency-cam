@@ -59,7 +59,7 @@ class AppTest {
             for (f in on until on + 62) source[f] += 160f
             for (f in on + delay until on + delay + 62) display[f] += minOf(1f, (f - on - delay + 1) / 3f) * 90
             flashes += Flash(true, on, if (k == 7) null else on + delay, if (k == 7) NoReading.NO_RESPONSE else null)
-            flashes += Flash(false, on + 62, on + 62 + delay)
+            flashes += Flash(false, on + 62, on + 62 + delay, null, on + 61.5, on + 62.5 + delay)
         }
         return Analysis(flashes, source, display)
     }
@@ -156,6 +156,62 @@ class AppTest {
         screen.onReady(limits, org.fpvlatency.core.ManualSupport.CONFIRMED, org.fpvlatency.cam.camera.Controls(manual = true, exposureNs = 4_166_666, iso = 400))
         screen.onLive(org.fpvlatency.cam.camera.Live(239.8, 4_166_000, 400, 2.1f, 3_000_000, 90.0, 0.0))
         write(screen, "camera")
+    }
+
+    @Test
+    fun `boxes are dragged, also after a closer look`() {
+        val preview = View(RuntimeEnvironment.getApplication())
+        val hud = org.fpvlatency.cam.ui.HudView(RuntimeEnvironment.getApplication(), preview)
+        val parent = android.widget.FrameLayout(RuntimeEnvironment.getApplication()).apply { addView(preview); addView(hud) }
+        parent.measure(View.MeasureSpec.makeMeasureSpec(1600, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(900, View.MeasureSpec.EXACTLY))
+        parent.layout(0, 0, 1600, 900)
+        var calls = 0
+        hud.onRegions = { calls++ }
+        var now = 1000L
+        fun touch(action: Int, vararg at: Pair<Float, Float>) {
+            now += 20
+            val ids = Array(at.size) { i -> android.view.MotionEvent.PointerProperties().apply { id = i } }
+            val points = Array(at.size) { i -> android.view.MotionEvent.PointerCoords().apply { x = at[i].first; y = at[i].second } }
+            hud.onTouchEvent(android.view.MotionEvent.obtain(1000, now, action, at.size, ids, points, 0, 0, 1f, 1f, 0, 0, 0, 0))
+        }
+        fun drag(x: Float, y: Float, dx: Float, dy: Float) {
+            now += 1000
+            touch(0, x to y)
+            touch(2, x + dx to y + dy)
+            touch(1, x + dx to y + dy)
+        }
+        hud.display = Region(0.50, 0.50, 0.54, 0.58)
+        drag(832f, 486f, 160f, -90f) // a small box by its middle
+        same(Region(0.60, 0.40, 0.64, 0.48), hud.display)
+        assertEquals(1, calls)
+
+        // Two fingers move apart: four times as large, around the middle of the box.
+        now += 1000
+        touch(0, 892f to 396f)
+        touch(5 or (1 shl 8), 892f to 396f, 1092f to 396f)
+        for (i in 1..30) touch(2, 892f - 10 * i to 396f, 1092f + 10 * i to 396f)
+        touch(6 or (1 shl 8), 592f to 396f, 1392f to 396f)
+        touch(1, 592f to 396f)
+        val zoom = preview.scaleX
+        assertTrue("zoom $zoom", zoom > 3f)
+        same(Region(0.60, 0.40, 0.64, 0.48), hud.display)
+        val x = preview.translationX + 0.62f * 1600 * zoom
+        val y = preview.translationY + 0.44f * 900 * zoom
+        assertEquals(992f, x, 40f)
+        drag(x, y, 16f * zoom, 0f) // the finger now moves it more finely
+        same(Region(0.61, 0.40, 0.65, 0.48), hud.display)
+        assertEquals(2, calls)
+
+        hud.recording = true
+        assertEquals(1f, preview.scaleX, 0f)
+        drag(1008f, 396f, 100f, 0f)
+        same(Region(0.61, 0.40, 0.65, 0.48), hud.display)
+        assertEquals(2, calls)
+        hud.recording = false
+    }
+
+    private fun same(a: Region, b: Region) {
+        for ((x, y) in listOf(a.left to b.left, a.top to b.top, a.right to b.right, a.bottom to b.bottom)) assertEquals(x, y, 0.002)
     }
 
     @Test

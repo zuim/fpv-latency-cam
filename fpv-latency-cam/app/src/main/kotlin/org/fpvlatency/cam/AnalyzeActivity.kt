@@ -90,6 +90,7 @@ class AnalyzeActivity : Activity() {
     private lateinit var screen: TextView
     private lateinit var share: TextView
     private lateinit var tiles: LinearLayout
+    private lateinit var sides: LinearLayout
     private var shownMs: Double? = null
     private var replaying = false
     private lateinit var chart: TraceChart
@@ -160,10 +161,25 @@ class AnalyzeActivity : Activity() {
                     continue
                 }
                 val b: Bitmap? = runCatching { video?.bitmap(next) }.getOrNull()
-                if (b != null) main.post { picture.bitmap = b }
+                if (b != null) main.post {
+                    picture.bitmap = b
+                    picture.stamp = stamp(next)
+                }
                 shown = next
             }
         }
+    }
+
+    /** The time of a frame, and how long after the nearest change of the source it is. */
+    private fun stamp(frame: Int): String {
+        if (frame !in times.indices) return ""
+        val t = Timing(times, clip.captureFps)
+        val time = "${fmt(t.msBetween(0, frame) / 1000, 3)} s"
+        val changes = clip.analysis?.takeIf { it.source.size == times.size }?.flashes.orEmpty().map { clip.edits[it.source]?.source ?: it.source }
+        // A few frames ahead of a change count down to it.
+        val near = changes.firstOrNull { it in frame + 1..frame + 10 } ?: changes.lastOrNull { it <= frame } ?: return time
+        val ms = t.msBetween(near, frame)
+        return "$time   source ${if (ms < 0) "−" else "+"}${fmt(abs(ms))} ms"
     }
 
     // --- Measuring
@@ -210,15 +226,29 @@ class AnalyzeActivity : Activity() {
             chart.showAll()
             measurement?.readings?.firstOrNull()?.let { r -> seek(r.source) }
             if (clip.file.exists()) save()
+            if (it.swapped) offerSwap()
         }.onFailure {
             refresh()
             if (it !is java.util.concurrent.CancellationException) fail("The analysis failed: ${it.message}")
         }
     }
 
+    private fun offerSwap() {
+        AlertDialog.Builder(this).setTitle("Are the boxes swapped?")
+            .setMessage("The blue box seems to be on the goggles and the orange one on the flashing source, so the time is measured to the next flash.")
+            .setPositiveButton("Swap and measure") { _, _ ->
+                val source = picture.source
+                picture.source = picture.display
+                picture.display = source
+                measure()
+            }
+            .setNegativeButton("Keep", null).show()
+    }
+
     private fun refresh() {
         val timing = Timing(times, clip.captureFps)
         rate.text = "${fmt(timing.fps, 0)} fps"
+        picture.stamp = stamp(position)
         val a = clip.analysis?.takeIf { it.source.size == times.size }
         val m = a?.let { Measurement(timing, it.flashes, clip.edits, clip.direction, it.rolling) }
         measurement = m
@@ -227,7 +257,7 @@ class AnalyzeActivity : Activity() {
         measure.primary(!current)
         share.primary(current)
         guide.text = when {
-            m == null -> "Drag the blue box onto the flashing source and the orange box onto the display. Pinch to zoom. Keep each box inside its screen."
+            m == null -> "Drag the blue box onto the flashing source and the orange box onto the display. Pinch or double-tap to zoom. Keep each box inside its screen."
             regionsChanged -> "The settings changed. Measure again to update the results."
             else -> ""
         }
@@ -243,11 +273,22 @@ class AnalyzeActivity : Activity() {
             tiles.addView(column(label(name, 12f, Ink.MUTED), label(value, 22f, face = Fonts.bold), gap = 2).padded(10, 8).apply { background = card(radius = 12) }.sized(0, WRAP, 1f))
         }
         tiles.show(s != null)
+        sides.removeAllViews()
+        for (d in m.sides) sides.addView(
+            column(
+                label(d.direction.label, 12f, Ink.MUTED), label("${fmt(d.stats.median)} ms", 22f, face = Fonts.bold),
+                label(listOfNotNull(d.half?.let { "half ${fmt(it.median)} ms" }, "${d.stats.n} flashes").joinToString(" · "), 12f, Ink.MUTED), gap = 2,
+            ).padded(10, 8).apply { background = card(radius = 12) }.sized(0, WRAP, 1f),
+        )
+        sides.show(m.sides.isNotEmpty())
         statsLine.text = if (s == null) {
             if (a.flashes.isEmpty()) "No flashing was found in the source box. Check that it covers the flashing light and that the light goes fully on and off."
             else "The display box shows no clear response to the flashes."
         } else {
-            "${flown(s.median)} Single readings come in steps of one frame, ${fmt(timing.frameMs)} ms."
+            listOfNotNull(
+                m.half?.let { "Half of the change shows after ${fmt(it.median)} ms. The big number counts to where the change starts." },
+                "${flown(s.median)} Single readings come in steps of one frame, ${fmt(timing.frameMs)} ms.",
+            ).joinToString("\n")
         }
         clip.summary = s?.let { "${fmt(it.median)} ms" }
         val notes = listOfNotNull(rateNote(timing)) + m.warnings + listOfNotNull(skewNote(timing))
@@ -392,7 +433,7 @@ class AnalyzeActivity : Activity() {
             list.addView(row(
                 label("${i + 1}", 14f, Ink.MUTED).sized(dp(32), WRAP),
                 label(r.ms?.let { "${fmt(it)} ms" } ?: "no reading", 19f, dim, Fonts.bold).sized(dp(104), WRAP),
-                label(r.frames?.let { "$it frames" }.orEmpty(), 14f, Ink.MUTED).sized(dp(84), WRAP),
+                label(listOfNotNull(r.frames?.let { "$it frames" }, r.halfMs?.let { "half ${fmt(it)} ms" }).joinToString("\n"), 14f, Ink.MUTED).sized(dp(96), WRAP),
                 label(notes, 13f, Ink.MUTED).sized(0, WRAP, 1f),
                 gap = 0,
             ).padded(12, 12).apply {
@@ -468,7 +509,7 @@ class AnalyzeActivity : Activity() {
 
     private fun send(m: Measurement, picture: Boolean, table: Boolean, video: Boolean) {
         val name = title.text.toString().trim().ifEmpty { "FPV latency" }
-        val info = ReportInfo(name, clip.setup + ("Detector" to if (m.rolling) "for screens with a black bar" else "v1 by Joshua Bardwell") + ("Resolution" to "${fmt(m.timing.fps, 0)} fps, ${fmt(m.timing.frameMs)} ms per frame"))
+        val info = ReportInfo(name, clip.setup + ("Detector" to if (m.rolling) "for screens with a black bar" else "v1 by Joshua Bardwell, display from 5 % of its change") + ("Resolution" to "${fmt(m.timing.fps, 0)} fps, ${fmt(m.timing.frameMs)} ms per frame"))
         val folder = ShareProvider.reports(this)
         val old = System.currentTimeMillis() - 24 * 3600 * 1000L
         folder.listFiles().orEmpty().filter { it.lastModified() < old }.forEach { it.delete() }
@@ -532,6 +573,7 @@ class AnalyzeActivity : Activity() {
 
         hero = label("", 76f, face = Fonts.race).apply { glow() }
         tiles = row(gap = 6)
+        sides = row(gap = 6)
         share = button("Share result") { share() }
         screen = button("", compact = true) { pickMethod() }
         statsLine = label("", 14f, Ink.MUTED)
@@ -547,13 +589,19 @@ class AnalyzeActivity : Activity() {
         editor = column(gap = 8).padded(12, 12).apply { background = card() }
         list = column()
         results = column(
-            hero, tiles.sized(FILL, WRAP), statsLine, warnings, share.sized(FILL, WRAP),
+            hero, tiles.sized(FILL, WRAP), sides.sized(FILL, WRAP), statsLine, warnings, share.sized(FILL, WRAP),
             row(direction.sized(0, WRAP, 1f), screen.sized(0, WRAP, 1f)).sized(FILL, WRAP),
             legend.sized(FILL, WRAP), chart.sized(FILL, dp(200)),
             label("Brightness, each from its own darkest to its brightest. Pinch to zoom, double-tap for all.", 12f, Ink.MUTED),
             editor.sized(FILL, WRAP), list.sized(FILL, WRAP), gap = 10,
         )
-        val below = column(guide, measure.sized(FILL, WRAP), results.sized(FILL, WRAP), gap = 12).padded(16, 8)
+        val zooms = row(
+            label("Zoom to", 14f, Ink.MUTED),
+            button("Source", compact = true) { picture.zoomTo(picture.source) }.sized(0, WRAP, 1f),
+            button("Display", compact = true) { picture.zoomTo(picture.display) }.sized(0, WRAP, 1f),
+            button("All", compact = true) { picture.zoomTo(null) }.sized(0, WRAP, 1f),
+        )
+        val below = column(zooms.sized(FILL, WRAP), guide, measure.sized(FILL, WRAP), results.sized(FILL, WRAP), gap = 12).padded(16, 8)
         // The picture stays in view while flashes are checked further down.
         val page = column(
             column(row(title.sized(0, WRAP, 1f), button("Delete", compact = true) { confirmDelete() }).sized(FILL, WRAP)).padded(16, 6),

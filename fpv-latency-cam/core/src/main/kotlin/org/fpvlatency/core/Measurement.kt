@@ -25,6 +25,8 @@ data class Reading(
     val frames: Int?, val ms: Double?, val excluded: Boolean, val edited: Boolean, val spansDrop: Boolean,
     /** By how many frames the reading can be off because the camera dropped some just when the source or display changed. */
     val doubt: Int,
+    /** From half of the source's change to half of the display's; null where that is not known. */
+    val halfMs: Double?,
 ) {
     /** A change fell into a gap, so when it happened is not known. Left out unless the user counts it. */
     val unsure get() = ms != null && doubt > 0
@@ -42,13 +44,16 @@ data class Stats(val n: Int, val mean: Double, val median: Double, val min: Doub
     }
 }
 
+/** The readings of one direction alone. */
+data class Side(val direction: Direction, val stats: Stats, val half: Stats?)
+
 class Measurement(
     val timing: Timing, flashes: List<Flash>, edits: Map<Int, Edit>, direction: Direction, val rolling: Boolean = false,
 ) {
     /** Frames for which a black bar can hide a new picture: a screen refreshes at least about 60 times a second. */
     private val dark = if (rolling && timing.frameMs > 0) ceil(1000 / 60.0 / timing.frameMs).toInt() else 0
 
-    val readings: List<Reading> = flashes.filter { direction.includes(it.rising) }.map { f ->
+    private val all: List<Reading> = flashes.map { f ->
         val e = edits[f.source] ?: Edit()
         val source = e.source ?: f.source
         val display = (e.display ?: f.display)?.takeIf { it >= source }
@@ -61,9 +66,25 @@ class Measurement(
             excluded = e.excluded ?: (doubt > 0), edited = e.source != null || e.display != null,
             spansDrop = display != null && timing.spansDrop(source, display),
             doubt = doubt,
+            halfMs = f.displayHalf?.let { d ->
+                f.sourceHalf?.takeIf { s -> timing.doubt(ceil(s).toInt()) == 0 && timing.doubt(ceil(d).toInt()) == 0 }?.let { timing.msBetween(it, d) }
+            },
         )
     }
-    val stats = Stats.of(readings.filter { it.counts }.map { it.ms!! })
+    val readings = all.filter { direction.includes(it.rising) }
+    val stats = start(readings)
+    /** The latency to half of the change, over the same flashes. */
+    val half = half(readings)
+
+    /** Both directions on their own, whichever is chosen; empty unless both have readings. */
+    val sides = listOf(Direction.RISING, Direction.FALLING).mapNotNull { d ->
+        val part = all.filter { d.includes(it.rising) }
+        start(part)?.let { Side(d, it, half(part)) }
+    }.takeIf { it.size == 2 }.orEmpty()
+
+    private fun start(of: List<Reading>) = Stats.of(of.filter { it.counts }.map { it.ms!! })
+    private fun half(of: List<Reading>) = Stats.of(of.filter { it.counts }.mapNotNull { it.halfMs })
+
     val noReading = readings.count { it.display == null }
     /** Flashes left out because a change fell into a gap. */
     val unsure = readings.count { it.unsure && it.excluded }
@@ -99,7 +120,7 @@ object Report {
     fun csv(m: Measurement, info: ReportInfo): String = buildString {
         append("# ").append(clean(info.title)).append('\n')
         for ((k, v) in info.setup) append("# ").append(clean(k)).append(": ").append(clean(v)).append('\n')
-        append("flash,direction,source_frame,display_frame,latency_frames,latency_ms,excluded,notes\n")
+        append("flash,direction,source_frame,display_frame,latency_frames,latency_ms,excluded,notes,half_change_ms\n")
         m.readings.forEachIndexed { i, r ->
             val notes = listOfNotNull(
                 "no-reading".takeIf { r.display == null },
@@ -110,7 +131,7 @@ object Report {
             append(
                 listOf(
                     i + 1, if (r.rising) "rising" else "falling", r.source, r.display ?: "", r.frames ?: "",
-                    r.ms?.let { fmt(it, 3) } ?: "", if (r.excluded) "Y" else "N", notes.joinToString(";"),
+                    r.ms?.let { fmt(it, 3) } ?: "", if (r.excluded) "Y" else "N", notes.joinToString(";"), r.halfMs?.let { fmt(it, 3) } ?: "",
                 ).joinToString(","),
             ).append('\n')
         }
@@ -120,8 +141,14 @@ object Report {
         append("FPV latency: ").append(info.title).append('\n')
         val s = m.stats
         if (s == null) append("No readings\n") else {
-            append("Median ${fmt(s.median)} ms · mean ${fmt(s.mean)} ms\n")
+            append("Start of the change: median ${fmt(s.median)} ms · mean ${fmt(s.mean)} ms\n")
             append("Range ${fmt(s.min)} to ${fmt(s.max)} ms · std dev ${fmt(s.stdDev)} ms · ${s.n} flashes\n")
+        }
+        m.half?.let { append("Half of the change: median ${fmt(it.median)} ms · mean ${fmt(it.mean)} ms\n") }
+        for (d in m.sides) {
+            append("${d.direction.label}: start ${fmt(d.stats.median)} ms")
+            d.half?.let { append(" · half ${fmt(it.median)} ms") }
+            append(" (median of ${d.stats.n})\n")
         }
         if (m.unsure > 0) append("Left out: ${m.unsure} that changed while the camera dropped frames\n")
         append("Resolution: one frame = ${fmt(m.timing.frameMs)} ms (${fmt(m.timing.fps, 0)} fps)\n")

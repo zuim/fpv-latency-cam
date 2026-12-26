@@ -40,7 +40,15 @@ data class Region(val left: Double, val top: Double, val right: Double, val bott
         return intArrayOf(l, t, r, b)
     }
 
+    fun store() = listOf(left, top, right, bottom).joinToString(",")
+
     companion object {
+        /** What [store] made; null for anything else. */
+        fun restore(text: String?): Region? {
+            val v = text?.split(',')?.map { it.toDoubleOrNull() ?: return null } ?: return null
+            return if (v.size == 4 && v.all { it in 0.0..1.0 } && v[0] < v[2] && v[1] < v[3]) Region(v[0], v[1], v[2], v[3]) else null
+        }
+
         fun of(x1: Double, y1: Double, x2: Double, y2: Double) = Region(
             min(x1, x2).coerceIn(0.0, 1.0), min(y1, y2).coerceIn(0.0, 1.0),
             max(x1, x2).coerceIn(0.0, 1.0), max(y1, y2).coerceIn(0.0, 1.0),

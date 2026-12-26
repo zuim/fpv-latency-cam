@@ -1,6 +1,6 @@
 # Handover: FPV Latency Cam
 
-State of 26 December 2026, version 0.5.3 (versionCode 8). Written so that someone can go on without the earlier
+State of 26 December 2026, version 0.6.0 (versionCode 9). Written so that someone can go on without the earlier
 conversation. `README.md` explains the app to its users; this file is about the work.
 
 ## The task, in the user's words
@@ -28,7 +28,7 @@ Added since:
 | Camera, normal sessions | Runs on the emulator: metering, manual exposure confirmed by brightness, both recorders |
 | Recovery from camera crashes | Emulator: survived the camera driver and service being killed during start, metering and probing |
 | **Camera, high-speed sessions** | **Run on the Poco F8 Ultra since 0.5.0**: 720p480 (481 fps, manual exposure obeyed), 1080p240, 1080p120, tele 1080p240. 30 s at 480 fps recorded and measured in the app |
-| Measuring at 480 fps on the phone | A synthetic 481 fps clip with known latencies: all 16 readings exact. **No real flash or goggles filmed yet** |
+| Measuring at 480 fps on the phone | A synthetic 481 fps clip with known latencies: all 16 readings exact. The user has filmed a PC monitor with `flasher.html` and real goggles (steady picture, no black bar), see below |
 | Camera lab | On the Poco: one minute, all six modes on the first try |
 
 All unit tests pass.
@@ -56,6 +56,25 @@ the Poco, four times as fast as before and close to what its decoder does alone.
 
 Also: results come once per 8 frames at 480 fps (about 60 a second), so their rate says nothing about the recording's.
 Decoding while the camera runs failed once ("Pending dequeue output buffer request cancelled"); the lab closes it first.
+
+### What the first real goggles showed
+
+Two of the user's clips, blue/yellow at 480 fps, LCD-like goggles without a black bar. Checked frame by frame on a computer.
+
+- **The bare detector reads too early there.** It reports the first trace of any change. The goggles mirror 1 to 2 % of the
+  monitor's light at once, and in some flashes the picture first shifts a few percent the wrong way (probably the FPV
+  camera's exposure). `ColorChange` therefore takes the display's start from 5 % of the way between its own old and new color
+  and keeps the moment of 50 % as well. One clip went from 12.5 to about 16 ms (start) and 20 ms (half), both directions
+  together. `Detector` itself is untouched, for the parity test. `ColorChange` is not used with a black bar.
+- **The two directions differ a lot**: 18.7 ms dark → light and 10.4 ms light → dark in that clip (half: 27.7 and 16.5). The
+  cause is not known; the screens' pixels, the FPV camera's exposure and the monitor are candidates. A median over both
+  mixes two groups, so the result screen shows each direction by itself.
+- Readings spread over about one 60 Hz video frame, as they should: the flash is not in step with the video.
+- The true latency of that setup is not known, so there is no proof of the absolute value yet. Filming two screens with a known offset would give it.
+- Boxes on the wrong screens give a time close to the flash interval. `looksSwapped` notices and the app offers to swap them.
+
+The camera screen's boxes are draggable and go with the clip. A closer look scales the preview's view. A magnifier made with
+`PixelCopy` does not work: the Poco refuses to copy the high-speed preview (ERROR_UNKNOWN).
 
 ### Nothing real is faster than 480 fps
 
@@ -97,8 +116,8 @@ Read in public repositories; facts only, no code was taken over.
 
 ### What to do next
 
-1. Film a real flash and the user's goggles at 480 fps, best with the Flasher in Color, and check the readings. If the
-   goggles show a black bar, check `RollingDetector` with that clip.
+1. Find out why the two directions differ, for example by filming black/white too, and check the absolute value against a
+   known delay. If goggles with a black bar turn up, check `RollingDetector` with them.
 2. 480 fps needs light: indoors it metered ISO 3600 to 4079, the maximum, at the longest shutter.
 3. Whether 172 also works on other Xiaomi phones is unknown. If not, the app falls back by itself.
 
@@ -114,7 +133,7 @@ Not done, ideas only: correcting instead of only stating the rolling-shutter err
 ## The code
 
 - `core/` plain Kotlin: `Detector` (Bardwell's v1), `RollingDetector` and `Method` (black bar, automatic choice), `Timing`
-  (frame clock, dropped frames), `Measurement` (edits, statistics, CSV, text), `PixelReader` (regions of decoded frames),
+  (frame clock, dropped frames), `ColorChange` (start and half of the display's change), `Measurement` (edits, statistics, CSV, text), `PixelReader` (regions of decoded frames),
   `ManualProbe` (does the camera obey).
 - `app/.../camera/`: `CaptureMode` (what the phone offers), `Recipe` (ways to start a session), `CameraEngine` (the camera
   screen's session with its fallbacks), `ClipRecorder` (own encoder, and Android's recorder), `CameraLab`, `CameraLog`.
