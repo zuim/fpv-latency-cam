@@ -1,15 +1,21 @@
 # FPV Latency Cam
 
+[![Build](https://github.com/zuim/fpv-latency-cam/actions/workflows/build.yml/badge.svg)](https://github.com/zuim/fpv-latency-cam/actions/workflows/build.yml)
+
 Measures the glass-to-glass latency of an FPV video link on an Android phone: record, analyse and share in one app.
 
 It uses the method of Joshua Bardwell's [fpv-latency-tool](https://github.com/joshuabardwell/fpv-latency-tool):
 film a flashing light and the goggles in one high-speed shot, then count the frames from the first change at the
 source to the first change on the display.
 
+![The camera screen: the blue box on a flashing PC monitor, the orange box on the picture in the goggles](docs/camera.png)
+
+The APK is under [Releases](https://github.com/zuim/fpv-latency-cam/releases). It needs Android 9 or newer.
+
 ## Measuring
 
 1. **Flash.** Point the FPV camera at a light that goes hard on and off. **Flasher** turns a second
-   phone or tablet into one, best in *Color*; on a PC, open [flasher.html](../flasher.html) in a browser. Both change color
+   phone or tablet into one, best in *Color*; on a PC, open [flasher.html](flasher.html) in a browser. Both change color
    every 200 to 300 ms. Another light may be slower, but each phase has to outlast the latency and the display's full change.
 2. **Record.** Fix the phone in place, with the source and the goggle screen side by side at the same height.
    Drag the two boxes onto them; pinch or double-tap to look closer, which leaves the recording alone.
@@ -99,18 +105,19 @@ Without a fast mode, videos from the phone's own camera app can be imported.
 Needs JDK 17+ and the Android SDK (platform 35).
 
 ```bash
+cd fpv-latency-cam
 ./gradlew :core:test :app:testDebugUnitTest :app:assembleRelease
 ```
 
-- `core/`: detector, frame clock, statistics, export and pixel reading. Plain Kotlin, no Android.
-- `app/`: camera, video decoding and screens. No libraries besides Kotlin's own.
+- `fpv-latency-cam/core/`: detector, frame clock, statistics, export and pixel reading. Plain Kotlin, no Android.
+- `fpv-latency-cam/app/`: camera, video decoding and screens. No libraries besides Kotlin's own.
 
 `RollingDetectorTest` checks the black-bar detector on simulated goggles of 60 to 144 Hz. `DetectorParityTest` compares the detector with the original's output on Bardwell's reference library, frame by frame.
-`tools/make_fixtures.py` rebuilds its data.
+`fpv-latency-cam/tools/make_fixtures.py` rebuilds its data.
 
 ## Credits
 
-The typeface is Barlow Condensed by Jeremy Tribby (SIL Open Font License, `licenses/`).
+The typeface is Barlow Condensed by Jeremy Tribby (SIL Open Font License, `fpv-latency-cam/licenses/`).
 
 The detector (`core/.../Detector.kt`) is a port of `core/detect_v1.py` from fpv-latency-tool by Joshua Bardwell, and the
 test data in `core/src/test/resources/reference` is derived from that project's reference library. Its `pyproject.toml`

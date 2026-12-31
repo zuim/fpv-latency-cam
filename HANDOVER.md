@@ -168,8 +168,9 @@ another key the phone refuses the update and the user has to uninstall, which de
 Hand out `./gradlew :app:assembleRelease`: same key as the debug build, so either replaces the other, but Android runs it
 faster. `tools/probe.sh` and `run-as` need the debug build.
 
-The project is a local Git repository since 0.5.0, without a remote. It contains the debug key: replace that before
-publishing anything.
+The repository is `zuim/fpv-latency-cam` on GitHub, private. `.github/workflows/build.yml` tests and builds every push; a tag
+`v<versionName>` also publishes a release with the APK, with notes from `.github/releases/<tag>.md` if there are any. The
+signing key is in the history: before making the repository public, move it to a secret and take it out of the history.
 
 ## Licences
 
