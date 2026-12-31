@@ -162,15 +162,17 @@ Things that cost time:
 
 JDK 17 or newer, Android SDK platform 35 (from `dl.google.com`), then `./gradlew :app:assembleDebug`.
 
-The APK is signed with the debug key in `signing/debug.keystore` (usual password `android`); Gradle takes it from there. With
-another key the phone refuses the update and the user has to uninstall, which deletes their clips. It is a debug key, not fit for a store release.
+APKs handed out are signed with `signing/debug.keystore`. It is not in the repository: it lies in the maintainer's working
+folder and in the GitHub secret `SIGNING_KEY_BASE64`. Keep a backup, since a secret cannot be read back. Without the file Gradle
+takes the computer's own debug key; the phone refuses such an APK as an update, and uninstalling deletes the clips. It is not
+fit for a store release.
 
 Hand out `./gradlew :app:assembleRelease`: same key as the debug build, so either replaces the other, but Android runs it
 faster. `tools/probe.sh` and `run-as` need the debug build.
 
-The repository is `zuim/fpv-latency-cam` on GitHub, private. `.github/workflows/build.yml` tests and builds every push; a tag
-`v<versionName>` also publishes a release with the APK, with notes from `.github/releases/<tag>.md` if there are any. The
-signing key is in the history: before making the repository public, move it to a secret and take it out of the history.
+The repository is `zuim/fpv-latency-cam` on GitHub. `.github/workflows/build.yml` tests and builds every push; a tag
+`v<versionName>` also publishes a release with the APK, with notes from `.github/releases/<tag>.md` if there are any. Pull
+requests are built without the signing key.
 
 ## Licences
 

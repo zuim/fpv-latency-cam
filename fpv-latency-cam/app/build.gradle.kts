@@ -16,9 +16,11 @@ android {
     }
 
     signingConfigs {
-        // The key of every APK handed out so far; another one would make the phone refuse the update.
-        getByName("debug") {
-            storeFile = rootProject.file("../signing/debug.keystore")
+        // The key of every APK handed out so far; another one would make the phone refuse the update. It is not in the
+        // repository. Without it the build uses the computer's own debug key.
+        val key = rootProject.file("../signing/debug.keystore")
+        if (key.exists()) getByName("debug") {
+            storeFile = key
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"

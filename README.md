@@ -109,6 +109,8 @@ cd fpv-latency-cam
 ./gradlew :core:test :app:testDebugUnitTest :app:assembleRelease
 ```
 
+An APK built from source is signed with your own debug key, so it cannot update one from the releases page.
+
 - `fpv-latency-cam/core/`: detector, frame clock, statistics, export and pixel reading. Plain Kotlin, no Android.
 - `fpv-latency-cam/app/`: camera, video decoding and screens. No libraries besides Kotlin's own.
 
